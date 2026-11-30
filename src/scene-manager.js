@@ -3,9 +3,9 @@
 export const SCENES = Object.freeze({
   threshold: Object.freeze({
     number: '001',
-    title: 'The First Threshold',
+    title: 'The Gate',
     exits: Object.freeze(['whisper-hedges', 'questionable-keys', 'lost-property']),
-    controls: Object.freeze(['goblin', 'faerie', 'gate', 'notices', 'paper-house']),
+    controls: Object.freeze(['goblin', 'faerie', 'gate', 'notices', 'paper-house', 'driveway-door']),
     arrivalText: 'The thread winds home. Nettle is already blaming someone.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xff5e1f, resetLabel: 'Look to Gate' })

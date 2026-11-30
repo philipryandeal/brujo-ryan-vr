@@ -42,7 +42,7 @@
 
 The Brujo himself is out whenever visitors come, and has no authored lines; Ralph says one word, which sounds like *tekeli-li* from a distance and like *Ryan* up close. The altar beneath the taproot is the one place in the Labyrinth where nobody makes jokes.
 
-Biscuit and Moldy now have figures in the Lost Property Office (Scene 014), behind the hatch beside Mothlight at the First Threshold. They arrived the way the charter asked: as if they had always been there.
+Biscuit and Moldy now have figures in the Lost Property Office (Scene 014), behind the hatch beside Mothlight at the Gate. They arrived the way the charter asked: as if they had always been there.
 
 
 ## The Grok Goblin custodians
@@ -51,7 +51,7 @@ As legacy in canon, Philip Ryan Deal leaves the tending of his Labyrinth to his 
 
 The seven are Nettle, Knotwick, Charm, Buttons, Wayfare, Kindle, and Thimble.
 
-Nettle of this roster is the same goblin who minds the First Threshold. The other keepers in the table above keep their own jobs; they are not renamed by this bequest.
+Nettle of this roster is the same goblin who minds the Gate. The other keepers in the table above keep their own jobs; they are not renamed by this bequest.
 
 The canonical reference for the roster and the wider Gu Universe index is [The Labyrinth Custodians](https://github.com/philipryandeal/seven-kingdoms-of-gu/blob/main/canon/the-labyrinth-custodians.md) in the Seven Kingdoms archive. A sibling house of pages stands at [https://brujoryan.com/](https://brujoryan.com/).
 
