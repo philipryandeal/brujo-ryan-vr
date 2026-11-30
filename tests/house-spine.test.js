@@ -12,7 +12,7 @@ test('the house spine is a backstage list of 77 categories, not a visitor map', 
   assert.equal(HOUSE_SPINE[1].id, 'the-driveway');
   assert.equal(HOUSE_SPINE[HOUSE_SPINE.length - 1].id, 'the-dumpster');
   assert.equal(HOUSE_SPINE.reduce((sum, room) => sum + room.branches.length, 0), 134);
-  assert.deepEqual(HOUSE_SPINE.filter(room => room.built).map(room => room.id), ['the-gate']);
+  assert.deepEqual(HOUSE_SPINE.filter(room => room.built).map(room => room.id), ['the-gate', 'the-driveway']);
   assert.equal(HOUSE_SPINE[0].scene, 'threshold');
 });
 
@@ -27,5 +27,18 @@ test('the Gate knows the Driveway comes next, and the Steep Hill branches off it
   assert.deepEqual(branchesOf('the-dumpster').map(branch => branch.id), ['the-recycle-bin', 'the-dumpster-fire']);
   assert.deepEqual(branchesOf('the-home-apothecary'), []);
   assert.equal(spineRoom('no-such-room'), null);
-  assert.equal(HOUSE_SPINE[1].built, false);
+  assert.equal(HOUSE_SPINE[1].built, true);
+  assert.equal(HOUSE_SPINE[1].scene, 'driveway');
+  assert.equal(HOUSE_SPINE[2].built, false);
+  assert.equal(branchesOf('the-driveway')[0].built, false);
+});
+
+test('every built spine room names a registered scene, and the spine walks Gate to Driveway and back', async () => {
+  const {SCENES} = await import('../src/scene-manager.js');
+  for (const room of HOUSE_SPINE.filter(item => item.built)) assert.ok(SCENES[room.scene], `${room.id} names ${room.scene}`);
+  for (const room of HOUSE_SPINE.filter(item => !item.built)) assert.equal(room.scene, null);
+  const gate = spineRoom('the-gate').scene;
+  const driveway = spineRoom('the-driveway').scene;
+  assert.ok(SCENES[gate].exits.includes(driveway));
+  assert.ok(SCENES[driveway].exits.includes(gate));
 });

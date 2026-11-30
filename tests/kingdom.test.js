@@ -61,15 +61,19 @@ test('Quillon and the long shelf can point to rooms in the paper house', () => {
   assert.equal(tree.href, 'https://brujoryan.com/tree/');
 });
 
-test('the Driveway door is honest and closed, and names the next spine room', () => {
+test('the Driveway door is open from the Gate, and the Driveway\'s own doors onward are honest and closed', () => {
   const world = createKingdom();
-  const greeting = world.meet('driveway-door');
-  assert.match(greeting.text, /THE DRIVEWAY/);
-  assert.match(greeting.text, /not open yet/);
-  assert.equal(world.answer('driveway-door', 'when').destination, undefined);
-  const hedges = world.answer('driveway-door', 'hedges');
-  assert.match(hedges.text, /Whisper Hedges/);
-  assert.equal(hedges.destination, undefined);
-  const gate = world.answer('gate', 'open');
-  assert.equal(gate.destination, 'whisper-hedges');
+  const gate = world.answer('gate', 'driveway');
+  assert.equal(gate.destination, 'driveway');
+  assert.match(gate.destinationLabel, /Driveway/);
+  assert.equal(world.answer('gate', 'open').destination, 'whisper-hedges');
+  const hill = world.meet('steep-hill-stile');
+  assert.match(hill.text, /#the-steep-hill/);
+  assert.match(hill.text, /not open yet/);
+  const yard = world.meet('front-yard-door');
+  assert.match(yard.text, /THE FRONT YARD/);
+  assert.match(yard.text, /not open yet/);
+  for (const id of ['steep-hill-stile', 'front-yard-door', 'driveway-mailbox', 'silver-cord', 'resting-stone']) {
+    for (const choice of createKingdom().meet(id).choices) assert.equal(world.answer(id, choice.id).destination, undefined, `${id}/${choice.id}`);
+  }
 });

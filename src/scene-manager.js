@@ -4,7 +4,7 @@ export const SCENES = Object.freeze({
   threshold: Object.freeze({
     number: '001',
     title: 'The Gate',
-    exits: Object.freeze(['whisper-hedges', 'questionable-keys', 'lost-property']),
+    exits: Object.freeze(['whisper-hedges', 'questionable-keys', 'lost-property', 'driveway']),
     controls: Object.freeze(['goblin', 'faerie', 'gate', 'notices', 'paper-house', 'driveway-door']),
     arrivalText: 'The thread winds home. Nettle is already blaming someone.',
     setting: 'outdoor',
@@ -148,6 +148,16 @@ export const SCENES = Object.freeze({
     arrivalText: 'The Orange Thread squeezes through a gap in the hedge and comes out the other side with a slightly better haircut. Somewhere ahead, a pair of shears is thinking.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Around the Parlour' })
+  }),
+  // Spine scene 2 of the house (see house-spine.js): THE DRIVEWAY, the first ordeal.
+  driveway: Object.freeze({
+    number: '018',
+    title: 'The Driveway',
+    exits: Object.freeze(['threshold']),
+    controls: Object.freeze(['driveway-mailbox', 'silver-cord', 'resting-stone', 'steep-hill-stile', 'front-yard-door', 'driveway-return']),
+    arrivalText: 'The Orange Thread runs on ahead as gravel. The road begins to climb, slowly, and asks only for your legs and a little of your will.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Road' })
   })
 });
 

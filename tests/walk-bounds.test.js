@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {constrainWalk} from '../src/walk-bounds.js';
+import {constrainWalk,groundAt} from '../src/walk-bounds.js';
 
 test('the Gate has its own bounds: open through the Orange Gate, solid at doors and edges', () => {
   // The approach court still has a near end and hedge sides.
@@ -18,9 +18,9 @@ test('the Gate has its own bounds: open through the Orange Gate, solid at doors 
   let p = {x: 0, z: -11};
   for (let i = 0; i < 40; i += 1) p = constrainWalk('threshold', p, 0, -.2);
   assert.ok(p.z < -14, 'the open gate should let a visitor onto the far landing');
-  assert.ok(p.z >= -18.2, 'the closed Driveway door should stop the visitor');
+  assert.ok(p.z >= -18.2, 'the Driveway door is crossed by asking, not by walking into it');
 
-  // The closed Driveway door and its wall are solid.
+  // The Driveway door and its wall are solid.
   assert.deepEqual(constrainWalk('threshold', {x: 0, z: -18.15}, 0, -.37), {x: 0, z: -18.15});
   assert.deepEqual(constrainWalk('threshold', {x: 3.1, z: -16.5}, .37, 0), {x: 3.1, z: -16.5});
 });
@@ -29,4 +29,29 @@ test('other rooms keep the shared court, and the Long Way keeps its wall', () =>
   assert.deepEqual(constrainWalk('river-house', {x: 0, z: -4}, .2, 0), {x: .2, z: -4});
   assert.deepEqual(constrainWalk('whisper-hedges', {x: 5.8, z: 11.4}, .37, .37), {x: 5.9, z: 11.5});
   assert.deepEqual(constrainWalk('long-way', {x: 0, z: -1.6}, 0, -.37), {x: 0, z: -1.6});
+});
+
+test('the Driveway has its own bounds: a long road, a wider landing, solid doors and stone', () => {
+  // Walk the whole road from the Gate's door to the landing.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('driveway', p, 0, -.2);
+  assert.ok(p.z < -37 && p.z >= -37.6, 'the road leads all the way up to the Front Yard door, which stops the visitor');
+  // The Gate's door behind the start is solid; it is crossed by asking.
+  assert.deepEqual(constrainWalk('driveway', {x: 0, z: 13.5}, 0, .37), {x: 0, z: 13.5});
+  // The hedges and the silver cord hold the road's edges; the Steep Hill stile is closed.
+  assert.deepEqual(constrainWalk('driveway', {x: 2.6, z: 0}, .37, 0), {x: 2.6, z: 0});
+  assert.deepEqual(constrainWalk('driveway', {x: -2.6, z: -12}, -.37, 0), {x: -2.6, z: -12});
+  // The landing is wider, and the Resting Stone cannot be walked through.
+  assert.deepEqual(constrainWalk('driveway', {x: 4, z: -31}, .2, 0), {x: 4.2, z: -31});
+  assert.deepEqual(constrainWalk('driveway', {x: 4, z: -31.8}, 0, -.37), {x: 4, z: -31.8});
+});
+
+test('the Driveway climbs gently underfoot; every other room stays level', () => {
+  assert.equal(groundAt('driveway', {x: 0, z: 12}), 0);
+  assert.equal(groundAt('driveway', {x: 0, z: 10}), 0);
+  assert.equal(groundAt('driveway', {x: 0, z: -10}), 1);
+  assert.equal(groundAt('driveway', {x: 0, z: -30}), 2);
+  assert.equal(groundAt('driveway', {x: 0, z: -36}), 2);
+  for (let z = 10; z > -30; z -= 1) assert.ok(groundAt('driveway', {x: 0, z: z - 1}) - groundAt('driveway', {x: 0, z}) <= .0501, 'never steeper than one in twenty');
+  for (const scene of ['threshold', 'whisper-hedges', 'long-way']) assert.equal(groundAt(scene, {x: 0, z: -20}), 0);
 });

@@ -1,4 +1,4 @@
-import {nextAlongSpine} from './house-spine.js';
+import {nextAlongSpine,branchesOf} from './house-spine.js';
 // The Labyrinth is a place, not a quest dispenser. All dialogue is authored
 // fiction, runs locally, and never calls a service or identifies a visitor.
 const RESIDENTS = {
@@ -66,7 +66,7 @@ const RESIDENTS = {
   },
   gate: {
     name: 'The Orange Gate',
-    greeting: 'The Whisper Hedges are open, and the roads beyond lead to stranger places. Past me, a door to the Driveway is still sleeping. The Tree waits farther in. You may wander through the hedges, or linger here.',
+    greeting: 'The Whisper Hedges are open, and the roads beyond lead to stranger places. Past me, the Driveway door stands ajar, and the road beyond is awake. The Tree waits farther in. You may wander through the hedges, walk on up the Driveway, or linger here.',
     returnGreeting: 'Still here? Excellent. A threshold is a perfectly respectable place to spend an afternoon.',
     questions: [
       {
@@ -84,22 +84,93 @@ const RESIDENTS = {
       },
       {
         id: 'driveway', label: 'What about the door past you?',
-        reply: 'That one leads to the Driveway, when the Driveway is ready. It is not ready. I do not open doors that are still dreaming.'
+        reply: 'That one leads to the Driveway. It took its time waking, and now it is awake. The road is long and climbs a little. Go slowly; it prefers that.',
+        destination: 'driveway',
+        destinationLabel: 'Walk on to the Driveway →'
       }
     ]
   },
-  'driveway-door': {
-    name: 'The Driveway Door',
-    greeting: 'The road beyond is still waking. ' + nextAlongSpine('the-gate').name + ' is not open yet. You may linger at the Gate, or ask the Orange Gate about the hedges, which are already awake.',
-    returnGreeting: 'Still closed. Growing a road takes the time it takes. You are welcome to stay at the Gate.',
+  // The Driveway (spine scene 2). Nothing here speaks until asked.
+  'driveway-mailbox': {
+    name: 'The Mailbox at the Foot of the Road',
+    greeting: 'The little door creaks open. Inside is a postcard addressed to whoever is walking, in handwriting that looks like gravel. It reads: "No hurry. I have been here since before the house. — The Road"',
+    returnGreeting: 'The flag is up again. The Road has written another postcard. It says the same thing, more slowly.',
+    questions: [
+      {
+        id: 'reply', label: 'Can I write back?',
+        reply: 'There is a stub of pencil on a string. Whatever you write, the mailbox takes gently and does not read. Roads are not nosy. They only like to know that someone passed.'
+      },
+      {
+        id: 'post', label: 'Who delivers the mail?',
+        reply: 'The moths, mostly, and the wind on Thursdays. Nettle has filed a complaint about the postage. The Road has never paid postage and never will.'
+      }
+    ]
+  },
+  'silver-cord': {
+    name: 'The Silver Cord',
+    greeting: 'A silver cord runs post to post up the right side of the road, at just the height of a resting hand. It is warm, the way a rope is warm after someone has been holding it. Every few posts, a small lamp hangs from a knot.',
+    returnGreeting: 'The cord is still here. It does not mind being leaned on. That is what it is for.',
+    questions: [
+      {
+        id: 'who', label: 'Who tied this?',
+        reply: 'Knotwick, the goblin who keeps the cords. Each knot is a small promise that the next post is there. He says a handrail is only a rope that decided to be kind.'
+      },
+      {
+        id: 'must', label: 'Must I hold it?',
+        reply: 'No. It is for leaning on, not for being led. Walk beside it, hold it, or ignore it entirely. The cord is equally content.'
+      },
+      {
+        id: 'hum', label: 'Listen to the cord.',
+        reply: 'It hums very faintly, in the key of the posts. Far up the road a lamp brightens a little, as if something at the top heard you begin.'
+      }
+    ]
+  },
+  'resting-stone': {
+    name: 'The Resting Stone',
+    greeting: 'A wide flat stone at the top of the road, mossed on the sitting side. You sit. Your legs thank you. The road behind you settles, like a dog that has finished its walk.',
+    returnGreeting: 'Back again. The moss has kept your place warm.',
+    questions: [
+      {
+        id: 'stay', label: 'How long may I sit?',
+        reply: 'As long as you like. The stone has been sitting for several thousand years and considers it a full and honourable career.'
+      },
+      {
+        id: 'look', label: 'Look back down the road.',
+        reply: 'From up here the Gate is small and orange, and the hedges are whispering about you, kindly. It was farther than it looked. It always is.'
+      },
+      {
+        id: 'ordeal', label: 'Was that the ordeal?',
+        reply: 'That was the beginning of one. An ordeal here only asks you to keep going, or to stop and rest. Both count. Nobody is keeping score; the stone could not count if it tried.'
+      }
+    ]
+  },
+  'steep-hill-stile': {
+    name: 'The Steep Hill Stile',
+    greeting: 'A wooden stile in a gap of the hedge, and beyond it a path that tilts sharply up into the hill. The sign says #' + branchesOf('the-driveway')[0].name + '. That path is still growing, and the stile is not open yet.',
+    returnGreeting: 'Still closed. The hill is still finding its footing. You may rest a moment and carry on up the Driveway.',
     questions: [
       {
         id: 'when', label: 'When will it open?',
-        reply: 'When the Driveway is built, this door will say so. Until then it tells the truth and stays shut.'
+        reply: 'When the Steep Hill is built, this stile will say so. Until then it tells the truth and stays shut.'
       },
       {
-        id: 'hedges', label: 'Is there another way?',
-        reply: 'The Orange Gate still opens onto the Whisper Hedges. That path is awake. This one is only dreaming.'
+        id: 'what', label: 'What is up there?',
+        reply: 'A climb, steeper than this one, and a way back down to the top of the Driveway. Somewhere in the long grass, a goblin is humming and laying stones.'
+      }
+    ]
+  },
+  'front-yard-door': {
+    name: 'The Front Yard Door',
+    greeting: 'The road levels out at a stone wall and a door. Over the wall, a roofline and one lit window. ' + nextAlongSpine('the-driveway').name + ' is not open yet.',
+    returnGreeting: 'Still closed. The yard is still growing its grass. The Resting Stone is right there, if you would like to wait with it.',
+    questions: [
+      {
+        id: 'when', label: 'When will it open?',
+        reply: 'When the Front Yard is built, this door will say so. Until then it stays shut. It is not sorry, only honest.'
+      },
+      {
+        id: 'back', label: 'How do I get back?',
+        reply: 'The road goes down as well as up. Walk back to the foot of it, and the Gate\'s door is there, standing open the way you left it.'
       }
     ]
   },
@@ -951,9 +1022,16 @@ const AMBIENT = {
     'Two goblins are conducting an audit of the moon.',
     'A shoggoth snores beneath the moat. The stones politely tremble.',
     'The Orange Gate hums. Something beyond it is arguing with a fern.',
-    'Past the open leaves, a closed door waits for a road that is still waking.',
+    'Past the open leaves, the Driveway door stands ajar. Gravel shifts beyond it, waiting.',
     'Behind the booth, a small door practices looking official.',
     'Behind Mothlight, a hatch marked LOST PROPERTY rattles as something is filed.'
+  ],
+  driveway: [
+    'Somewhere up the road, a lamp on the silver cord brightens, then settles.',
+    'The gravel shifts underfoot and says nothing about it.',
+    'A moth lands on the mailbox flag and is briefly mistaken for mail.',
+    'Up on the Steep Hill, someone small is humming and laying stones.',
+    'In the house beyond the wall, the lit window flickers, as if a page were turned.'
   ],
   'lost-property': [
     'STAMP. Biscuit has accepted something into inventory. It was a moth. The moth disagrees.',

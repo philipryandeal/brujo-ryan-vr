@@ -1,6 +1,7 @@
 // Backstage house spine. This is NOT a visitor-facing map.
 // Categories are walked in this order; each channel is a branch of its category.
 // The Gate is the first built spine scene (existing id: threshold).
+// The Driveway is the second (scene id: driveway), the first ordeal.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
 
 export const HOUSE_SPINE = Object.freeze([
@@ -27,8 +28,8 @@ export const HOUSE_SPINE = Object.freeze([
   Object.freeze({
     id: 'the-driveway',
     name: "THE DRIVEWAY",
-    built: false,
-    scene: null,
+    built: true,
+    scene: 'driveway',
     branches: Object.freeze([
       Object.freeze({
         id: 'the-steep-hill',
