@@ -41,8 +41,9 @@ function tube(x,y,z,r,h,m){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r
 box(0,-.22,-10,36,.45,55,road);
 for(let i=0;i<17;i++){const z=9-i*2.4;box(-7,2,z,1,4.3,2.1,hedge);box(7,2,z,1,4.3,2.1,hedge);if(i%3===0){cone(-7,5,z,1.3,2.7,light);cone(7,5,z,1.3,2.7,light)}}
 for(let i=0;i<12;i++){const z=7-i*2.4;box(-2.5,0.02,z,.18,.04,.9,orange);box(2.5,.02,z,.18,.04,.9,orange)}
-// The first gate stands open: both leaves swung back against the posts,
-// so the way through to the Whisper Hedges reads open at first sight.
+// The Orange Gate stands open: both leaves swung back against the posts,
+// so the way through still reads open at first sight. The Whisper Hedges
+// remain a living exit. On the far side, a closed door waits for the Driveway.
 box(-4,3.5,-14,2,7.4,2,stone);box(4,3.5,-14,2,7.4,2,stone);box(0,7.2,-14,10,1.5,2,stone);
 box(0,8.1,-14,.9,.25,1.2,orange);for(let s of [-1,1]){for(let y=1;y<6.6;y+=1.25){orb(s*4.9,y,-12.8,.18,orange)}}
 const gate=new THREE.Group();scene.add(gate);
@@ -75,12 +76,12 @@ const faerie=new THREE.Group();faerie.position.set(5,2.5,-6);scene.add(faerie);
 part(faerie,new THREE.SphereGeometry(.29,14,9),orange,0,0,0);
 for(let s of [-1,1]){const wing=part(faerie,new THREE.SphereGeometry(.36,10,7),mat(V.light,{transparent:true,opacity:.42,side:THREE.DoubleSide}),s*.42,.12,0);wing.scale.set(.7,1.65,.28)}
 for(let i=0;i<7;i++){const t=i/7*Math.PI*2;orb(5+Math.sin(t)*1.2,1.2+(i%3)*.7,-6+Math.cos(t)*.7,.12,orange)}
-// Distant orange tree beacon, framed by the open gate
+// Distant orange tree beacon, still visible over the sleeping Driveway door
 tube(0,1,-23,.36,3.5,stone);cone(0,5.5,-23,2,5,light);orb(0,6,-23,.48,orange);
 // Tiny floating sprites
 const sprites=[];for(let i=0;i<48;i++){let x=Math.sin(i*31.13)*7,z=-2-(i*13%22),y=1.2+i%5;
 const s=orb(x,y,z,.038+(i%3)*.02,i%3===0?orange:light);sprites.push({mesh:s,y,phase:i*.8})}
-// Nettle's lodge sits behind his booth. He remains on duty at the Threshold.
+// Nettle's lodge sits behind his booth. He remains on duty at the Gate.
 const lodgeDoor=new THREE.Group();lodgeDoor.position.set(-5.4,0,-8.35);scene.add(lodgeDoor);
 function lodgePart(geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);lodgeDoor.add(o);return o}
 lodgePart(new THREE.BoxGeometry(.35,4.4,.5),stone,-1.4,2.2,0);
@@ -109,6 +110,21 @@ hc.fillStyle='#FFFFFF';hc.textAlign='center';hc.font='bold 36px Georgia';
 hc.fillText('LOST PROPERTY',256,105,478);hc.fillText('FEES APPLY',256,157,478);
 const hatchSign=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(hatchCanvas),side:THREE.DoubleSide}));
 hatchSign.position.set(0,4.6,.15);lostHatch.add(hatchSign);
+// Beyond the open Orange Gate, a closed door tells the truth: the Driveway is not open yet.
+const drivewayDoor=new THREE.Group();drivewayDoor.position.set(0,0,-18.5);scene.add(drivewayDoor);
+function drivewayPart(geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);drivewayDoor.add(o);return o}
+drivewayPart(new THREE.BoxGeometry(7.2,5.4,.5),stone,0,2.5,0);
+drivewayPart(new THREE.BoxGeometry(.4,4.6,.55),stone,-1.5,2.2,.06);
+drivewayPart(new THREE.BoxGeometry(.4,4.6,.55),stone,1.5,2.2,.06);
+drivewayPart(new THREE.BoxGeometry(3.4,.4,.55),orange,0,4.6,.06);
+drivewayPart(new THREE.BoxGeometry(2.6,4.4,.22),dark,0,2.2,.16);
+const drivewayCanvas=document.createElement('canvas');drivewayCanvas.width=512;drivewayCanvas.height=256;
+const dc=drivewayCanvas.getContext('2d');dc.fillStyle='#303636';dc.fillRect(0,0,512,256);
+dc.strokeStyle='#FF5E1F';dc.lineWidth=12;dc.strokeRect(8,8,496,240);
+dc.fillStyle='#FFFFFF';dc.textAlign='center';dc.font='bold 36px Georgia';
+dc.fillText('THE DRIVEWAY',256,105,478);dc.fillText('STILL GROWING',256,157,478);
+const drivewaySign=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(drivewayCanvas),side:THREE.DoubleSide}));
+drivewaySign.position.set(0,5.55,.28);drivewayDoor.add(drivewaySign);
 // Scene 001 becomes one stage set; scene 002 follows a reusable scene contract.
 const thresholdGroup=new THREE.Group();
 for(const item of [...scene.children])if(!item.isLight)thresholdGroup.add(item);
@@ -135,14 +151,15 @@ const topiaryParlour=makeTopiaryParlour(THREE,V);scene.add(topiaryParlour.group)
 const stages=createStageRuntime({
   threshold: {
     group:thresholdGroup,
-    hotspots:{goblin:[goblin],faerie:[faerie],gate:[gate],notices:[noticeBoard],'key-lodge-entry':[lodgeDoor],'lost-property-entry':[lostHatch]},
+    hotspots:{goblin:[goblin],faerie:[faerie],gate:[gate],notices:[noticeBoard],'key-lodge-entry':[lodgeDoor],'lost-property-entry':[lostHatch],'driveway-door':[drivewayDoor]},
     actions:{
       goblin:{type:'story',id:'goblin'},
       faerie:{type:'story',id:'faerie'},
       gate:{type:'story',id:'gate'},
       notices:{type:'notices'},
       'key-lodge-entry':{type:'travel',destination:'questionable-keys'},
-      'lost-property-entry':{type:'travel',destination:'lost-property'}
+      'lost-property-entry':{type:'travel',destination:'lost-property'},
+      'driveway-door':{type:'story',id:'driveway-door'}
     },
     update(){}
   },
@@ -234,7 +251,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);elapsed+=d
 faerie.position.y=2.5+Math.sin(elapsed*1.7)*.22;goblin.rotation.y=Math.sin(elapsed*.65)*.12;
 for(const s of sprites)s.mesh.position.y=s.y+Math.sin(elapsed*1.2+s.phase)*.18;
 const here=currentScene();
-// The snore is outdoor air only; its tremor belongs to the First Threshold
+// The snore is outdoor air only; its tremor belongs to the Gate
 // alone, and a visitor who asked for reduced motion is never shaken.
 if(started&&SCENES[here].setting==='outdoor'&&elapsed-lastSnore>17){lastSnore=elapsed;if(snore()&&here==='threshold'&&!prefersReducedMotion())shaking=2.7}
 if(shaking>0){shaking-=dt;if(!renderer.xr.isPresenting){camera.position.y=1.65+Math.sin(elapsed*28)*.035*Math.max(0,shaking)/2.7}}else camera.position.y=1.65;

@@ -1,3 +1,4 @@
+import {nextAlongSpine} from './house-spine.js';
 // The Labyrinth is a place, not a quest dispenser. All dialogue is authored
 // fiction, runs locally, and never calls a service or identifies a visitor.
 const RESIDENTS = {
@@ -65,7 +66,7 @@ const RESIDENTS = {
   },
   gate: {
     name: 'The Orange Gate',
-    greeting: 'The Whisper Hedges are open, and the roads beyond lead to stranger places. The Tree is still waiting farther in. You may wander through, or linger here.',
+    greeting: 'The Whisper Hedges are open, and the roads beyond lead to stranger places. Past me, a door to the Driveway is still sleeping. The Tree waits farther in. You may wander through the hedges, or linger here.',
     returnGreeting: 'Still here? Excellent. A threshold is a perfectly respectable place to spend an afternoon.',
     questions: [
       {
@@ -80,6 +81,25 @@ const RESIDENTS = {
       {
         id: 'why', label: 'Why are you orange?',
         reply: 'Because the doors held a vote. Green was already taken by absolutely everything else.'
+      },
+      {
+        id: 'driveway', label: 'What about the door past you?',
+        reply: 'That one leads to the Driveway, when the Driveway is ready. It is not ready. I do not open doors that are still dreaming.'
+      }
+    ]
+  },
+  'driveway-door': {
+    name: 'The Driveway Door',
+    greeting: 'The road beyond is still waking. ' + nextAlongSpine('the-gate').name + ' is not open yet. You may linger at the Gate, or ask the Orange Gate about the hedges, which are already awake.',
+    returnGreeting: 'Still closed. Growing a road takes the time it takes. You are welcome to stay at the Gate.',
+    questions: [
+      {
+        id: 'when', label: 'When will it open?',
+        reply: 'When the Driveway is built, this door will say so. Until then it tells the truth and stays shut.'
+      },
+      {
+        id: 'hedges', label: 'Is there another way?',
+        reply: 'The Orange Gate still opens onto the Whisper Hedges. That path is awake. This one is only dreaming.'
       }
     ]
   },
@@ -931,6 +951,7 @@ const AMBIENT = {
     'Two goblins are conducting an audit of the moon.',
     'A shoggoth snores beneath the moat. The stones politely tremble.',
     'The Orange Gate hums. Something beyond it is arguing with a fern.',
+    'Past the open leaves, a closed door waits for a road that is still waking.',
     'Behind the booth, a small door practices looking official.',
     'Behind Mothlight, a hatch marked LOST PROPERTY rattles as something is filed.'
   ],

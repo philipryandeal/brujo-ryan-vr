@@ -60,3 +60,16 @@ test('Quillon and the long shelf can point to rooms in the paper house', () => {
   const tree = world.answer('long-shelf', 'drawn');
   assert.equal(tree.href, 'https://brujoryan.com/tree/');
 });
+
+test('the Driveway door is honest and closed, and names the next spine room', () => {
+  const world = createKingdom();
+  const greeting = world.meet('driveway-door');
+  assert.match(greeting.text, /THE DRIVEWAY/);
+  assert.match(greeting.text, /not open yet/);
+  assert.equal(world.answer('driveway-door', 'when').destination, undefined);
+  const hedges = world.answer('driveway-door', 'hedges');
+  assert.match(hedges.text, /Whisper Hedges/);
+  assert.equal(hedges.destination, undefined);
+  const gate = world.answer('gate', 'open');
+  assert.equal(gate.destination, 'whisper-hedges');
+});
