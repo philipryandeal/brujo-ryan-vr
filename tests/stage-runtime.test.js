@@ -113,6 +113,12 @@ function makeStages() {
       hotspots: { sotto: [{ parent: null }] },
       actions: { sotto: { type: 'story', id: 'sotto' } },
       update() {}
+    },
+    driveway: {
+      group: { visible: false },
+      hotspots: { stone: [{ parent: null }] },
+      actions: { stone: { type: 'story', id: 'resting-stone' } },
+      update() {}
     }
   };
 }

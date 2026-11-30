@@ -1,7 +1,7 @@
 # BRUJO RYAN'S LABYRINTH
 **Spirits live here. Mind your manners.**
 
-An independent, playful browser world, seventeen rooms deep so far. It begins at **The Gate** (once the First Threshold), the first spine scene of the house, and grows a room at a time, each with a real way in and a real way home.
+An independent, playful browser world, eighteen rooms deep so far. It begins at **The Gate** (once the First Threshold), the first spine scene of the house, then climbs **The Driveway**, the second, and grows a room at a time, each with a real way in and a real way home.
 
 **Home:** [labyrinth.brujoryan.com](https://labyrinth.brujoryan.com) (custom domain; DNS verification may still be pending). Existing Railway address remains available.
 
@@ -19,7 +19,7 @@ There is **no map and never will be one**. Discover the world by exploring actua
 ## Goblin-keeper story foundation
 The goblins keep this kingdom, but they do not exist solely to help visitors. Nettle has a bureaucracy, Biscuit has a lost-property racket, and Moldy has a long-running dispute with the hedges. Mothlight and the Orange Gate have opinions too.
 
-The Gate now offers branching, authored conversations, a rotating goblin noticeboard, return-visit greetings within the open page, and idle whispers that suggest life beyond the visible path. A closed door on the far side waits for the Driveway, which is not open yet. The Whisper Hedges, the Lodge, and the Lost Property Office remain reachable, so no current room is orphaned. All of this runs locally without accounts, analytics, an AI API, or server-side storage. A lightweight text-story mode remains usable if WebGL is unavailable. See [KINGDOM.md](KINGDOM.md) for the creative rules and how to add residents.
+The Gate now offers branching, authored conversations, a rotating goblin noticeboard, return-visit greetings within the open page, and idle whispers that suggest life beyond the visible path. On the far side, the Driveway door stands ajar: a long, gentle climb with a mailbox, a silver cord to hold, and a stone to rest on at the top. Its doors to the Steep Hill and the Front Yard are honest and still closed. The Whisper Hedges, the Lodge, and the Lost Property Office remain reachable, so no current room is orphaned. All of this runs locally without accounts, analytics, an AI API, or server-side storage. A lightweight text-story mode remains usable if WebGL is unavailable. See [KINGDOM.md](KINGDOM.md) for the creative rules and how to add residents.
 
 **Controls:** Cross the Threshold, click the gate (or **Approach the Gate**), ask if you may pass, and choose **Cross the Orange Gate** within its conversation. Then interact with the Hedge and return through the glowing doorway. Use resident or noticeboard buttons, select replies, and close dialogues with Escape or Close. In 3D, drag to look and use WASD/arrow keys to walk. No direct-entry shortcut, map, or fast-travel menu.
 
@@ -34,7 +34,7 @@ The Gate now offers branching, authored conversations, a rotating goblin noticeb
 Node 20+: `npm start`, then open http://localhost:3000. `npm run check` checks JavaScript syntax and story-engine tests, then sends a goblin on a walk through every room: each button pressed, each resident asked every question, each doorway reply followed. If a door will not open, the walk says which one. Three.js 0.186.1 comes from a pinned CDN import map and requires internet for 3D. WebXR needs a compatible browser/headset and HTTPS, but no headset is needed for desktop story play. Headset performance and interactions still need real-device testing.
 
 ## The roads ahead
-**Open now (backstage list for builders, never shown to visitors):** 001 The Gate, 002 The Whisper Hedges, 003 The Counting House, 004 The River House, 005 The Department of Unnecessary Doors, 006 The Observatory of Second Tuesdays, 007 The Shoggoth Moat, 008 The Kamidana, 009 The Long Way Between, 010 The Lodge of Questionable Keys, 011 The Hall of Taking a Number, 012 Beneath the Heart Tree, 013 The Weather Closet, 014 The Lost Property Office, 015 The Hushing Stair, 016 The Sluice of Second Thoughts, 017 The Topiary Parlour. `src/scene-manager.js` is the authority on which doors connect.
+**Open now (backstage list for builders, never shown to visitors):** 001 The Gate, 002 The Whisper Hedges, 003 The Counting House, 004 The River House, 005 The Department of Unnecessary Doors, 006 The Observatory of Second Tuesdays, 007 The Shoggoth Moat, 008 The Kamidana, 009 The Long Way Between, 010 The Lodge of Questionable Keys, 011 The Hall of Taking a Number, 012 Beneath the Heart Tree, 013 The Weather Closet, 014 The Lost Property Office, 015 The Hushing Stair, 016 The Sluice of Second Thoughts, 017 The Topiary Parlour, 018 The Driveway. `src/scene-manager.js` is the authority on which doors connect.
 
 **Possible future passages, not built yet:** Doors That Remember, Wishing Well, and the Living Tree itself (the Heart Tree's upstairs, with its ten stations and twenty-two paths). Future scenes should follow the `src/scenes/whisper-hedges.js` contract and register only real adjacent exits in `src/scene-manager.js`.
 

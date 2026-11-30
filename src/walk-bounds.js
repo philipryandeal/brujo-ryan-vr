@@ -1,9 +1,9 @@
-// Walk bounds. Most legacy rooms share one court. The Gate and the Long Way
-// Between have their own solids. Bounds include a .3-unit visitor clearance.
+// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway and
+// the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
 // The Gate: stay on the path, pass only through the open Orange Gate, and
-// do not walk through the lodge, the hatch, the posts, or the closed Driveway door.
+// do not walk through the lodge, the hatch, the posts, or the Driveway door (the door is crossed by asking, not by walking).
 function blockedAtGate(x,z){
   if(z>= -12.7){
     if(Math.abs(x)>5.9||z>11.5)return true;
@@ -17,7 +17,32 @@ function blockedAtGate(x,z){
   return false;
 }
 
+// The Driveway: one long road between hedges, a silver cord on the right,
+// widening onto a flat landing at the top. The Gate's door is behind you;
+// the Steep Hill stile and the Front Yard door are closed and solid.
+function blockedOnDriveway(x,z){
+  if(z>13.6||z< -37.6)return true;
+  if(z>= -30)return Math.abs(x)>2.7;
+  if(Math.abs(x)>5.2)return true;
+  // The Resting Stone, on the right of the landing.
+  if(x>2.7&&z> -33.9&&z< -32.1)return true;
+  return false;
+}
+
+// Ground height under a visitor. Most rooms are flat. The Driveway is flat by
+// the Gate's door, climbs gently (a two-unit rise over forty), then levels out.
+export function groundAt(scene,position){
+  if(scene!=='driveway')return 0;
+  return clamp((10-position.z)/40*2,0,2);
+}
+
 export function constrainWalk(scene,position,dx,dz) {
+  if(scene==='driveway'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedOnDriveway(next.x,position.z))next.x=position.x;
+    if(blockedOnDriveway(next.x,next.z))next.z=position.z;
+    return next;
+  }
   if(scene==='threshold'){
     const next={x:position.x+dx,z:position.z+dz};
     // Axis separation lets visitors slide along doors and posts, never through them.
