@@ -153,11 +153,25 @@ export const SCENES = Object.freeze({
   driveway: Object.freeze({
     number: '018',
     title: 'The Driveway',
-    exits: Object.freeze(['threshold']),
+    exits: Object.freeze(['threshold', 'steep-hill']),
     controls: Object.freeze(['driveway-mailbox', 'silver-cord', 'resting-stone', 'steep-hill-stile', 'front-yard-door', 'driveway-return']),
     arrivalText: 'The Orange Thread runs on ahead as gravel. The road begins to climb, slowly, and asks only for your legs and a little of your will.',
+    // Coming over the stile from the Steep Hill, you land at the top, not the foot.
+    arrivalTextFrom: Object.freeze({
+      'steep-hill': 'The stile creaks, the gravel takes your weight, and the Driveway is level beneath you again. The Orange Thread is waiting at the top, pretending it was never worried.'
+    }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Road' })
+  }),
+  // Branch scene off the Driveway (see house-spine.js): THE STEEP HILL, an ordeal.
+  'steep-hill': Object.freeze({
+    number: '019',
+    title: 'The Steep Hill',
+    exits: Object.freeze(['driveway']),
+    controls: Object.freeze(['hill-cairn', 'hill-goat', 'hill-bell', 'steep-hill-return']),
+    arrivalText: 'The Orange Thread leaves the gravel and takes to the grass. The path stands up on its toes. It will let you stop whenever you like, and it will not tell anyone.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Hill' })
   })
 });
 

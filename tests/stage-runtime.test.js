@@ -119,6 +119,12 @@ function makeStages() {
       hotspots: { stone: [{ parent: null }] },
       actions: { stone: { type: 'story', id: 'resting-stone' } },
       update() {}
+    },
+    'steep-hill': {
+      group: { visible: false },
+      hotspots: { bell: [{ parent: null }] },
+      actions: { bell: { type: 'story', id: 'hill-bell' } },
+      update() {}
     }
   };
 }

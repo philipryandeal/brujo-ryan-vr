@@ -1,7 +1,7 @@
 # BRUJO RYAN'S LABYRINTH
 **Spirits live here. Mind your manners.**
 
-An independent, playful browser world, eighteen rooms deep so far. It begins at **The Gate** (once the First Threshold), the first spine scene of the house, then climbs **The Driveway**, the second, and grows a room at a time, each with a real way in and a real way home.
+An independent, playful browser world, nineteen rooms deep so far. It begins at **The Gate** (once the First Threshold), the first spine scene of the house, then climbs **The Driveway**, the second (with **The Steep Hill** branching off it), and grows a room at a time, each with a real way in and a real way home.
 
 **Home:** [labyrinth.brujoryan.com](https://labyrinth.brujoryan.com) (custom domain; DNS verification may still be pending). Existing Railway address remains available.
 
@@ -19,7 +19,7 @@ There is **no map and never will be one**. Discover the world by exploring actua
 ## Goblin-keeper story foundation
 The goblins keep this kingdom, but they do not exist solely to help visitors. Nettle has a bureaucracy, Biscuit has a lost-property racket, and Moldy has a long-running dispute with the hedges. Mothlight and the Orange Gate have opinions too.
 
-The Gate now offers branching, authored conversations, a rotating goblin noticeboard, return-visit greetings within the open page, and idle whispers that suggest life beyond the visible path. On the far side, the Driveway door stands ajar: a long, gentle climb with a mailbox, a silver cord to hold, and a stone to rest on at the top. Its doors to the Steep Hill and the Front Yard are honest and still closed. The Whisper Hedges, the Lodge, and the Lost Property Office remain reachable, so no current room is orphaned. All of this runs locally without accounts, analytics, an AI API, or server-side storage. A lightweight text-story mode remains usable if WebGL is unavailable. See [KINGDOM.md](KINGDOM.md) for the creative rules and how to add residents.
+The Gate now offers branching, authored conversations, a rotating goblin noticeboard, return-visit greetings within the open page, and idle whispers that suggest life beyond the visible path. On the far side, the Driveway door stands ajar: a long, gentle climb with a mailbox, a silver cord to hold, and a stone to rest on at the top. Its stile opens onto **The Steep Hill**, a real climb in three pitches with a stone-layer, a patient goat and a summit bell; coming over the stile at the top lands you back at the top of the Driveway. The Front Yard door is honest and still closed. The Whisper Hedges, the Lodge, and the Lost Property Office remain reachable, so no current room is orphaned. All of this runs locally without accounts, analytics, an AI API, or server-side storage. A lightweight text-story mode remains usable if WebGL is unavailable. See [KINGDOM.md](KINGDOM.md) for the creative rules and how to add residents.
 
 **Controls:** Cross the Threshold, click the gate (or **Approach the Gate**), ask if you may pass, and choose **Cross the Orange Gate** within its conversation. Then interact with the Hedge and return through the glowing doorway. Use resident or noticeboard buttons, select replies, and close dialogues with Escape or Close. In 3D, drag to look and use WASD/arrow keys to walk. No direct-entry shortcut, map, or fast-travel menu.
 

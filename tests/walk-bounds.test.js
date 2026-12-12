@@ -55,3 +55,36 @@ test('the Driveway climbs gently underfoot; every other room stays level', () =>
   for (let z = 10; z > -30; z -= 1) assert.ok(groundAt('driveway', {x: 0, z: z - 1}) - groundAt('driveway', {x: 0, z}) <= .0501, 'never steeper than one in twenty');
   for (const scene of ['threshold', 'whisper-hedges', 'long-way']) assert.equal(groundAt(scene, {x: 0, z: -20}), 0);
 });
+
+test('the Steep Hill has its own bounds: a narrow climb, wider shelves, solid cairn, goat, bell and stile', () => {
+  // Walk the whole hill from the foot to the summit stile.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('steep-hill', p, 0, -.2);
+  assert.ok(p.z < -40 && p.z >= -40.6, 'the path leads all the way up to the summit stile, which stops the visitor');
+  // The foot is closed behind you; the slopes hold the path, wider on the shelves.
+  assert.deepEqual(constrainWalk('steep-hill', {x: 0, z: 11.5}, 0, .37), {x: 0, z: 11.5});
+  assert.deepEqual(constrainWalk('steep-hill', {x: 2.6, z: 0}, .37, 0), {x: 2.6, z: 0});
+  assert.deepEqual(constrainWalk('steep-hill', {x: 4, z: -9}, .2, 0).x, 4);
+  // The cairn, the goat and the bell cannot be walked through.
+  assert.deepEqual(constrainWalk('steep-hill', {x: 2.1, z: -8.5}, .37, 0), {x: 2.1, z: -8.5});
+  assert.deepEqual(constrainWalk('steep-hill', {x: -2.1, z: -25.5}, -.37, 0), {x: -2.1, z: -25.5});
+  assert.deepEqual(constrainWalk('steep-hill', {x: -2.5, z: -37}, -.37, 0), {x: -2.5, z: -37});
+});
+
+test('the Steep Hill is a real climb in three pitches with level shelves between', () => {
+  const h = z => groundAt('steep-hill', {x: 0, z});
+  assert.equal(h(12), 0);
+  assert.equal(h(10), 0);
+  assert.equal(h(-6), 3.2);
+  assert.equal(h(-9), 3.2);
+  assert.equal(h(-11), 3.2);
+  assert.equal(h(-25), 6);
+  assert.ok(Math.abs(h(-40) - 7.2) < 1e-9);
+  let steepest = 0;
+  for (let z = 10; z > -40; z -= .5) {
+    const slope = (h(z - .5) - h(z)) / .5;
+    assert.ok(slope >= 0 && slope <= .25, 'a climb, never a wall');
+    steepest = Math.max(steepest, slope);
+  }
+  assert.ok(steepest > .15, 'much steeper than the Driveway, which is one in twenty');
+});

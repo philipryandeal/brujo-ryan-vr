@@ -30,7 +30,8 @@ test('the Gate knows the Driveway comes next, and the Steep Hill branches off it
   assert.equal(HOUSE_SPINE[1].built, true);
   assert.equal(HOUSE_SPINE[1].scene, 'driveway');
   assert.equal(HOUSE_SPINE[2].built, false);
-  assert.equal(branchesOf('the-driveway')[0].built, false);
+  assert.equal(branchesOf('the-driveway')[0].built, true);
+  assert.equal(branchesOf('the-driveway')[0].scene, 'steep-hill');
 });
 
 test('every built spine room names a registered scene, and the spine walks Gate to Driveway and back', async () => {

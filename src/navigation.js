@@ -27,7 +27,7 @@ export async function goToScene(destination, {readMs = TRANSITION_READ_MS} = {})
   if (changing || !world.canEnter(destination)) return false;
   changing = true;
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  veilText.textContent = SCENES[destination].arrivalText;
+  veilText.textContent = SCENES[destination].arrivalTextFrom?.[currentScene()] ?? SCENES[destination].arrivalText;
   veil.hidden = false;
   // Give the browser a frame to paint before starting the fade.
   await pause(reducedMotion ? 0 : 25);
@@ -70,7 +70,7 @@ if(keepOutDoorButton)keepOutDoorButton.addEventListener('click',()=>goToScene('h
 const shrineReturnButton=document.getElementById('shrine-return');
 if(shrineReturnButton)shrineReturnButton.addEventListener('click',()=>goToScene('hushing-stair'));
 
-for (const [id,destination] of [['long-way-entry','long-way'],['long-way-return','counting-house'],['key-lodge-return','threshold'],['hall-department-door','unnecessary-doors'],['hall-return','counting-house'],['weather-entry','weather-closet'],['weather-return','unnecessary-doors'],['heart-tree-return','river-house'],['lost-property-return','threshold'],['stair-up','kamidana'],['stair-return','unnecessary-doors'],['sluice-onward','shoggoth-moat'],['sluice-return','river-house'],['parlour-gap','topiary-parlour'],['parlour-return','whisper-hedges'],['driveway-door','driveway'],['driveway-return','threshold']]) {
+for (const [id,destination] of [['long-way-entry','long-way'],['long-way-return','counting-house'],['key-lodge-return','threshold'],['hall-department-door','unnecessary-doors'],['hall-return','counting-house'],['weather-entry','weather-closet'],['weather-return','unnecessary-doors'],['heart-tree-return','river-house'],['lost-property-return','threshold'],['stair-up','kamidana'],['stair-return','unnecessary-doors'],['sluice-onward','shoggoth-moat'],['sluice-return','river-house'],['parlour-gap','topiary-parlour'],['parlour-return','whisper-hedges'],['driveway-door','driveway'],['driveway-return','threshold'],['steep-hill-stile','steep-hill'],['steep-hill-return','driveway']]) {
   const button=document.getElementById(id);
   if(button)button.addEventListener('click',()=>goToScene(destination));
 }
