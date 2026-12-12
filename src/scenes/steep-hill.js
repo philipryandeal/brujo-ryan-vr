@@ -71,9 +71,12 @@ export function makeSteepHill(THREE, palette) {
   for (let i = 0; i < 24; i += 1) {
     const z = 10.5 - i * 2.1;
     if (z < -34.5) break;
+    // On the two shelves the hedges step out to the shelf edge, so the cairn and the goat stand in the open.
+    const onShelf = Math.abs(z + 8.5) < 2.6 || Math.abs(z + 25.5) < 2.6;
+    const hx = onShelf ? 4.9 : 3.5;
     for (const s of [-1, 1]) {
-      box(s * 3.5, rise(z) + 1.2, z, 1, 2.4, 2, hedge);
-      if (i % 5 === 2) cone(s * 3.5, rise(z) + 3.3, z, 1, 2.2, light);
+      box(s * hx, rise(z) + 1.2, z, 1, 2.4, 2, hedge);
+      if (i % 5 === 2) cone(s * hx, rise(z) + 3.3, z, 1, 2.2, light);
     }
   }
   for (const s of [-1, 1]) box(s * 6, rise(-37) + 1.2, -37, 1, 2.4, 8.2, hedge);
