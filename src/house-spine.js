@@ -2,6 +2,7 @@
 // Categories are walked in this order; each channel is a branch of its category.
 // The Gate is the first built spine scene (existing id: threshold).
 // The Driveway is the second (scene id: driveway), the first ordeal.
+// The Steep Hill is the Driveway's branch (scene id: steep-hill), also an ordeal.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
 
 export const HOUSE_SPINE = Object.freeze([
@@ -34,8 +35,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-steep-hill',
         name: "the-steep-hill",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'steep-hill'
       }),
     ])
   }),

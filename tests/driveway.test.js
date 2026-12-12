@@ -11,7 +11,7 @@ test('the Driveway opens off the Gate and returns the same way', () => {
   const world = createSceneManager();
   assert.equal(world.canEnter('driveway'), true);
   world.enter('driveway');
-  assert.deepEqual([...SCENES.driveway.exits], ['threshold']);
+  assert.deepEqual([...SCENES.driveway.exits], ['threshold', 'steep-hill']);
   assert.equal(world.canEnter('whisper-hedges'), false);
   world.enter('threshold');
   // The Gate keeps every passage it had.
@@ -20,9 +20,9 @@ test('the Driveway opens off the Gate and returns the same way', () => {
   assert.equal(validateSceneRegistry(), true);
 });
 
-test('Driveway residents speak only when asked, and the doors onward stay honest and closed', () => {
+test('Driveway residents speak only when asked, and the Front Yard door stays honest and closed', () => {
   const story = createKingdom();
-  for (const id of ['driveway-mailbox', 'silver-cord', 'resting-stone', 'steep-hill-stile', 'front-yard-door']) {
+  for (const id of ['driveway-mailbox', 'silver-cord', 'resting-stone', 'front-yard-door']) {
     const entry = story.meet(id);
     assert.ok(entry.choices.length >= 2);
     for (const choice of entry.choices) {
@@ -55,7 +55,7 @@ test('the Driveway stage registers real hotspots, one way home, keyboard buttons
   assert.equal(stage.group.visible,false);runtime.show('driveway');
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
-  assert.deepEqual(travel,['threshold']);
+  assert.deepEqual(travel.sort(),['steep-hill','threshold']);
   assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES.driveway.controls].sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
@@ -67,8 +67,9 @@ test('the Driveway stage registers real hotspots, one way home, keyboard buttons
   for(const id of [...SCENES.driveway.controls,'driveway-door'])assert.match(html,new RegExp(`<button id="${id}"`));
   const nav=readFileSync(new URL('../src/navigation.js',import.meta.url),'utf8');
   assert.match(nav,/\['driveway-door','driveway'\],\['driveway-return','threshold'\]/);
+  assert.match(nav,/\['steep-hill-stile','steep-hill'\]/);
   const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
   assert.match(main,/'driveway-door':\{type:'travel',destination:'driveway'\}/);
   const ui=readFileSync(new URL('../src/story-ui.js',import.meta.url),'utf8');
-  for(const id of ['driveway-mailbox','silver-cord','resting-stone','steep-hill-stile','front-yard-door'])assert.match(ui,new RegExp(`'${id}'`));
+  for(const id of ['driveway-mailbox','silver-cord','resting-stone','front-yard-door'])assert.match(ui,new RegExp(`'${id}'`));
 });

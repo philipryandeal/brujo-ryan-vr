@@ -1,4 +1,4 @@
-// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway and
+// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill and
 // the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
@@ -29,14 +29,45 @@ function blockedOnDriveway(x,z){
   return false;
 }
 
+// The Steep Hill: a narrow path in three pitches, with a level shelf between
+// each, widening at the shelves and the summit. The cairn, the goat, the bell
+// and the summit stile are solid; the stile is crossed by asking.
+function blockedOnSteepHill(x,z){
+  if(z>11.6||z< -40.6)return true;
+  const shelf=(z<= -6&&z>= -11)||(z<= -23&&z>= -28)||z< -33;
+  if(Math.abs(x)>(shelf?4.6:2.7))return true;
+  if(x>2.2&&z> -9.5&&z< -7.5)return true;       // the cairn
+  if(x< -2.2&&z> -26.5&&z< -24.5)return true;   // the Patient Goat
+  if(x< -2.6&&z> -38.2&&z< -36.2)return true;   // the bell post
+  return false;
+}
+
+// Steep Hill ground height: three pitches (about one in five) between level shelves.
+function steepHillRise(z){
+  if(z>=10)return 0;
+  if(z>=-6)return (10-z)*0.2;
+  if(z>=-11)return 3.2;
+  if(z>=-23)return 3.2+(-11-z)*(2.8/12);
+  if(z>=-28)return 6;
+  if(z>=-33)return 6+(-28-z)*0.24;
+  return 7.2;
+}
+
 // Ground height under a visitor. Most rooms are flat. The Driveway is flat by
 // the Gate's door, climbs gently (a two-unit rise over forty), then levels out.
 export function groundAt(scene,position){
+  if(scene==='steep-hill')return steepHillRise(position.z);
   if(scene!=='driveway')return 0;
   return clamp((10-position.z)/40*2,0,2);
 }
 
 export function constrainWalk(scene,position,dx,dz) {
+  if(scene==='steep-hill'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
+    if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
   if(scene==='driveway'){
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnDriveway(next.x,position.z))next.x=position.x;

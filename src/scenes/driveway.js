@@ -2,8 +2,8 @@
 // Conceived, written and built by Knotwick (Grok Goblin), from Nettle's spine brief.
 // A long gravel road that climbs gently away from the Gate. It asks a little of the
 // legs and the will, and nothing else: no score, no hurry, a stone to sit on, and a
-// silver cord to hold. The Steep Hill and the Front Yard doors are honest and closed
-// until those rooms are built. All geometry and text are local.
+// silver cord to hold. The Steep Hill stile now opens onto the climb (scene 019); the
+// Front Yard door stays honest and closed until that room is built. All geometry and text are local.
 import {groundAt} from '../walk-bounds.js';
 
 export function makeDriveway(THREE, palette) {
@@ -67,7 +67,7 @@ export function makeDriveway(THREE, palette) {
     }
   }
   for (const s of [-1, 1]) box(s * 6, rise(-34) + 1.4, -34.4, 1, 2.8, 9.4, hedge);
-  // To the left, the Steep Hill rises much more steeply than the Driveway, and waits.
+  // To the left, the Steep Hill rises much more steeply than the Driveway.
   cone(-12, 5, -14, 8, 11, hedge);
   cone(-17, 3.5, -6, 6, 7.5, hedge);
   ball(-12, 10.6, -14, 0.4, orange);
@@ -115,14 +115,14 @@ export function makeDriveway(THREE, palette) {
   box(0, 2.1, 14.35, 2.6, 4.2, 0.1, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), back);
   back.add(sign(['BACK TO', 'THE GATE'], 0, 5.5, 14.0, 3.2, back));
 
-  // Honest closed doors. They speak when asked, and lead nowhere yet.
+  // The Steep Hill stile is a real passage now. The Front Yard door is honest and still closed.
   const steepHill = new THREE.Group();
   steepHill.position.set(-3.9, rise(-12), -12);
   group.add(steepHill);
   for (const z of [-1.4, 1.4]) box(0, 0.7, z, 0.25, 1.4, 0.25, stone, steepHill);
   for (const y of [0.45, 0.85, 1.25]) box(0, y, 0, 0.12, 0.12, 2.8, dark, steepHill);
   box(-0.3, 0.2, 0, 0.6, 0.3, 1.2, stone, steepHill); // the step of the stile
-  const steepSign = sign(['THE STEEP HILL', 'STILL GROWING'], -3.6, rise(-12) + 2.5, -12, 3.2);
+  const steepSign = sign(['THE STEEP HILL', 'CLIMB IF YOU LIKE'], -3.6, rise(-12) + 2.5, -12, 3.2);
   steepSign.rotation.y = Math.PI / 2;
 
   const frontYard = new THREE.Group();
@@ -159,7 +159,7 @@ export function makeDriveway(THREE, palette) {
       'driveway-mailbox': { type: 'story', id: 'driveway-mailbox' },
       'silver-cord': { type: 'story', id: 'silver-cord' },
       'resting-stone': { type: 'story', id: 'resting-stone' },
-      'steep-hill-stile': { type: 'story', id: 'steep-hill-stile' },
+      'steep-hill-stile': { type: 'travel', destination: 'steep-hill' },
       'front-yard-door': { type: 'story', id: 'front-yard-door' },
       'driveway-return': { type: 'travel', destination: 'threshold' }
     },

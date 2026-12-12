@@ -22,6 +22,7 @@ import {makeHushingStair} from './scenes/hushing-stair.js';
 import {makeSluice} from './scenes/sluice.js';
 import {makeTopiaryParlour} from './scenes/topiary-parlour.js';
 import {makeDriveway} from './scenes/driveway.js';
+import {makeSteepHill} from './scenes/steep-hill.js';
 
 const stage=document.getElementById('stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x476f95);scene.fog=new THREE.FogExp2(0x476f95,.017);
@@ -150,6 +151,7 @@ const hushingStair=makeHushingStair(THREE,V);scene.add(hushingStair.group);
 const sluice=makeSluice(THREE,V);scene.add(sluice.group);
 const topiaryParlour=makeTopiaryParlour(THREE,V);scene.add(topiaryParlour.group);
 const driveway=makeDriveway(THREE,V);scene.add(driveway.group);
+const steepHill=makeSteepHill(THREE,V);scene.add(steepHill.group);
 // Scene 001 is legacy geometry adapted to the same contract as contributed scenes.
 // Once a new scene is reviewed, the steward registers its stage here and its
 // metadata in scene-manager.js; the interaction and navigation engines stay put.
@@ -184,19 +186,24 @@ const stages=createStageRuntime({
   'hushing-stair':hushingStair,
   sluice,
   'topiary-parlour':topiaryParlour,
-  driveway
+  driveway,
+  'steep-hill':steepHill
 },SCENES);
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
-function startZ(id){
+// Coming over the stile from the Steep Hill, you land at the top of the Driveway.
+function startZ(id,from){
+  if(id==='driveway'&&from==='steep-hill')return -31.5;
   if(id==='oracle-room')return 6.5;
   if(id==='kamidana')return 4.2;
   return 10;
 }
+let lastScene=currentScene();
 onSceneEnter(id=>{
+  const from=lastScene;lastScene=id;
   stages.show(id);
   scene.background.setHex(SCENES[id].appearance.background);
   torch.color.setHex(SCENES[id].appearance.torch);
-  camera.position.set(0,1.65,startZ(id));yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2,-10);
+  const sz=startZ(id,from);camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);
   document.getElementById('reset').textContent=SCENES[id].appearance.resetLabel;
 });
 let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,moved=false;const canvas=renderer.domElement;

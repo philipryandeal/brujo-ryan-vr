@@ -144,18 +144,60 @@ const RESIDENTS = {
       }
     ]
   },
-  'steep-hill-stile': {
-    name: 'The Steep Hill Stile',
-    greeting: 'A wooden stile in a gap of the hedge, and beyond it a path that tilts sharply up into the hill. The sign says #' + branchesOf('the-driveway')[0].name + '. That path is still growing, and the stile is not open yet.',
-    returnGreeting: 'Still closed. The hill is still finding its footing. You may rest a moment and carry on up the Driveway.',
+  'hill-cairn': {
+    name: 'The Cairn',
+    greeting: 'A small cairn on the first shelf, tidy as a sentence. A very small goblin with a very large apron is setting a pebble on top and humming. She does not look up. It is not rudeness; it is balance.',
+    returnGreeting: 'The cairn is a stone taller than you left it. The goblin is humming the same tune, a little flatter.',
     questions: [
       {
-        id: 'when', label: 'When will it open?',
-        reply: 'When the Steep Hill is built, this stile will say so. Until then it tells the truth and stays shut.'
+        id: 'who', label: 'Who are you?',
+        reply: 'Tamp. I lay one stone per visitor, so the hill knows you were here. Not who you were. Only that you were. It is the whole of the job and I am very good at it.'
       },
       {
-        id: 'what', label: 'What is up there?',
-        reply: 'A climb, steeper than this one, and a way back down to the top of the Driveway. Somewhere in the long grass, a goblin is humming and laying stones.'
+        id: 'stone', label: 'May I add a stone?',
+        reply: 'You may think of one. I will lay it. Your hands are for the climbing, and mine are for the stone, and between us the hill is satisfied.'
+      },
+      {
+        id: 'far', label: 'How much farther is it?',
+        reply: 'Two more pitches, and each one has a shelf. The shelves are for sitting. Nobody has ever been timed on this hill and nobody will start today.'
+      }
+    ]
+  },
+  'hill-goat': {
+    name: 'The Patient Goat',
+    greeting: 'On the second shelf, exactly where the path is flattest, a goat is standing on duty. It has the posture of someone who has watched many people discover their legs. It chews thoughtfully.',
+    returnGreeting: 'The goat nods once, the way you nod at someone you have decided to like.',
+    questions: [
+      {
+        id: 'hard', label: 'Is this the hard part?',
+        reply: 'Mm. The hard part is whichever part you are standing on. The last pitch is shorter than it looks, and kinder than the first. Breathe out longer than you breathe in.'
+      },
+      {
+        id: 'down', label: 'How do I get down?',
+        reply: 'There is no shame in a goat\'s answer: the stile at the top takes you over onto the Driveway, and the Driveway goes down as gently as it went up. The way back to the Gate is always open from there.'
+      },
+      {
+        id: 'sit', label: 'May I rest here?',
+        reply: 'Rest is part of the climbing. The goat has been resting on this shelf since before the hill had a name, and has never once been late.'
+      }
+    ]
+  },
+  'hill-bell': {
+    name: 'The Summit Bell',
+    greeting: 'At the top, a brass bell hangs from a stone post, polished by wind. A small sign says you climbed, and that ringing it is up to you. Down below, the whole road is a thread of orange gravel.',
+    returnGreeting: 'The bell sways a little when you arrive, as if it remembered you.',
+    questions: [
+      {
+        id: 'ring', label: 'Ring the bell.',
+        reply: 'One round, clean note rolls out over the valley. Somewhere far below, a goat looks up, a goblin sets down a pebble, and the gravel of the Driveway shifts like a dog turning over in its sleep.'
+      },
+      {
+        id: 'quiet', label: 'Leave it quiet.',
+        reply: 'The bell is not offended. It rings itself, quietly, in the wind, for everyone who climbed and chose to stay silent about it.'
+      },
+      {
+        id: 'view', label: 'Look at the view.',
+        reply: 'There is the Driveway, and the Gate beyond it, small and orange. Past the stile, the road levels out beside the wall of the Front Yard, and one window in the house is lit.'
       }
     ]
   },
@@ -1032,6 +1074,13 @@ const AMBIENT = {
     'A moth lands on the mailbox flag and is briefly mistaken for mail.',
     'Up on the Steep Hill, someone small is humming and laying stones.',
     'In the house beyond the wall, the lit window flickers, as if a page were turned.'
+  ],
+  'steep-hill': [
+    'Somewhere above you, someone is humming and setting a pebble on a cairn.',
+    'The goat on the second shelf has not moved, but its opinion of you has improved.',
+    'The path stands on its toes, and you stand on yours.',
+    'Far below, the Gate is small and orange, and the hedges are whispering kindly about you.',
+    'At the top, a brass bell moves a little in the wind, thinking about being rung.'
   ],
   'lost-property': [
     'STAMP. Biscuit has accepted something into inventory. It was a moth. The moth disagrees.',
