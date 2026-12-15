@@ -153,12 +153,13 @@ export const SCENES = Object.freeze({
   driveway: Object.freeze({
     number: '018',
     title: 'The Driveway',
-    exits: Object.freeze(['threshold', 'steep-hill']),
+    exits: Object.freeze(['threshold', 'steep-hill', 'front-yard']),
     controls: Object.freeze(['driveway-mailbox', 'silver-cord', 'resting-stone', 'steep-hill-stile', 'front-yard-door', 'driveway-return']),
     arrivalText: 'The Orange Thread runs on ahead as gravel. The road begins to climb, slowly, and asks only for your legs and a little of your will.',
     // Coming over the stile from the Steep Hill, you land at the top, not the foot.
     arrivalTextFrom: Object.freeze({
-      'steep-hill': 'The stile creaks, the gravel takes your weight, and the Driveway is level beneath you again. The Orange Thread is waiting at the top, pretending it was never worried.'
+      'steep-hill': 'The stile creaks, the gravel takes your weight, and the Driveway is level beneath you again. The Orange Thread is waiting at the top, pretending it was never worried.',
+      'front-yard': 'The stone gate swings shut behind you, politely, and the gravel is under your feet again. The road goes down as gently as it went up.'
     }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Road' })
@@ -172,6 +173,16 @@ export const SCENES = Object.freeze({
     arrivalText: 'The Orange Thread leaves the gravel and takes to the grass. The path stands up on its toes. It will let you stop whenever you like, and it will not tell anyone.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Hill' })
+  }),
+  // Spine scene 3 of the house (see house-spine.js): THE FRONT YARD, a soft place after the climb.
+  'front-yard': Object.freeze({
+    number: '020',
+    title: 'The Front Yard',
+    exits: Object.freeze(['driveway']),
+    controls: Object.freeze(['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door', 'front-yard-return']),
+    arrivalText: 'The Orange Thread leaves the gravel and takes to the flagstones. The ground goes flat, the grass goes on, and the house waits at the far end of it, in no hurry whatever.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Lawn' })
   })
 });
 
