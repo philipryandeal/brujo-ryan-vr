@@ -125,6 +125,12 @@ function makeStages() {
       hotspots: { bell: [{ parent: null }] },
       actions: { bell: { type: 'story', id: 'hill-bell' } },
       update() {}
+    },
+    'front-yard': {
+      group: { visible: false },
+      hotspots: { birdbath: [{ parent: null }] },
+      actions: { birdbath: { type: 'story', id: 'yard-birdbath' } },
+      update() {}
     }
   };
 }

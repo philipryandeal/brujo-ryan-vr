@@ -17,10 +17,10 @@ test('the Steep Hill branches off the Driveway and the way back lands at the Dri
   assert.equal(world.canEnter('threshold'), false);
   world.enter('driveway');
   assert.ok(SCENES.driveway.exits.includes('threshold'));
-  // The Driveway's door to the Front Yard stays closed: no Front Yard scene exists.
-  assert.equal(SCENES['front-yard'], undefined);
+  // The Driveway's top door leads on to the Front Yard (scene 020).
+  assert.ok(SCENES.driveway.exits.includes('front-yard'));
   assert.equal(branchesOf('the-driveway')[0].scene, 'steep-hill');
-  assert.equal(spineRoom('the-front-yard').built, false);
+  assert.equal(spineRoom('the-front-yard').built, true);
   assert.equal(validateSceneRegistry(), true);
 });
 
@@ -31,7 +31,7 @@ test('arriving back on the Driveway from the hill has its own readable transitio
   const nav = readFileSync(new URL('../src/navigation.js', import.meta.url), 'utf8');
   assert.match(nav, /arrivalTextFrom\?\.\[currentScene\(\)\]/);
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-  assert.match(main, /id==='driveway'&&from==='steep-hill'\)return -31\.5/);
+  assert.match(main, /id==='driveway'&&\(from==='steep-hill'\|\|from==='front-yard'\)\)return -31\.5/);
 });
 
 test('Steep Hill residents speak only when asked and open no doors', () => {

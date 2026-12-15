@@ -201,18 +201,68 @@ const RESIDENTS = {
       }
     ]
   },
-  'front-yard-door': {
-    name: 'The Front Yard Door',
-    greeting: 'The road levels out at a stone wall and a door. Over the wall, a roofline and one lit window. ' + nextAlongSpine('the-driveway').name + ' is not open yet.',
-    returnGreeting: 'Still closed. The yard is still growing its grass. The Resting Stone is right there, if you would like to wait with it.',
+  // The Front Yard (spine scene 3). Nothing here speaks until asked, and nothing here opens a door.
+  'yard-birdbath': {
+    name: 'The Birdbath',
+    greeting: 'A shallow stone bowl on a stem, full to the brim with a small, exact piece of the sky. A bird the size of a button is taking its time with a bath, and does not mind company.',
+    returnGreeting: 'The bowl has a different piece of sky in it today. The button-sized bird nods, as to a regular.',
+    questions: [
+      {
+        id: 'bird', label: 'Who is the bird?',
+        reply: 'Pip. Pip is the Yard\'s whole welcoming committee, and takes the job seriously, which is why the bath takes so long. Pip counts every visitor and tells no one the total.'
+      },
+      {
+        id: 'sky', label: 'Is that really the sky?',
+        reply: 'A small sample, on loan. The Yard asked politely and the sky said yes, provided the water is returned at dusk. It always is. Nobody has caught it happening.'
+      }
+    ]
+  },
+  'yard-mower': {
+    name: 'Clover, the Push-Mower',
+    greeting: 'A rust-red push-mower, parked in grass it has not mown for a very long time. Its handle leans as if on a shoulder. It is snoring, in a small mechanical way.',
+    returnGreeting: 'Clover opens one wheel, sees it is you, and goes back to sleep.',
+    questions: [
+      {
+        id: 'mow', label: 'Shouldn\'t you be mowing?',
+        reply: 'Clover mumbles that the grass has agreed to stay at exactly this height, and that a mower\'s true work is to be ready. Being ready is very tiring. A nap is part of the job.'
+      },
+      {
+        id: 'name', label: 'Why Clover?',
+        reply: 'Because the first thing it ever cut was a clover, and it apologised so hard the clover came back. Now the clover lives in the left wheel and keeps the peace.'
+      },
+      {
+        id: 'nap', label: 'Let it sleep.',
+        reply: 'You tiptoe. The grass leans in to listen to you tiptoeing, and for a moment the whole Yard is very, very quiet. It is the good kind.'
+      }
+    ]
+  },
+  'yard-hose': {
+    name: 'The Hose',
+    greeting: 'A green garden hose, coiled neatly by a brass tap on the hedge wall. It uncoils one loop to look at you, and coils itself again, as if embarrassed to be caught being eager.',
+    returnGreeting: 'The hose has rearranged its coil to look casual. It does not look casual.',
+    questions: [
+      {
+        id: 'help', label: 'Can I help water something?',
+        reply: 'The hose would love that more than anything, but it is not allowed to water the Yard without a note from the Orange Thread, and the Orange Thread has not signed one since spring. It will wait.'
+      },
+      {
+        id: 'tap', label: 'What does the tap say?',
+        reply: 'The tap drips twice, slowly, in a rhythm that sounds a great deal like \"take your time.\" The hose says it does not know how the tap learned that. It suspects the Road.'
+      }
+    ]
+  },
+  'verandah-door': {
+    name: 'The Verandah Gate',
+    greeting: 'A low iron gate under a porch gable at the far end of the lawn. Past it, the house, and one lit window. ' + nextAlongSpine('the-front-yard').name + ' is not open yet.',
+    returnGreeting: 'Still shut. The gate is not sorry, only honest. The lawn is a fine place to wait, and the birdbath is right there.',
     questions: [
       {
         id: 'when', label: 'When will it open?',
-        reply: 'When the Front Yard is built, this door will say so. Until then it stays shut. It is not sorry, only honest.'
+        reply: 'When the Verandah is built, this gate will say so. Until then it stays shut, and the Yard is quite content to be the last stop for now.'
       },
       {
         id: 'back', label: 'How do I get back?',
-        reply: 'The road goes down as well as up. Walk back to the foot of it, and the Gate\'s door is there, standing open the way you left it.'
+        reply: 'The stone gate behind you, at the foot of the lawn, opens onto the top of the Driveway. From there the road goes down as gently as it went up, all the way to the Gate.'
       }
     ]
   },
@@ -1074,6 +1124,13 @@ const AMBIENT = {
     'A moth lands on the mailbox flag and is briefly mistaken for mail.',
     'Up on the Steep Hill, someone small is humming and laying stones.',
     'In the house beyond the wall, the lit window flickers, as if a page were turned.'
+  ],
+  'front-yard': [
+    'On the lawn, something very small is mowing a very small stripe, and getting it wrong with great confidence.',
+    'The birdbath ripples. Pip has counted you, and is not telling.',
+    'Clover snores, and the long grass snores along, a half-beat behind.',
+    'The hose lets out one loop, then, thinking better of it, takes it back.',
+    'In the house beyond the gate, the lit window flickers, as if a page were turned.'
   ],
   'steep-hill': [
     'Somewhere above you, someone is humming and setting a pebble on a cairn.',

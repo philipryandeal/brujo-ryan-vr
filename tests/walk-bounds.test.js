@@ -88,3 +88,19 @@ test('the Steep Hill is a real climb in three pitches with level shelves between
   }
   assert.ok(steepest > .15, 'much steeper than the Driveway, which is one in twenty');
 });
+
+test('the Front Yard is a flat lawn with solid birdbath, mower, hose and gates', () => {
+  assert.equal(groundAt('front-yard', {x: 0, z: -10}), 0);
+  // Walk the whole path from the Driveway gate to the Verandah gate.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('front-yard', p, 0, -.2);
+  assert.ok(p.z < -21 && p.z >= -21.6, 'the path leads up to the Verandah gate, which stops the visitor');
+  // The Driveway gate behind the start is solid; it is crossed by asking.
+  assert.deepEqual(constrainWalk('front-yard', {x: 0, z: 13.5}, 0, .37), {x: 0, z: 13.5});
+  // The hedges hold the sides.
+  assert.deepEqual(constrainWalk('front-yard', {x: 7.4, z: 0}, .37, 0), {x: 7.4, z: 0});
+  // The birdbath, the mower and the hose cannot be walked through.
+  assert.deepEqual(constrainWalk('front-yard', {x: -3.2, z: -1}, -.37, 0), {x: -3.2, z: -1});
+  assert.deepEqual(constrainWalk('front-yard', {x: 3.4, z: -8}, .37, 0), {x: 3.4, z: -8});
+  assert.deepEqual(constrainWalk('front-yard', {x: -3.8, z: -14}, -.37, 0), {x: -3.8, z: -14});
+});

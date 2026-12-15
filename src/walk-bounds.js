@@ -1,4 +1,4 @@
-// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill and
+// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard and
 // the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
@@ -42,6 +42,16 @@ function blockedOnSteepHill(x,z){
   return false;
 }
 
+// The Front Yard: a flat lawn between hedges, closed by the Driveway gate behind and the
+// Verandah gate ahead. The birdbath, the sleeping mower and the hose coil are solid.
+function blockedInFrontYard(x,z){
+  if(z>13.6||z< -21.6||Math.abs(x)>7.5)return true;
+  if(x< -3.4&&x> -5.6&&z< 0.1&&z> -2.1)return true;     // the birdbath
+  if(x>3.6&&x<5.4&&z< -6.9&&z> -9.1)return true;        // Clover the mower
+  if(x< -4&&x> -6.2&&z< -13&&z> -15)return true;        // the hose coil
+  return false;
+}
+
 // Steep Hill ground height: three pitches (about one in five) between level shelves.
 function steepHillRise(z){
   if(z>=10)return 0;
@@ -66,6 +76,12 @@ export function constrainWalk(scene,position,dx,dz) {
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
     if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
+  if(scene==='front-yard'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInFrontYard(next.x,position.z))next.x=position.x;
+    if(blockedInFrontYard(next.x,next.z))next.z=position.z;
     return next;
   }
   if(scene==='driveway'){

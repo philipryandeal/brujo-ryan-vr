@@ -2,8 +2,8 @@
 // Conceived, written and built by Knotwick (Grok Goblin), from Nettle's spine brief.
 // A long gravel road that climbs gently away from the Gate. It asks a little of the
 // legs and the will, and nothing else: no score, no hurry, a stone to sit on, and a
-// silver cord to hold. The Steep Hill stile now opens onto the climb (scene 019); the
-// Front Yard door stays honest and closed until that room is built. All geometry and text are local.
+// silver cord to hold. The Steep Hill stile opens onto the climb (scene 019) and the
+// door at the top opens onto the Front Yard (scene 020). All geometry and text are local.
 import {groundAt} from '../walk-bounds.js';
 
 export function makeDriveway(THREE, palette) {
@@ -115,7 +115,7 @@ export function makeDriveway(THREE, palette) {
   box(0, 2.1, 14.35, 2.6, 4.2, 0.1, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), back);
   back.add(sign(['BACK TO', 'THE GATE'], 0, 5.5, 14.0, 3.2, back));
 
-  // The Steep Hill stile is a real passage now. The Front Yard door is honest and still closed.
+  // The Steep Hill stile and the Front Yard door are both real passages now.
   const steepHill = new THREE.Group();
   steepHill.position.set(-3.9, rise(-12), -12);
   group.add(steepHill);
@@ -132,7 +132,7 @@ export function makeDriveway(THREE, palette) {
   for (const x of [-1.5, 1.5]) box(x, 2.2, 0.06, 0.4, 4.6, 0.55, stone, frontYard);
   box(0, 4.6, 0.06, 3.4, 0.4, 0.55, orange, frontYard);
   box(0, 2.2, 0.16, 2.6, 4.4, 0.22, dark, frontYard);
-  frontYard.add(sign(['THE FRONT YARD', 'STILL GROWING'], 0, 5.55, 0.28, 3.2, frontYard));
+  frontYard.add(sign(['THE FRONT YARD', 'WALK ON IN'], 0, 5.55, 0.28, 3.2, frontYard));
   // Past the wall, the roofline of the house, one window lit.
   box(0, rise(-38) + 7.5, -46, 14, 4, 4, dark);
   cone(0, rise(-38) + 11, -46, 9.5, 4, stone).rotation.y = Math.PI / 4;
@@ -160,7 +160,7 @@ export function makeDriveway(THREE, palette) {
       'silver-cord': { type: 'story', id: 'silver-cord' },
       'resting-stone': { type: 'story', id: 'resting-stone' },
       'steep-hill-stile': { type: 'travel', destination: 'steep-hill' },
-      'front-yard-door': { type: 'story', id: 'front-yard-door' },
+      'front-yard-door': { type: 'travel', destination: 'front-yard' },
       'driveway-return': { type: 'travel', destination: 'threshold' }
     },
     update(t) {

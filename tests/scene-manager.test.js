@@ -17,9 +17,9 @@ test('only discovered adjacent thresholds can be crossed', () => {
 });
 
 test('scene registry contains no map or unbuilt destinations', () => {
-  assert.deepEqual(Object.keys(SCENES).sort(),['counting-house','driveway','heart-tree','hushing-stair','kamidana','long-way','lost-property','oracle-room','questionable-keys','river-house','shoggoth-moat','sluice','steep-hill','threshold','topiary-parlour','unnecessary-doors','waiting-hall','weather-closet','whisper-hedges']);
+  assert.deepEqual(Object.keys(SCENES).sort(),['counting-house','driveway','front-yard','heart-tree','hushing-stair','kamidana','long-way','lost-property','oracle-room','questionable-keys','river-house','shoggoth-moat','sluice','steep-hill','threshold','topiary-parlour','unnecessary-doors','waiting-hall','weather-closet','whisper-hedges']);
   assert.equal(validateSceneRegistry(), true);
-  assert.deepEqual(Object.values(SCENES).map(scene => scene.number), ['001', '002', '003', '005', '006', '007', '008', '009', '010', '011', '004', '013', '012', '014', '015', '016', '017', '018', '019']);
+  assert.deepEqual(Object.values(SCENES).map(scene => scene.number), ['001', '002', '003', '005', '006', '007', '008', '009', '010', '011', '004', '013', '012', '014', '015', '016', '017', '018', '019', '020']);
 });
 
 test('new contributions cannot strand visitors or create duplicate scene numbers', () => {
@@ -62,7 +62,8 @@ test('every scene declares whether the snore may be heard there', () => {
     sluice: 'indoor',
     'topiary-parlour': 'outdoor',
     driveway: 'outdoor',
-    'steep-hill': 'outdoor'
+    'steep-hill': 'outdoor',
+    'front-yard': 'outdoor'
   });
   const withoutSetting = (number, exits) => ({
     number, title: 'Example', exits, controls: ['gate'],
