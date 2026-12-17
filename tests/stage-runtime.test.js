@@ -131,6 +131,12 @@ function makeStages() {
       hotspots: { birdbath: [{ parent: null }] },
       actions: { birdbath: { type: 'story', id: 'yard-birdbath' } },
       update() {}
+    },
+    sundial: {
+      group: { visible: false },
+      hotspots: { dial: [{ parent: null }] },
+      actions: { dial: { type: 'story', id: 'sundial-dial' } },
+      update() {}
     }
   };
 }

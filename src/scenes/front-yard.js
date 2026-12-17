@@ -4,8 +4,9 @@
 // a flagstone path with the Orange Thread running up it, a birdbath, a push-mower asleep in the
 // long grass, and a coiled hose. It is a breather, not an ordeal. The way back is the stone gate
 // to the Driveway; the Verandah's gate at the far end is honest and closed until that room is built.
-// (#the-sundial and #a-place-to-lay-in-the-sun are the Yard's branches; they are not built yet,
-// so no door to them is registered.) All geometry and text are local.
+// (#the-sundial, the Yard's first branch, is built: a small gate in the right hedge opens onto its
+// garden, scene id sundial. #a-place-to-lay-in-the-sun is not built yet, so no door to it is
+// registered.) All geometry and text are local.
 export function makeFrontYard(THREE, palette) {
   const group = new THREE.Group();
   group.visible = false;
@@ -56,6 +57,7 @@ export function makeFrontYard(THREE, palette) {
   for (let i = 0; i < 17; i += 1) {
     const z = 12.5 - i * 2.2;
     for (const s of [-1, 1]) {
+      if (s === 1 && i === 4) continue; // a gap in the right hedge, for the Sundial's gate
       box(s * 8.1, 1.4, z, 1, 2.8, 2.1, hedge);
       if (i % 4 === 1) cone(s * 8.1, 3.9, z, 1.1, 2.4, light);
     }
@@ -68,6 +70,16 @@ export function makeFrontYard(THREE, palette) {
   box(0, 4.5, 14.2, 3.4, 0.4, 0.5, orange, back);
   box(0, 2.1, 14.35, 2.6, 4.2, 0.1, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), back);
   sign(['BACK TO', 'THE DRIVEWAY'], 0, 5.5, 14.0, 3.2, back);
+
+  // The Sundial's gate: a small stone gate set in a gap in the right hedge, on the way up to the mower.
+  const sundialGate = new THREE.Group();
+  sundialGate.position.set(8.1, 0, 3.7);
+  group.add(sundialGate);
+  for (const z of [-1.05, 1.05]) box(0, 1.5, z, 0.9, 3.0, 0.35, stone, sundialGate);
+  box(0, 3.15, 0, 0.9, 0.3, 2.45, orange, sundialGate);
+  box(0.2, 1.45, 0, 0.1, 2.9, 1.75, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), sundialGate);
+  const sundialSign = sign(['THE SUNDIAL', 'TAKE YOUR TIME'], 6.0, 2.3, 3.7, 2.4);
+  sundialSign.rotation.y = -Math.PI / 2;
 
   // The birdbath, left of the path. It holds a little of the sky.
   const birdbath = new THREE.Group();
@@ -130,6 +142,7 @@ export function makeFrontYard(THREE, palette) {
       'yard-mower': [mower, mowerSign],
       'yard-hose': [hoseCoil, hoseSign],
       'verandah-door': [verandah],
+      'sundial-gate': [sundialGate, sundialSign],
       'front-yard-return': [back]
     },
     actions: {
@@ -137,6 +150,7 @@ export function makeFrontYard(THREE, palette) {
       'yard-mower': { type: 'story', id: 'yard-mower' },
       'yard-hose': { type: 'story', id: 'yard-hose' },
       'verandah-door': { type: 'story', id: 'verandah-door' },
+      'sundial-gate': { type: 'travel', destination: 'sundial' },
       'front-yard-return': { type: 'travel', destination: 'driveway' }
     },
     update(t) {

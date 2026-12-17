@@ -178,11 +178,25 @@ export const SCENES = Object.freeze({
   'front-yard': Object.freeze({
     number: '020',
     title: 'The Front Yard',
-    exits: Object.freeze(['driveway']),
-    controls: Object.freeze(['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door', 'front-yard-return']),
+    exits: Object.freeze(['driveway', 'sundial']),
+    controls: Object.freeze(['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door', 'sundial-gate', 'front-yard-return']),
     arrivalText: 'The Orange Thread leaves the gravel and takes to the flagstones. The ground goes flat, the grass goes on, and the house waits at the far end of it, in no hurry whatever.',
+    // Coming back through the hedge gate from the Sundial, you are on the lawn again.
+    arrivalTextFrom: Object.freeze({
+      sundial: 'The little hedge gate clicks shut behind you, softly, and the Front Yard is green and flat again. The Orange Thread is on the flagstones, lying down for a moment.'
+    }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Lawn' })
+  }),
+  // Branch scene off the Front Yard (see house-spine.js): THE SUNDIAL, time and loafing before the knock.
+  sundial: Object.freeze({
+    number: '021',
+    title: 'The Sundial',
+    exits: Object.freeze(['front-yard']),
+    controls: Object.freeze(['sundial-dial', 'sundial-bench', 'sundial-tortoise', 'sundial-return']),
+    arrivalText: 'The Orange Thread slips through a gap in the hedge and curls up on the gravel to rest. A stone sundial keeps the time here, slowly, and nobody is checking.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look to the Sundial' })
   })
 });
 

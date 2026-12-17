@@ -266,6 +266,59 @@ const RESIDENTS = {
       }
     ]
   },
+  'sundial-dial': {
+    name: 'The Sundial',
+    greeting: 'A round stone dial on a squat pedestal, in the middle of a small garden. A brass gnomon stands on it like a folded fin, and its shadow lies across the face, pointing at an hour it seems quite pleased with.',
+    returnGreeting: 'The shadow has moved a little since you were last here. The Sundial says that was the plan all along.',
+    questions: [
+      {
+        id: 'time', label: 'What time is it?',
+        reply: 'The Sundial says it is exactly the time it is, and that anyone wanting it more precise is welcome to ask the house. The house is not answering. It is getting ready for a knock.'
+      },
+      {
+        id: 'shadow', label: 'Does your shadow mind?',
+        reply: 'Not at all. The shadow is the only part of the Sundial that gets to lie down all day, and it takes the job seriously. It has never once been late, mostly because nobody has ever set it a time.'
+      },
+      {
+        id: 'pebbles', label: 'What are the pebbles for?',
+        reply: 'Hours, says the Sundial, though it has lost count of how many it has. Quill keeps borrowing them to mark where the best sun patches were. The Sundial lets this happen. Pebbles come back. Afternoons, mostly, do not.'
+      }
+    ]
+  },
+  'sundial-bench': {
+    name: 'The Loafing Bench',
+    greeting: 'A low stone bench with a cushion of moss, set to one side of the sundial where the shade is kind. A small sign on it says LOAF HERE. THE KNOCK CAN WAIT. The moss has been keeping a seat warm.',
+    returnGreeting: 'The moss has kept your place. It would like you to know it did not have to.',
+    questions: [
+      {
+        id: 'sit', label: 'Is sitting allowed?',
+        reply: 'Sitting is encouraged. Lying down is admired. Leaving is permitted and will not be mentioned to anyone. The bench has one rule, which is that nobody on it has to be anywhere.'
+      },
+      {
+        id: 'knock', label: 'Should I be knocking by now?',
+        reply: 'The bench considers this. No, it decides. The knock has not started, and the door has not noticed you are missing, because the door does not know you yet. Sit a while. Loafing is how the Yard gets ready.'
+      }
+    ]
+  },
+  'sundial-tortoise': {
+    name: 'Quill, the Tortoise',
+    greeting: 'A tortoise in a bright patch of sun beside the sundial, shell the colour of an old satchel. It is doing nothing, thoroughly. It turns its head toward you at the speed of a slow afternoon.',
+    returnGreeting: 'Quill has moved about one pebble\'s width since you left. It greets you as a fellow loiterer.',
+    questions: [
+      {
+        id: 'doing', label: 'What are you doing?',
+        reply: 'Warming, says Quill. It is a full-time occupation, and Quill is very good at it. Hurrying, it adds, is just warming done badly.'
+      },
+      {
+        id: 'race', label: 'Ever raced a hare?',
+        reply: 'Quill blinks, slowly. It has heard the story. It thinks the hare should have stopped to loaf, and that everyone would have had a nicer afternoon, including the hare.'
+      },
+      {
+        id: 'name', label: 'Why Quill?',
+        reply: 'Because it once tried to write its name in the gravel with one claw and got as far as Q. The Sundial\'s shadow finished the rest by evening. Quill considers that a collaboration.'
+      }
+    ]
+  },
   hedge: {
     name: 'The Hedge, Acting Receptionist',
     greeting: 'Ahem. You must be the new person. We are not accepting visitors today. Kindly ignore that WELCOME sign.',
@@ -1131,6 +1184,13 @@ const AMBIENT = {
     'Clover snores, and the long grass snores along, a half-beat behind.',
     'The hose lets out one loop, then, thinking better of it, takes it back.',
     'In the house beyond the gate, the lit window flickers, as if a page were turned.'
+  ],
+  sundial: [
+    'The gnomon\'s shadow leans a little, as if stretching.',
+    'Quill blinks, which takes a while, and seems satisfied with how it went.',
+    'The moss on the loafing bench sighs, comfortably.',
+    'A pebble rolls one inch toward the sundial and stops, having done enough.',
+    'Beyond the hedge gate, the Front Yard is quiet, and Clover is still asleep.'
   ],
   'steep-hill': [
     'Somewhere above you, someone is humming and setting a pebble on a cairn.',

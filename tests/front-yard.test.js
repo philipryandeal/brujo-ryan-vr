@@ -22,15 +22,15 @@ test('the Front Yard is the Driveway\'s next spine scene and the way back lands 
   world.enter('driveway');
   assert.equal(world.canEnter('front-yard'), true);
   world.enter('front-yard');
-  assert.deepEqual([...SCENES['front-yard'].exits], ['driveway']);
+  assert.deepEqual([...SCENES['front-yard'].exits], ['driveway', 'sundial']);
   assert.equal(world.canEnter('threshold'), false);
   assert.equal(world.canEnter('steep-hill'), false);
   world.enter('driveway');
   assert.equal(nextAlongSpine('the-driveway').id, 'the-front-yard');
   assert.equal(spineRoom('the-front-yard').built, true);
   assert.equal(spineRoom('the-front-yard').scene, 'front-yard');
-  // Its branches and the Verandah are not built, so no door to them is registered.
-  assert.ok(branchesOf('the-front-yard').every(branch => !branch.built && branch.scene === null));
+  // Its first branch, the Sundial, is built; its second branch and the Verandah are not, so no door to them is registered.
+  assert.deepEqual(branchesOf('the-front-yard').map(branch => [branch.id, branch.built, branch.scene]), [['the-sundial', true, 'sundial'], ['a-place-to-lay-in-the-sun', false, null]]);
   assert.equal(spineRoom('the-verandah').built, false);
   assert.equal(SCENES.verandah, undefined);
   assert.equal(validateSceneRegistry(), true);
@@ -74,7 +74,7 @@ test('the Front Yard stage registers real hotspots, one way home, keyboard butto
   assert.equal(stage.group.visible,false);runtime.show('front-yard');
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
-  assert.deepEqual(travel,['driveway']);
+  assert.deepEqual(travel,['sundial','driveway']);
   assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES['front-yard'].controls].sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
@@ -82,6 +82,8 @@ test('the Front Yard stage registers real hotspots, one way home, keyboard butto
     assert.deepEqual(runtime.actionFor('front-yard',child),stage.actions[name]);
   }
   assert.doesNotThrow(()=>runtime.update('front-yard',42));
+  const yardSrc=readFileSync(new URL('../src/scenes/front-yard.js',import.meta.url),'utf8');
+  assert.match(yardSrc,/'sundial-gate': \{ type: 'travel', destination: 'sundial' \}/);
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   for(const id of [...SCENES['front-yard'].controls,'front-yard-door'])assert.match(html,new RegExp(`<button id="${id}"`));
   const nav=readFileSync(new URL('../src/navigation.js',import.meta.url),'utf8');
