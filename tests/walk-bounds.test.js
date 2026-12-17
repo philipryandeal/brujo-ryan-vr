@@ -104,3 +104,20 @@ test('the Front Yard is a flat lawn with solid birdbath, mower, hose and gates',
   assert.deepEqual(constrainWalk('front-yard', {x: 3.4, z: -8}, .37, 0), {x: 3.4, z: -8});
   assert.deepEqual(constrainWalk('front-yard', {x: -3.8, z: -14}, -.37, 0), {x: -3.8, z: -14});
 });
+
+test('the Sundial is a small flat garden with a solid dial, bench, tortoise and hedges', () => {
+  assert.equal(groundAt('sundial', {x: 0, z: -5}), 0);
+  // Walk up the path toward the sundial; the pedestal stops the visitor.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('sundial', p, 0, -.2);
+  assert.ok(p.z < -3 && p.z >= -3.5, 'the path leads up to the sundial, which stops the visitor');
+  // The hedge gate behind the start is solid; it is crossed by asking.
+  assert.deepEqual(constrainWalk('sundial', {x: 0, z: 12.5}, 0, .37), {x: 0, z: 12.5});
+  // The hedges hold the sides and the far end.
+  assert.deepEqual(constrainWalk('sundial', {x: 5.9, z: 0}, .37, 0), {x: 5.9, z: 0});
+  assert.deepEqual(constrainWalk('sundial', {x: -5.9, z: 0}, -.37, 0), {x: -5.9, z: 0});
+  assert.deepEqual(constrainWalk('sundial', {x: 3, z: -12.5}, 0, -.37), {x: 3, z: -12.5});
+  // The loafing bench and Quill cannot be walked through.
+  assert.deepEqual(constrainWalk('sundial', {x: -2.8, z: -4.5}, -.37, 0), {x: -2.8, z: -4.5});
+  assert.deepEqual(constrainWalk('sundial', {x: 3, z: -6.5}, .37, 0), {x: 3, z: -6.5});
+});

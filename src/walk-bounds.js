@@ -1,4 +1,4 @@
-// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard and
+// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard, the Sundial and
 // the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
@@ -52,6 +52,16 @@ function blockedInFrontYard(x,z){
   return false;
 }
 
+// The Sundial: a small flat garden enclosed by hedges, with the hedge gate to the Front Yard behind.
+// The sundial pedestal, the loafing bench and Quill the tortoise are solid; the gate is crossed by asking.
+function blockedInSundial(x,z){
+  if(z>12.6||z< -12.6||Math.abs(x)>6)return true;
+  if(Math.hypot(x,z+5)<1.5)return true;                              // the sundial and its pedestal
+  if(x< -3&&x> -5.4&&z< -3.8&&z> -5.2)return true;                   // the loafing bench
+  if(x>3.2&&x<5&&z< -5.5&&z> -7.6)return true;                       // Quill the tortoise
+  return false;
+}
+
 // Steep Hill ground height: three pitches (about one in five) between level shelves.
 function steepHillRise(z){
   if(z>=10)return 0;
@@ -76,6 +86,12 @@ export function constrainWalk(scene,position,dx,dz) {
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
     if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
+  if(scene==='sundial'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInSundial(next.x,position.z))next.x=position.x;
+    if(blockedInSundial(next.x,next.z))next.z=position.z;
     return next;
   }
   if(scene==='front-yard'){

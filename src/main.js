@@ -24,6 +24,7 @@ import {makeTopiaryParlour} from './scenes/topiary-parlour.js';
 import {makeDriveway} from './scenes/driveway.js';
 import {makeSteepHill} from './scenes/steep-hill.js';
 import {makeFrontYard} from './scenes/front-yard.js';
+import {makeSundial} from './scenes/sundial.js';
 
 const stage=document.getElementById('stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x476f95);scene.fog=new THREE.FogExp2(0x476f95,.017);
@@ -154,6 +155,7 @@ const topiaryParlour=makeTopiaryParlour(THREE,V);scene.add(topiaryParlour.group)
 const driveway=makeDriveway(THREE,V);scene.add(driveway.group);
 const steepHill=makeSteepHill(THREE,V);scene.add(steepHill.group);
 const frontYard=makeFrontYard(THREE,V);scene.add(frontYard.group);
+const sundial=makeSundial(THREE,V);scene.add(sundial.group);
 // Scene 001 is legacy geometry adapted to the same contract as contributed scenes.
 // Once a new scene is reviewed, the steward registers its stage here and its
 // metadata in scene-manager.js; the interaction and navigation engines stay put.
@@ -190,7 +192,8 @@ const stages=createStageRuntime({
   'topiary-parlour':topiaryParlour,
   driveway,
   'steep-hill':steepHill,
-  'front-yard':frontYard
+  'front-yard':frontYard,
+  sundial
 },SCENES);
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.

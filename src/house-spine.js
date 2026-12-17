@@ -3,7 +3,8 @@
 // The Gate is the first built spine scene (existing id: threshold).
 // The Driveway is the second (scene id: driveway), the first ordeal.
 // The Steep Hill is the Driveway's branch (scene id: steep-hill), also an ordeal.
-// The Front Yard is the third (scene id: front-yard); its branches (sundial, a place to lay in the sun) are not built yet.
+// The Front Yard is the third (scene id: front-yard); its first branch, the Sundial (scene id: sundial), is built;
+// a place to lay in the sun is not built yet.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
 
 export const HOUSE_SPINE = Object.freeze([
@@ -50,8 +51,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-sundial',
         name: "the-sundial",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'sundial'
       }),
       Object.freeze({
         id: 'a-place-to-lay-in-the-sun',
