@@ -1,4 +1,4 @@
-// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard, the Sundial and
+// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard, the Sundial, A Place to Lay in the Sun and
 // the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
@@ -62,6 +62,18 @@ function blockedInSundial(x,z){
   return false;
 }
 
+// A Place to Lay in the Sun: a sun-warmed hollow enclosed by hedges, with the hedge gate to the Front Yard behind.
+// The warm stone, the hammock posts, Marmalade the cat and the lemonade jug are solid; the gate is crossed by asking.
+// The blanket lies flat on the grass, so a visitor may walk onto it and lie down.
+function blockedInLayInTheSun(x,z){
+  if(z>12.6||z< -12.6||Math.abs(x)>6)return true;
+  if(Math.abs(x+4.2)<1.55&&Math.abs(z+5.2)<1.25)return true;         // the low flat warm stone
+  if(x>3.1&&x<4.9&&z< -0.4&&z> -4.8)return true;                     // the hammock and its posts
+  if(x>2.7&&x<4.6&&z< -6.1&&z> -7.9)return true;                     // Marmalade the cat
+  if(x< -3.4&&x> -5.2&&z< -9&&z> -10.6)return true;                  // the lemonade jug
+  return false;
+}
+
 // Steep Hill ground height: three pitches (about one in five) between level shelves.
 function steepHillRise(z){
   if(z>=10)return 0;
@@ -86,6 +98,12 @@ export function constrainWalk(scene,position,dx,dz) {
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
     if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
+  if(scene==='lay-in-the-sun'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInLayInTheSun(next.x,position.z))next.x=position.x;
+    if(blockedInLayInTheSun(next.x,next.z))next.z=position.z;
     return next;
   }
   if(scene==='sundial'){

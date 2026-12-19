@@ -5,8 +5,8 @@
 // long grass, and a coiled hose. It is a breather, not an ordeal. The way back is the stone gate
 // to the Driveway; the Verandah's gate at the far end is honest and closed until that room is built.
 // (#the-sundial, the Yard's first branch, is built: a small gate in the right hedge opens onto its
-// garden, scene id sundial. #a-place-to-lay-in-the-sun is not built yet, so no door to it is
-// registered.) All geometry and text are local.
+// garden, scene id sundial. #a-place-to-lay-in-the-sun, the Yard's second branch, is built too: a small
+// gate in the left hedge opens onto its hollow, scene id lay-in-the-sun.) All geometry and text are local.
 export function makeFrontYard(THREE, palette) {
   const group = new THREE.Group();
   group.visible = false;
@@ -58,6 +58,7 @@ export function makeFrontYard(THREE, palette) {
     const z = 12.5 - i * 2.2;
     for (const s of [-1, 1]) {
       if (s === 1 && i === 4) continue; // a gap in the right hedge, for the Sundial's gate
+      if (s === -1 && i === 5) continue; // a gap in the left hedge, a little further along, for the other gate
       box(s * 8.1, 1.4, z, 1, 2.8, 2.1, hedge);
       if (i % 4 === 1) cone(s * 8.1, 3.9, z, 1.1, 2.4, light);
     }
@@ -80,6 +81,16 @@ export function makeFrontYard(THREE, palette) {
   box(0.2, 1.45, 0, 0.1, 2.9, 1.75, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), sundialGate);
   const sundialSign = sign(['THE SUNDIAL', 'TAKE YOUR TIME'], 6.0, 2.3, 3.7, 2.4);
   sundialSign.rotation.y = -Math.PI / 2;
+
+  // The other branch's gate: a small stone gate in a gap in the left hedge, a little further along than the Sundial's.
+  const layGate = new THREE.Group();
+  layGate.position.set(-8.1, 0, 1.5);
+  group.add(layGate);
+  for (const z of [-1.05, 1.05]) box(0, 1.5, z, 0.9, 3.0, 0.35, stone, layGate);
+  box(0, 3.15, 0, 0.9, 0.3, 2.45, orange, layGate);
+  box(-0.2, 1.45, 0, 0.1, 2.9, 1.75, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), layGate);
+  const laySign = sign(['A PLACE TO LAY', 'IN THE SUN'], -6.0, 2.3, 1.5, 2.4);
+  laySign.rotation.y = Math.PI / 2;
 
   // The birdbath, left of the path. It holds a little of the sky.
   const birdbath = new THREE.Group();
@@ -143,6 +154,7 @@ export function makeFrontYard(THREE, palette) {
       'yard-hose': [hoseCoil, hoseSign],
       'verandah-door': [verandah],
       'sundial-gate': [sundialGate, sundialSign],
+      'lay-in-the-sun-gate': [layGate, laySign],
       'front-yard-return': [back]
     },
     actions: {
@@ -151,6 +163,7 @@ export function makeFrontYard(THREE, palette) {
       'yard-hose': { type: 'story', id: 'yard-hose' },
       'verandah-door': { type: 'story', id: 'verandah-door' },
       'sundial-gate': { type: 'travel', destination: 'sundial' },
+      'lay-in-the-sun-gate': { type: 'travel', destination: 'lay-in-the-sun' },
       'front-yard-return': { type: 'travel', destination: 'driveway' }
     },
     update(t) {

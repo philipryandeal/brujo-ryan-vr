@@ -32,7 +32,7 @@ test('the Gate knows the Driveway comes next, and the Steep Hill branches off it
   assert.equal(HOUSE_SPINE[2].built, true);
   assert.equal(HOUSE_SPINE[2].scene, 'front-yard');
   assert.equal(HOUSE_SPINE[3].built, false);
-  assert.deepEqual(branchesOf('the-front-yard').map(branch => branch.built), [true, false]);
+  assert.deepEqual(branchesOf('the-front-yard').map(branch => branch.built), [true, true]);
   assert.equal(branchesOf('the-driveway')[0].built, true);
   assert.equal(branchesOf('the-driveway')[0].scene, 'steep-hill');
 });

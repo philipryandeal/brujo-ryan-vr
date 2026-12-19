@@ -25,6 +25,7 @@ import {makeDriveway} from './scenes/driveway.js';
 import {makeSteepHill} from './scenes/steep-hill.js';
 import {makeFrontYard} from './scenes/front-yard.js';
 import {makeSundial} from './scenes/sundial.js';
+import {makeLayInTheSun} from './scenes/lay-in-the-sun.js';
 
 const stage=document.getElementById('stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x476f95);scene.fog=new THREE.FogExp2(0x476f95,.017);
@@ -156,6 +157,7 @@ const driveway=makeDriveway(THREE,V);scene.add(driveway.group);
 const steepHill=makeSteepHill(THREE,V);scene.add(steepHill.group);
 const frontYard=makeFrontYard(THREE,V);scene.add(frontYard.group);
 const sundial=makeSundial(THREE,V);scene.add(sundial.group);
+const layInTheSun=makeLayInTheSun(THREE,V);scene.add(layInTheSun.group);
 // Scene 001 is legacy geometry adapted to the same contract as contributed scenes.
 // Once a new scene is reviewed, the steward registers its stage here and its
 // metadata in scene-manager.js; the interaction and navigation engines stay put.
@@ -193,7 +195,8 @@ const stages=createStageRuntime({
   driveway,
   'steep-hill':steepHill,
   'front-yard':frontYard,
-  sundial
+  sundial,
+  'lay-in-the-sun':layInTheSun
 },SCENES);
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.

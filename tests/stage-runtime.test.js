@@ -137,6 +137,12 @@ function makeStages() {
       hotspots: { dial: [{ parent: null }] },
       actions: { dial: { type: 'story', id: 'sundial-dial' } },
       update() {}
+    },
+    'lay-in-the-sun': {
+      group: { visible: false },
+      hotspots: { blanket: [{ parent: null }] },
+      actions: { blanket: { type: 'story', id: 'lay-blanket' } },
+      update() {}
     }
   };
 }
