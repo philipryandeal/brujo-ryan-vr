@@ -4,7 +4,8 @@
 // a stone sundial on a pedestal with a brass gnomon and its shadow, hour-pebbles set round it,
 // a mossy loafing bench, and a tortoise in a sun patch who has nowhere to be. Nothing here is
 // an ordeal or an errand. The one way in and the one way back is the hedge gate to the Front Yard.
-// (#a-place-to-lay-in-the-sun, the Yard's other branch, is not built, so no door to it is here.)
+// (#a-place-to-lay-in-the-sun, the Yard's other branch, is a sibling; siblings need not connect, so no
+// door to it is here.)
 // All geometry and text are local.
 export function makeSundial(THREE, palette) {
   const group = new THREE.Group();

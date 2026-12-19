@@ -32,9 +32,10 @@ test('the Sundial branches off the Front Yard and its only way back is to the Fr
   world.enter('front-yard');
   assert.deepEqual(branchesOf('the-front-yard').map(branch => branch.id), ['the-sundial', 'a-place-to-lay-in-the-sun']);
   assert.equal(branchesOf('the-front-yard')[0].scene, 'sundial');
-  // The sibling branch stays unbuilt, and the Verandah stays closed.
-  assert.equal(branchesOf('the-front-yard')[1].built, false);
-  assert.equal(branchesOf('the-front-yard')[1].scene, null);
+  // The sibling branch is its own room off the Front Yard, with no door from here, and the Verandah stays closed.
+  assert.equal(branchesOf('the-front-yard')[1].built, true);
+  assert.equal(branchesOf('the-front-yard')[1].scene, 'lay-in-the-sun');
+  assert.ok(!SCENES.sundial.exits.includes('lay-in-the-sun'));
   assert.equal(spineRoom('the-verandah').built, false);
   assert.equal(SCENES.verandah, undefined);
   assert.ok(!Object.values(SCENES).some(room => room.exits.includes('verandah')));

@@ -121,3 +121,22 @@ test('the Sundial is a small flat garden with a solid dial, bench, tortoise and 
   assert.deepEqual(constrainWalk('sundial', {x: -2.8, z: -4.5}, -.37, 0), {x: -2.8, z: -4.5});
   assert.deepEqual(constrainWalk('sundial', {x: 3, z: -6.5}, .37, 0), {x: 3, z: -6.5});
 });
+
+test('A Place to Lay in the Sun is a flat hollow with a solid stone, hammock, cat, jug and hedges', () => {
+  assert.equal(groundAt('lay-in-the-sun', {x: 0, z: -5}), 0);
+  // Walk up toward the blanket; the blanket lies flat, so the visitor can walk onto it.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('lay-in-the-sun', p, 0, -.2);
+  assert.ok(p.z < -12, 'the blanket does not stop the visitor');
+  // The hedge gate behind the start is solid; it is crossed by asking.
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: 0, z: 12.5}, 0, .37), {x: 0, z: 12.5});
+  // The hedges hold the sides and the far end.
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: 5.9, z: 0}, .37, 0), {x: 5.9, z: 0});
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: -5.9, z: 0}, -.37, 0), {x: -5.9, z: 0});
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: 3, z: -12.5}, 0, -.37), {x: 3, z: -12.5});
+  // The warm stone, the hammock, Marmalade and the lemonade jug cannot be walked through.
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: -2.5, z: -5.2}, -.37, 0), {x: -2.5, z: -5.2});
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: 2.9, z: -2.6}, .37, 0), {x: 2.9, z: -2.6});
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: 2.5, z: -7}, .37, 0), {x: 2.5, z: -7});
+  assert.deepEqual(constrainWalk('lay-in-the-sun', {x: -3.2, z: -9.8}, -.37, 0), {x: -3.2, z: -9.8});
+});

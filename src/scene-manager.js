@@ -178,12 +178,13 @@ export const SCENES = Object.freeze({
   'front-yard': Object.freeze({
     number: '020',
     title: 'The Front Yard',
-    exits: Object.freeze(['driveway', 'sundial']),
-    controls: Object.freeze(['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door', 'sundial-gate', 'front-yard-return']),
+    exits: Object.freeze(['driveway', 'sundial', 'lay-in-the-sun']),
+    controls: Object.freeze(['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door', 'sundial-gate', 'lay-in-the-sun-gate', 'front-yard-return']),
     arrivalText: 'The Orange Thread leaves the gravel and takes to the flagstones. The ground goes flat, the grass goes on, and the house waits at the far end of it, in no hurry whatever.',
     // Coming back through the hedge gate from the Sundial, you are on the lawn again.
     arrivalTextFrom: Object.freeze({
-      sundial: 'The little hedge gate clicks shut behind you, softly, and the Front Yard is green and flat again. The Orange Thread is on the flagstones, lying down for a moment.'
+      sundial: 'The little hedge gate clicks shut behind you, softly, and the Front Yard is green and flat again. The Orange Thread is on the flagstones, lying down for a moment.',
+      'lay-in-the-sun': 'The little hedge gate in the left hedge swings shut behind you, unhurried, and the Front Yard is green and flat again. You are warm all the way through.'
     }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Lawn' })
@@ -197,6 +198,16 @@ export const SCENES = Object.freeze({
     arrivalText: 'The Orange Thread slips through a gap in the hedge and curls up on the gravel to rest. A stone sundial keeps the time here, slowly, and nobody is checking.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look to the Sundial' })
+  }),
+  // Branch scene off the Front Yard (see house-spine.js): A PLACE TO LAY IN THE SUN, a warm hollow to lie down in.
+  'lay-in-the-sun': Object.freeze({
+    number: '022',
+    title: 'A Place to Lay in the Sun',
+    exits: Object.freeze(['front-yard']),
+    controls: Object.freeze(['lay-blanket', 'lay-stone', 'lay-hammock', 'lay-cat', 'lay-lemonade', 'lay-in-the-sun-return']),
+    arrivalText: 'The Orange Thread slips through a gap in the left hedge and lies down in the grass. The sun is warm here, a blanket is spread out, and a ginger cat is asleep nearby in the sun.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x5a86a8, torch: 0xffd98a, resetLabel: 'Look to the Blanket' })
   })
 });
 

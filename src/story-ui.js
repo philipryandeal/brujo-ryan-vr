@@ -118,7 +118,8 @@ for (const residentId of ['ledger', 'nib', 'stamp', 'seven', 'bear-door', 'oracl
   'driveway-mailbox', 'silver-cord', 'resting-stone',
   'hill-cairn', 'hill-goat', 'hill-bell',
   'yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door',
-  'sundial-dial', 'sundial-bench', 'sundial-tortoise']) {
+  'sundial-dial', 'sundial-bench', 'sundial-tortoise',
+  'lay-blanket', 'lay-stone', 'lay-hammock', 'lay-cat', 'lay-lemonade']) {
   const button = document.getElementById(residentId);
   if (button) button.addEventListener('click', () => openStory(STORY_FOR_BUTTON[residentId] || residentId));
 }

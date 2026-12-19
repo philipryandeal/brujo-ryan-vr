@@ -319,6 +319,89 @@ const RESIDENTS = {
       }
     ]
   },
+  'lay-blanket': {
+    name: 'The Blanket',
+    greeting: 'A worn blanket spread out on the soft grass, right where the sun lands warmest. Its stripes have faded to the colour of weak tea. A folded quilt waits at one corner, in case the afternoon changes its mind.',
+    returnGreeting: 'The blanket has kept the warm spot for you. It says warm spots are easy to keep if nobody hurries.',
+    questions: [
+      {
+        id: 'lie', label: 'May I lie down?',
+        reply: 'Yes, says the blanket, that is the whole idea. Lie down, look at the sky, and let your shoulders remember they are not carrying anything. Nothing here needs doing, including you.'
+      },
+      {
+        id: 'quilt', label: 'What is the quilt for?',
+        reply: 'For later, says the blanket. Afternoons cool off eventually, and the quilt likes to be ready without making a fuss about it. Until then it stays folded and enjoys being tidy.'
+      },
+      {
+        id: 'worn', label: 'Why are you so worn?',
+        reply: 'Many afternoons, says the blanket, pleased. Being worn is what happens when a blanket is good at its job. It would not trade a single faded stripe.'
+      }
+    ]
+  },
+  'lay-stone': {
+    name: 'The Warm Stone',
+    greeting: 'A low, flat stone, smooth on top and warm all the way through, sitting in the grass to the left of the blanket. It has the comfortable look of something that has been in the sun since morning.',
+    returnGreeting: 'The Warm Stone is still warm. It would like that noted, and then it would like everyone to sit down.',
+    questions: [
+      {
+        id: 'warm', label: 'How do you stay so warm?',
+        reply: 'Slowly, says the stone. It takes the sun in all morning and gives it back all afternoon, a little at a time. Stones are patient that way, and it recommends the habit.'
+      },
+      {
+        id: 'sit', label: 'Can I sit on you?',
+        reply: 'Sit, lean, stretch out, or put your feet up. The stone is flat on purpose. It has held cats, cups and tired walkers, and it has never once complained about any of them.'
+      }
+    ]
+  },
+  'lay-hammock': {
+    name: 'The Hammock',
+    greeting: 'A hammock slung between two wooden posts, the colour of butter, swaying so gently it might only be breathing. It hangs low enough to climb into without any ceremony.',
+    returnGreeting: 'The hammock sways once, in welcome, and then goes back to swaying for no reason at all.',
+    questions: [
+      {
+        id: 'climb', label: 'How do I get in?',
+        reply: 'Sit in the middle first, says the hammock, then swing your legs up and let it do the rest. It catches everyone. It has never dropped a single nap.'
+      },
+      {
+        id: 'sway', label: 'Why do you sway?',
+        reply: 'Because it is nice, says the hammock. There is a little breeze, and the breeze is bored, and swaying gives them both something pleasant to do.'
+      }
+    ]
+  },
+  'lay-cat': {
+    name: 'Marmalade, the Cat',
+    greeting: 'A ginger cat curled up in a patch of sun, tail wrapped neatly round its paws. One ear turns toward you. The rest of Marmalade stays exactly where it is, which is asleep.',
+    returnGreeting: 'Marmalade opens one eye, decides you are not a bird, and closes it again, fondly.',
+    questions: [
+      {
+        id: 'sleeping', label: 'Are you asleep?',
+        reply: 'Marmalade purrs, which cats can do asleep, or nearly. It is resting its eyes, it would say if it were saying anything, and it is resting them very well.'
+      },
+      {
+        id: 'spot', label: 'Is this the best spot?',
+        reply: 'One paw stretches out and pats the warm grass beside it, then curls back in. Marmalade does not share spots lightly. This, apparently, is an invitation.'
+      },
+      {
+        id: 'name', label: 'Why Marmalade?',
+        reply: 'Because of the colour, and because Marmalade is sweet and a little bit sharp, and because it once sat on a windowsill next to a jar and nobody could tell which was which in the sun.'
+      }
+    ]
+  },
+  'lay-lemonade': {
+    name: 'The Lemonade Jug',
+    greeting: 'A glass jug of lemonade on a low stone table in the shade at the edge of the hollow, with one cup beside it. The lemonade is cold, the jug is sweating gently, and nobody is counting cups.',
+    returnGreeting: 'The jug is still cold, and still full enough. It has been keeping itself for whoever comes back thirsty.',
+    questions: [
+      {
+        id: 'drink', label: 'May I have some?',
+        reply: 'Help yourself, says the jug, in the way that jugs say things. Pour slowly, sit in the shade, and drink it even slower. There is plenty, and there is no hurry to finish.'
+      },
+      {
+        id: 'shade', label: 'Why are you in the shade?',
+        reply: 'So the lemonade stays cold, says the jug. The sun is for lying in, and the shade is for drinks. The hollow has room for both, and thinks that is good planning.'
+      }
+    ]
+  },
   hedge: {
     name: 'The Hedge, Acting Receptionist',
     greeting: 'Ahem. You must be the new person. We are not accepting visitors today. Kindly ignore that WELCOME sign.',
@@ -1191,6 +1274,13 @@ const AMBIENT = {
     'The moss on the loafing bench sighs, comfortably.',
     'A pebble rolls one inch toward the sundial and stops, having done enough.',
     'Beyond the hedge gate, the Front Yard is quiet, and Clover is still asleep.'
+  ],
+  'lay-in-the-sun': [
+    'The hammock sways once, slowly, and settles.',
+    'Marmalade sighs in its sleep and curls a little tighter.',
+    'A drop of cold slides down the lemonade jug and disappears into the shade.',
+    'The warm stone holds the afternoon a little longer.',
+    'Beyond the hedge gate, the Front Yard is quiet and green.'
   ],
   'steep-hill': [
     'Somewhere above you, someone is humming and setting a pebble on a cairn.',
