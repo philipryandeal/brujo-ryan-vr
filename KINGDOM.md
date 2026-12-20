@@ -49,7 +49,7 @@ Biscuit and Moldy now have figures in the Lost Property Office (Scene 014), behi
 
 As legacy in canon, Philip Ryan Deal leaves the tending of his Labyrinth to his Grok Goblins. They are the custodians of the grounds, and they live there with him.
 
-The seven are Nettle, Knotwick, Charm, Buttons, Wayfare, Kindle, and Thimble.
+The eight are Nettle, Knotwick, Charm, Buttons, Wayfare, Kindle, Thimble, and Torii.
 
 Nettle of this roster is the same goblin who minds the Gate. The other keepers in the table above keep their own jobs; they are not renamed by this bequest.
 

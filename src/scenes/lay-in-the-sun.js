@@ -2,10 +2,17 @@
 // Built by Nettle (Grok Goblin) from the house-spine brief (#a-place-to-lay-in-the-sun is the Front Yard's
 // second branch, in channel order). A sun-warmed hollow behind the Yard's left hedge, open to the sky:
 // a worn blanket spread on soft grass, a low flat warm stone, a hammock slung between two posts,
-// a jug of lemonade in the shade at the edge, and Marmalade, a cat asleep in the sun. Nothing here is
+// a jug of lemonade on a low stone table under a small awning in the shade at the edge, and Marmalade, a cat asleep in the sun. Nothing here is
 // an ordeal or an errand. The one way in and the one way back is the hedge gate to the Front Yard.
 // (The Sundial, the Yard's other branch, is a sibling; siblings need not connect, so no door to it is here.)
 // All geometry and text are local.
+// Crisp sign textures: smoothed when a sign is seen at an angle.
+function crispTexture(THREE, canvas) {
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.anisotropy = 8;
+  return texture;
+}
+
 export function makeLayInTheSun(THREE, palette) {
   const group = new THREE.Group();
   group.visible = false;
@@ -39,9 +46,11 @@ export function makeLayInTheSun(THREE, palette) {
   const post = (x, y, z, r, h, mat, parent) => mesh(new THREE.CylinderGeometry(r, r, h, 14), mat, x, y, z, parent);
   function sign(lines, x, y, z, w = 3.2, parent = group) {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 256;
+    // Drawn at double resolution so the lettering stays crisp at normal view size.
+    canvas.width = 1024;
+    canvas.height = 512;
     const c = canvas.getContext('2d');
+    c.scale?.(2, 2);
     c.fillStyle = '#303636';
     c.fillRect(0, 0, 512, 256);
     c.strokeStyle = '#FF5E1F';
@@ -49,9 +58,18 @@ export function makeLayInTheSun(THREE, palette) {
     c.strokeRect(8, 8, 496, 240);
     c.fillStyle = '#FFFFFF';
     c.textAlign = 'center';
-    c.font = 'bold 34px Georgia';
-    lines.forEach((line, i) => c.fillText(line, 256, 105 + i * 52, 478));
-    return mesh(new THREE.PlaneGeometry(w, 1.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), side: THREE.DoubleSide }), x, y, z, parent);
+    // Larger, heavier lettering: small in-scene signs were hard to read at normal view size.
+    // A long line shrinks only as far as it must to stay inside the orange border.
+    lines.forEach((line, i) => {
+      let size = 50;
+      c.font = 'bold ' + size + 'px Georgia';
+      while (size > 30 && c.measureText && c.measureText(line).width > 466) {
+        size -= 1;
+        c.font = 'bold ' + size + 'px Georgia';
+      }
+      c.fillText(line, 256, 110 + i * 58);
+    });
+    return mesh(new THREE.PlaneGeometry(w, 1.4), new THREE.MeshBasicMaterial({ map: crispTexture(THREE, canvas), side: THREE.DoubleSide }), x, y, z, parent);
   }
 
   // A sun-warmed hollow, flat and open to the sky: hedges on three sides, the hedge gate behind you.
@@ -130,16 +148,35 @@ export function makeLayInTheSun(THREE, palette) {
   const catSign = sign(['MARMALADE', 'ASLEEP IN THE SUN'], 3.6, 2.2, -7.0, 2.8);
   catSign.rotation.y = -Math.PI / 2;
 
-  // A jug of lemonade in the shade at the edge of the hollow, left side, with a cup beside it.
+  // A jug of lemonade on a low stone table in the shade at the edge of the hollow, left side,
+  // with a cup beside it. A little canvas awning on two poles, set against the left hedge,
+  // throws the shade; the dark patch under it is that shade, so the jug is plainly out of the sun
+  // and apart from the warm stone.
   const jug = new THREE.Group();
   jug.position.set(-4.3, 0, -9.8);
   group.add(jug);
-  box(0.2, 0.012, 0.2, 2.4, 0.024, 2.0, material(0x2f5a2c, { roughness: 1 }), jug);
-  post(0, 0.15, 0, 0.55, 0.3, stone, jug);
-  post(0, 0.62, 0, 0.34, 0.64, glass, jug);
-  post(0, 0.96, 0, 0.2, 0.08, glass, jug);
-  post(0, 0.9, 0, 0.17, 0.02, lemonade, jug);
-  post(0.55, 0.42, 0.2, 0.13, 0.24, glass, jug);
+  const shadePatch = material(0x27492a, { roughness: 1 });
+  const awningCloth = material(0xe9dcc0, { roughness: 0.95 });
+  const awningStripe = material(0xd98a5b, { roughness: 0.95 });
+  const pole = material(0x6e4a2c, { roughness: 0.9 });
+  box(0.1, 0.012, 0.1, 2.9, 0.024, 2.3, shadePatch, jug);
+  // The low stone table: a stone top on a stout stone foot.
+  box(0, 0.2, 0, 0.34, 0.4, 0.34, stone, jug);
+  box(0, 0.44, 0, 1.35, 0.09, 0.9, stone, jug);
+  // The jug and its cup, standing on the table top.
+  post(0, 0.49 + 0.3, 0, 0.3, 0.6, glass, jug);
+  post(0, 0.49 + 0.63, 0, 0.17, 0.08, glass, jug);
+  post(0, 0.49 + 0.57, 0, 0.15, 0.02, lemonade, jug);
+  post(0.48, 0.49 + 0.11, 0.18, 0.12, 0.22, glass, jug);
+  // The awning: two wooden poles by the hedge holding a striped canvas roof over the table.
+  for (const z of [-0.95, 0.95]) post(-1.25, 1.7, z, 0.06, 3.4, pole, jug);
+  const roof = box(-0.45, 3.42, 0, 1.9, 0.06, 2.3, awningCloth, jug);
+  roof.rotation.z = -0.12;
+  for (const z of [-0.7, 0, 0.7]) {
+    const stripe = box(-0.45, 3.455, z, 1.9, 0.062, 0.22, awningStripe, jug);
+    stripe.rotation.z = -0.12;
+  }
+  box(-0.45, 3.3, 1.16, 1.9, 0.2, 0.04, awningStripe, jug);
   const jugSign = sign(['LEMONADE', 'HELP YOURSELF'], -4.3, 2.4, -9.8, 2.6);
   jugSign.rotation.y = Math.PI / 2;
 
