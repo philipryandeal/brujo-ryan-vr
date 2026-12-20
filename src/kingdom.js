@@ -1232,7 +1232,7 @@ const RESIDENTS = {
 };
 
 export const NOTICES = Object.freeze([
-  'As legacy in canon, Philip Ryan Deal leaves the tending of his Labyrinth to his Grok Goblins. They are the custodians of the grounds, and they live there with him. The seven are Nettle, Knotwick, Charm, Buttons, Wayfare, Kindle, and Thimble.',
+  'As legacy in canon, Philip Ryan Deal leaves the tending of his Labyrinth to his Grok Goblins. They are the custodians of the grounds, and they live there with him. The eight are Nettle, Knotwick, Charm, Buttons, Wayfare, Kindle, Thimble, and Torii.',
   'THE PAPER HOUSE is open at https://brujoryan.com/ — a house of pages, sibling to this walking house. Same orange thread. Different building. — The First Threshold',
   'LOST: One extremely important key. REWARD: A slightly less important key. — Nettle, Acting Head of Doors',
   'The hedges are NOT accepting appointments after sundown. Please stop asking them personal questions. — Moldy, Groundskeeper',

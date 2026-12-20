@@ -21,6 +21,12 @@ function syncControls() {
   }
   document.body.dataset.scene = id;
   document.querySelector('.subtitle').textContent = `${room.title.toUpperCase()} · ${room.number}`;
+  // A standing intro paragraph stays on screen for scenes that have one (the Front Yard's branches).
+  const intro = document.getElementById('scene-intro');
+  if (intro) {
+    intro.textContent = room.introText || '';
+    intro.hidden = !room.introText;
+  }
 }
 
 export async function goToScene(destination, {readMs = TRANSITION_READ_MS} = {}) {

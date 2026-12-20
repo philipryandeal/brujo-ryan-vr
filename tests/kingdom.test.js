@@ -50,6 +50,8 @@ test('the noticeboard posts the bequest and the paper house', () => {
   const world = createKingdom();
   const notices = Array.from({length: NOTICES.length}, () => world.nextNotice().text).join(' ');
   assert.match(notices, /leaves the tending of his Labyrinth to his Grok Goblins/);
+  assert.match(notices, /The eight are Nettle, Knotwick, Charm, Buttons, Wayfare, Kindle, Thimble, and Torii\./);
+  assert.doesNotMatch(notices, /The seven are/);
   assert.match(notices, /https:\/\/brujoryan\.com\//);
 });
 

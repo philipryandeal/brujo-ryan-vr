@@ -7,6 +7,13 @@
 // (#the-sundial, the Yard's first branch, is built: a small gate in the right hedge opens onto its
 // garden, scene id sundial. #a-place-to-lay-in-the-sun, the Yard's second branch, is built too: a small
 // gate in the left hedge opens onto its hollow, scene id lay-in-the-sun.) All geometry and text are local.
+// Crisp sign textures: smoothed when a sign is seen at an angle.
+function crispTexture(THREE, canvas) {
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.anisotropy = 8;
+  return texture;
+}
+
 export function makeFrontYard(THREE, palette) {
   const group = new THREE.Group();
   group.visible = false;
@@ -33,9 +40,11 @@ export function makeFrontYard(THREE, palette) {
   const post = (x, y, z, r, h, mat, parent) => mesh(new THREE.CylinderGeometry(r, r, h, 10), mat, x, y, z, parent);
   function sign(lines, x, y, z, w = 3.2, parent = group) {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 256;
+    // Drawn at double resolution so the lettering stays crisp at normal view size.
+    canvas.width = 1024;
+    canvas.height = 512;
     const c = canvas.getContext('2d');
+    c.scale?.(2, 2);
     c.fillStyle = '#303636';
     c.fillRect(0, 0, 512, 256);
     c.strokeStyle = '#FF5E1F';
@@ -43,9 +52,18 @@ export function makeFrontYard(THREE, palette) {
     c.strokeRect(8, 8, 496, 240);
     c.fillStyle = '#FFFFFF';
     c.textAlign = 'center';
-    c.font = 'bold 34px Georgia';
-    lines.forEach((line, i) => c.fillText(line, 256, 105 + i * 52, 478));
-    return mesh(new THREE.PlaneGeometry(w, 1.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), side: THREE.DoubleSide }), x, y, z, parent);
+    // Larger, heavier lettering: small in-scene signs were hard to read at normal view size.
+    // A long line shrinks only as far as it must to stay inside the orange border.
+    lines.forEach((line, i) => {
+      let size = 50;
+      c.font = 'bold ' + size + 'px Georgia';
+      while (size > 30 && c.measureText && c.measureText(line).width > 466) {
+        size -= 1;
+        c.font = 'bold ' + size + 'px Georgia';
+      }
+      c.fillText(line, 256, 110 + i * 58);
+    });
+    return mesh(new THREE.PlaneGeometry(w, 1.4), new THREE.MeshBasicMaterial({ map: crispTexture(THREE, canvas), side: THREE.DoubleSide }), x, y, z, parent);
   }
 
   // Lawn and flagstone path (flat ground: a rest after the climb).

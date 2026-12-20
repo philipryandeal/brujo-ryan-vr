@@ -196,6 +196,8 @@ export const SCENES = Object.freeze({
     exits: Object.freeze(['front-yard']),
     controls: Object.freeze(['sundial-dial', 'sundial-bench', 'sundial-tortoise', 'sundial-return']),
     arrivalText: 'The Orange Thread slips through a gap in the hedge and curls up on the gravel to rest. A stone sundial keeps the time here, slowly, and nobody is checking.',
+    // A standing intro paragraph, kept on screen after the transition card, as the spine scenes hold one.
+    introText: 'Through the little hedge gate, the Front Yard falls quiet behind you. A stone sundial stands in the middle of a small, enclosed garden, its brass gnomon laying a slow shadow across the hours, and nobody here is checking the time. A mossy bench waits to one side for anyone who would rather loaf, and Quill the tortoise is busy doing nothing in a patch of sun. Stay as long as you like; the knock can wait.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look to the Sundial' })
   }),
@@ -206,6 +208,8 @@ export const SCENES = Object.freeze({
     exits: Object.freeze(['front-yard']),
     controls: Object.freeze(['lay-blanket', 'lay-stone', 'lay-hammock', 'lay-cat', 'lay-lemonade', 'lay-in-the-sun-return']),
     arrivalText: 'The Orange Thread slips through a gap in the left hedge and lies down in the grass. The sun is warm here, a blanket is spread out, and a ginger cat is asleep nearby in the sun.',
+    // A standing intro paragraph, kept on screen after the transition card, as the spine scenes hold one.
+    introText: 'Through the little hedge gate in the left hedge, the Front Yard falls quiet behind you. This is a sun-warmed hollow, open to the sky, where a worn blanket is spread out on the soft grass right where the sun lands warmest. A low warm stone waits to one side, a hammock sways almost not at all, and Marmalade the cat is asleep in the sun. At the edge, a jug of lemonade sits on a low stone table in the shade. Lie down a while; there is no hurry to get up.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x5a86a8, torch: 0xffd98a, resetLabel: 'Look to the Blanket' })
   })
