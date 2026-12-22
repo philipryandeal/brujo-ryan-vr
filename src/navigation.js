@@ -27,6 +27,23 @@ function syncControls() {
     intro.textContent = room.introText || '';
     intro.hidden = !room.introText;
   }
+  placeIntroBelowHint();
+}
+
+// On narrow screens the ambient hint can wrap onto several lines and run under the standing
+// intro card. Keep the card below the hint whenever the two would otherwise overlap.
+export function placeIntroBelowHint() {
+  const intro = document.getElementById('scene-intro');
+  const hint = document.getElementById('hint');
+  if (!intro) return;
+  intro.style.top = '';
+  if (intro.hidden || !hint || hint.hidden) return;
+  const h = hint.getBoundingClientRect();
+  const i = intro.getBoundingClientRect();
+  const overlapsAcross = h.left < i.right && h.right > i.left;
+  if (overlapsAcross && h.bottom + 8 > i.top) {
+    intro.style.top = `${Math.ceil(h.bottom + 8)}px`;
+  }
 }
 
 export async function goToScene(destination, {readMs = TRANSITION_READ_MS} = {}) {
@@ -58,6 +75,7 @@ const countingReturnButton = document.getElementById('counting-return');
 if (countingReturnButton) countingReturnButton.addEventListener('click', () => goToScene('whisper-hedges'));
 const riverReturnButton = document.getElementById('river-return');
 if (riverReturnButton) riverReturnButton.addEventListener('click', () => goToScene('long-way'));
+if (typeof addEventListener === 'function') addEventListener('resize', placeIntroBelowHint);
 syncControls();
 const entry=document.getElementById('department-door');
 if(entry)entry.addEventListener('click',()=>goToScene('waiting-hall'));

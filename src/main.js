@@ -66,6 +66,10 @@ box(-5.4,.65,-6.5,2.3,1.3,1.7,dark);box(-5.4,1.5,-6.5,2.7,.28,1.9,stone);
 const goblin=new THREE.Group();goblin.position.set(-5.35,1.83,-6.35);scene.add(goblin);
 // Sign textures drawn at double resolution, smoothed when a sign is seen at an angle.
 function crispSignTexture(canvas){const t=new THREE.CanvasTexture(canvas);t.anisotropy=8;return t}
+// Draws one line of sign lettering, shrinking it as far as needed to stay inside the orange border
+// whatever font the visitor's computer uses for Georgia (some fallback serifs are much wider).
+const SIGN_TEXT_WIDTH=440;
+function fitSignText(ctx,text,y){let size=50;ctx.font='bold '+size+'px Georgia';while(size>16&&ctx.measureText&&ctx.measureText(text).width>SIGN_TEXT_WIDTH){size-=1;ctx.font='bold '+size+'px Georgia'}ctx.fillText(text,256,y,SIGN_TEXT_WIDTH)}
 // A physical noticeboard makes goblin bureaucracy part of the scenery.
 const noticeCanvas=document.createElement('canvas');noticeCanvas.width=512;noticeCanvas.height=256;
 const nc=noticeCanvas.getContext('2d');nc.fillStyle='#303636';nc.fillRect(0,0,512,256);
@@ -99,7 +103,7 @@ const lodgeCanvas=document.createElement('canvas');lodgeCanvas.width=1024;lodgeC
 const lc=lodgeCanvas.getContext('2d');lc.scale?.(2,2);lc.fillStyle='#303636';lc.fillRect(0,0,512,256);
 lc.strokeStyle='#FF5E1F';lc.lineWidth=12;lc.strokeRect(8,8,496,240);
 lc.fillStyle='#FFFFFF';lc.textAlign='center';lc.font='bold 50px Georgia';
-lc.fillText('KEEPER',256,110);lc.fillText('AFTER HOURS',256,168);
+fitSignText(lc,'KEEPER',110);fitSignText(lc,'AFTER HOURS',168);
 const lodgeSign=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.4),new THREE.MeshBasicMaterial({map:crispSignTexture(lodgeCanvas),side:THREE.DoubleSide}));
 lodgeSign.position.set(0,5.55,.15);lodgeDoor.add(lodgeSign);
 // Biscuit's hatch sits behind Mothlight: the Lost Property Office (Scene 014).
@@ -114,7 +118,7 @@ const hatchCanvas=document.createElement('canvas');hatchCanvas.width=1024;hatchC
 const hc=hatchCanvas.getContext('2d');hc.scale?.(2,2);hc.fillStyle='#303636';hc.fillRect(0,0,512,256);
 hc.strokeStyle='#FF5E1F';hc.lineWidth=12;hc.strokeRect(8,8,496,240);
 hc.fillStyle='#FFFFFF';hc.textAlign='center';hc.font='bold 50px Georgia';
-hc.fillText('LOST PROPERTY',256,110);hc.fillText('FEES APPLY',256,168);
+fitSignText(hc,'LOST PROPERTY',110);fitSignText(hc,'FEES APPLY',168);
 const hatchSign=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.3),new THREE.MeshBasicMaterial({map:crispSignTexture(hatchCanvas),side:THREE.DoubleSide}));
 hatchSign.position.set(0,4.6,.15);lostHatch.add(hatchSign);
 // Beyond the open Orange Gate, the Driveway door stands ajar: the road is awake.
@@ -132,7 +136,7 @@ const drivewayCanvas=document.createElement('canvas');drivewayCanvas.width=1024;
 const dc=drivewayCanvas.getContext('2d');dc.scale?.(2,2);dc.fillStyle='#303636';dc.fillRect(0,0,512,256);
 dc.strokeStyle='#FF5E1F';dc.lineWidth=12;dc.strokeRect(8,8,496,240);
 dc.fillStyle='#FFFFFF';dc.textAlign='center';dc.font='bold 50px Georgia';
-dc.fillText('THE DRIVEWAY',256,110);dc.fillText('THE ROAD IS AWAKE',256,168);
+fitSignText(dc,'THE DRIVEWAY',110);fitSignText(dc,'THE ROAD IS AWAKE',168);
 const drivewaySign=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.4),new THREE.MeshBasicMaterial({map:crispSignTexture(drivewayCanvas),side:THREE.DoubleSide}));
 drivewaySign.position.set(0,5.55,.28);drivewayDoor.add(drivewaySign);
 // Scene 001 becomes one stage set; scene 002 follows a reusable scene contract.
