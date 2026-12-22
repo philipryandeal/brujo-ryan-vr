@@ -143,6 +143,12 @@ function makeStages() {
       hotspots: { blanket: [{ parent: null }] },
       actions: { blanket: { type: 'story', id: 'lay-blanket' } },
       update() {}
+    },
+    verandah: {
+      group: { visible: false },
+      hotspots: { swing: [{ parent: null }] },
+      actions: { swing: { type: 'story', id: 'verandah-swing' } },
+      update() {}
     }
   };
 }

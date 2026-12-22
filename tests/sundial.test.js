@@ -28,17 +28,17 @@ test('the Sundial branches off the Front Yard and its only way back is to the Fr
   assert.deepEqual([...SCENES.sundial.exits], ['front-yard']);
   assert.equal(world.canEnter('driveway'), false);
   assert.equal(world.canEnter('steep-hill'), false);
-  assert.equal(world.canEnter('verandah'), false);
+  assert.equal(world.canEnter('verandah'), false, 'the Verandah is reached from the Front Yard, not from here');
   world.enter('front-yard');
   assert.deepEqual(branchesOf('the-front-yard').map(branch => branch.id), ['the-sundial', 'a-place-to-lay-in-the-sun']);
   assert.equal(branchesOf('the-front-yard')[0].scene, 'sundial');
-  // The sibling branch is its own room off the Front Yard, with no door from here, and the Verandah stays closed.
+  // The sibling branch is its own room off the Front Yard, with no door from here, and the Verandah is not reached from here.
   assert.equal(branchesOf('the-front-yard')[1].built, true);
   assert.equal(branchesOf('the-front-yard')[1].scene, 'lay-in-the-sun');
   assert.ok(!SCENES.sundial.exits.includes('lay-in-the-sun'));
-  assert.equal(spineRoom('the-verandah').built, false);
-  assert.equal(SCENES.verandah, undefined);
-  assert.ok(!Object.values(SCENES).some(room => room.exits.includes('verandah')));
+  // The Verandah is built, but only the Front Yard leads to it.
+  assert.equal(spineRoom('the-verandah').built, true);
+  assert.deepEqual(Object.entries(SCENES).filter(([, room]) => room.exits.includes('verandah')).map(([id]) => id), ['front-yard']);
   assert.equal(validateSceneRegistry(), true);
 });
 
