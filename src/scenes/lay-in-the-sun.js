@@ -6,6 +6,8 @@
 // an ordeal or an errand. The one way in and the one way back is the hedge gate to the Front Yard.
 // (The Sundial, the Yard's other branch, is a sibling; siblings need not connect, so no door to it is here.)
 // All geometry and text are local.
+// Safe width for sign lettering, in logical pixels: inside the orange border with a margin.
+const SIGN_TEXT_WIDTH = 440;
 // Crisp sign textures: smoothed when a sign is seen at an angle.
 function crispTexture(THREE, canvas) {
   const texture = new THREE.CanvasTexture(canvas);
@@ -59,15 +61,17 @@ export function makeLayInTheSun(THREE, palette) {
     c.fillStyle = '#FFFFFF';
     c.textAlign = 'center';
     // Larger, heavier lettering: small in-scene signs were hard to read at normal view size.
-    // A long line shrinks only as far as it must to stay inside the orange border.
+    // A long line shrinks as far as it must to stay inside the orange border, whatever font
+    // the visitor's computer uses for Georgia (some fallback serifs are much wider).
     lines.forEach((line, i) => {
       let size = 50;
       c.font = 'bold ' + size + 'px Georgia';
-      while (size > 30 && c.measureText && c.measureText(line).width > 466) {
+      while (size > 16 && c.measureText && c.measureText(line).width > SIGN_TEXT_WIDTH) {
         size -= 1;
         c.font = 'bold ' + size + 'px Georgia';
       }
-      c.fillText(line, 256, 110 + i * 58);
+      // Last resort: if measuring is unavailable, squeeze the line to the safe width.
+      c.fillText(line, 256, 110 + i * 58, SIGN_TEXT_WIDTH);
     });
     return mesh(new THREE.PlaneGeometry(w, 1.4), new THREE.MeshBasicMaterial({ map: crispTexture(THREE, canvas), side: THREE.DoubleSide }), x, y, z, parent);
   }

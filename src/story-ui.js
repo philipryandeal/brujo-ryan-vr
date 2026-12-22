@@ -1,5 +1,5 @@
 import { createKingdom } from './kingdom.js';
-import { currentScene, onSceneEnter, goToScene } from './navigation.js';
+import { currentScene, onSceneEnter, goToScene, placeIntroBelowHint } from './navigation.js';
 import { SCENES } from './scene-manager.js';
 
 const kingdom = createKingdom();
@@ -133,13 +133,15 @@ document.getElementById('begin').addEventListener('click', () => {
   document.querySelector('.controls').hidden = false;
   hint.hidden = false;
   hint.textContent = kingdom.nextAmbient(currentScene());
+  placeIntroBelowHint();
   onWorldStart();
   // The kingdom goes about its business even when the visitor does nothing.
-  setInterval(() => { hint.textContent = kingdom.nextAmbient(currentScene()); }, 14000);
+  setInterval(() => { hint.textContent = kingdom.nextAmbient(currentScene()); placeIntroBelowHint(); }, 14000);
 });
 onSceneEnter(sceneId => {
   dialogue.hidden = true;
   hint.textContent = kingdom.nextAmbient(sceneId);
+  placeIntroBelowHint();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !dialogue.hidden) {
