@@ -22,17 +22,19 @@ test('the Front Yard is the Driveway\'s next spine scene and the way back lands 
   world.enter('driveway');
   assert.equal(world.canEnter('front-yard'), true);
   world.enter('front-yard');
-  assert.deepEqual([...SCENES['front-yard'].exits], ['driveway', 'sundial', 'lay-in-the-sun']);
+  assert.deepEqual([...SCENES['front-yard'].exits], ['driveway', 'sundial', 'lay-in-the-sun', 'verandah']);
   assert.equal(world.canEnter('threshold'), false);
   assert.equal(world.canEnter('steep-hill'), false);
   world.enter('driveway');
   assert.equal(nextAlongSpine('the-driveway').id, 'the-front-yard');
   assert.equal(spineRoom('the-front-yard').built, true);
   assert.equal(spineRoom('the-front-yard').scene, 'front-yard');
-  // Both of its branches, the Sundial and A Place to Lay in the Sun, are built; the Verandah is not, so no door to it is registered.
+  // Both of its branches, the Sundial and A Place to Lay in the Sun, are built, and so is the Verandah beyond its far gate.
   assert.deepEqual(branchesOf('the-front-yard').map(branch => [branch.id, branch.built, branch.scene]), [['the-sundial', true, 'sundial'], ['a-place-to-lay-in-the-sun', true, 'lay-in-the-sun']]);
-  assert.equal(spineRoom('the-verandah').built, false);
-  assert.equal(SCENES.verandah, undefined);
+  assert.equal(spineRoom('the-verandah').built, true);
+  assert.equal(spineRoom('the-verandah').scene, 'verandah');
+  world.enter('front-yard');
+  assert.equal(world.canEnter('verandah'), true);
   assert.equal(validateSceneRegistry(), true);
 });
 
@@ -45,9 +47,9 @@ test('arriving back on the Driveway from the Front Yard has its own readable tra
   assert.match(main, /from==='front-yard'\)\)return -31\.5/);
 });
 
-test('Front Yard residents speak only when asked and open no doors; the Verandah gate is honest and closed', () => {
+test('Front Yard residents speak only when asked and open no doors', () => {
   const story = createKingdom();
-  for (const id of ['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door']) {
+  for (const id of ['yard-birdbath', 'yard-mower', 'yard-hose']) {
     const entry = story.meet(id);
     assert.ok(entry.choices.length >= 2);
     for (const choice of entry.choices) {
@@ -57,9 +59,8 @@ test('Front Yard residents speak only when asked and open no doors; the Verandah
     }
     assert.notEqual(story.meet(id).text, entry.text);
   }
-  const gate = createKingdom().meet('verandah-door');
-  assert.match(gate.text, /THE VERANDAH/);
-  assert.match(gate.text, /not open yet/);
+  const kingdomSrc = readFileSync(new URL('../src/kingdom.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(kingdomSrc, /'verandah-door': \{/, 'the closed-gate story is gone; the gate is a passage now');
   assert.match(story.nextAmbient('front-yard'), /./);
 });
 
@@ -74,7 +75,7 @@ test('the Front Yard stage registers real hotspots, one way home, keyboard butto
   assert.equal(stage.group.visible,false);runtime.show('front-yard');
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
-  assert.deepEqual(travel,['sundial','lay-in-the-sun','driveway']);
+  assert.deepEqual(travel,['verandah','sundial','lay-in-the-sun','driveway']);
   assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES['front-yard'].controls].sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
@@ -90,7 +91,9 @@ test('the Front Yard stage registers real hotspots, one way home, keyboard butto
   const nav=readFileSync(new URL('../src/navigation.js',import.meta.url),'utf8');
   assert.match(nav,/\['front-yard-door','front-yard'\],\['front-yard-return','driveway'\]/);
   const ui=readFileSync(new URL('../src/story-ui.js',import.meta.url),'utf8');
-  for(const id of ['yard-birdbath','yard-mower','yard-hose','verandah-door'])assert.match(ui,new RegExp(`'${id}'`));
+  for(const id of ['yard-birdbath','yard-mower','yard-hose'])assert.match(ui,new RegExp(`'${id}'`));
+  assert.match(nav,/\['verandah-door','verandah'\]/);
+  assert.match(yardSrc,/'verandah-door': \{ type: 'travel', destination: 'verandah' \}/);
   const driveSrc=readFileSync(new URL('../src/scenes/driveway.js',import.meta.url),'utf8');
   assert.match(driveSrc,/'front-yard-door': \{ type: 'travel', destination: 'front-yard' \}/);
 });

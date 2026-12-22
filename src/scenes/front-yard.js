@@ -3,7 +3,7 @@
 // and THE VERANDAH). After the climb, the first soft place: a flat lawn between clipped hedges,
 // a flagstone path with the Orange Thread running up it, a birdbath, a push-mower asleep in the
 // long grass, and a coiled hose. It is a breather, not an ordeal. The way back is the stone gate
-// to the Driveway; the Verandah's gate at the far end is honest and closed until that room is built.
+// to the Driveway; the Verandah's gate at the far end opens onto the Verandah (scene 023).
 // (#the-sundial, the Yard's first branch, is built: a small gate in the right hedge opens onto its
 // garden, scene id sundial. #a-place-to-lay-in-the-sun, the Yard's second branch, is built too: a small
 // gate in the left hedge opens onto its hollow, scene id lay-in-the-sun.) All geometry and text are local.
@@ -146,15 +146,15 @@ export function makeFrontYard(THREE, palette) {
   const tap = box(-2.4, 0.6, 0, 0.3, 0.3, 0.3, stone, hoseCoil);
   const hoseSign = sign(['THE HOSE', 'MEANS WELL'], -5, 2.6, -14, 2.6);
 
-  // The far end: the Verandah's gate, a low porch gable over a closed iron gate. Honest and shut.
+  // The far end: the Verandah's gate, a low porch gable over an iron gate, now a real passage.
   const verandah = new THREE.Group();
   verandah.position.set(0, 0, -23.5);
   group.add(verandah);
   for (const x of [-3, 3]) box(x, 1.5, 0, 0.4, 3, 0.4, stone, verandah);
   box(0, 3.15, 0, 6.8, 0.3, 0.6, stone, verandah);
-  box(0, 1.2, 0.05, 5.4, 2.4, 0.12, dark, verandah);
+  box(0, 1.2, 0.05, 5.4, 2.4, 0.12, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), verandah);
   box(0, 2.6, 0.1, 5.4, 0.1, 0.1, orange, verandah);
-  sign(['THE VERANDAH', 'NOT YET'], 0, 4.2, 0.35, 3.2, verandah);
+  sign(['THE VERANDAH', 'WALK ON IN'], 0, 4.2, 0.35, 3.2, verandah);
   // Past it, the house itself: a roofline, and the one lit window.
   box(0, 5, -29, 18, 8, 4, dark);
   cone(0, 11, -29, 13, 5, stone).rotation.y = Math.PI / 4;
@@ -183,7 +183,7 @@ export function makeFrontYard(THREE, palette) {
       'yard-birdbath': { type: 'story', id: 'yard-birdbath' },
       'yard-mower': { type: 'story', id: 'yard-mower' },
       'yard-hose': { type: 'story', id: 'yard-hose' },
-      'verandah-door': { type: 'story', id: 'verandah-door' },
+      'verandah-door': { type: 'travel', destination: 'verandah' },
       'sundial-gate': { type: 'travel', destination: 'sundial' },
       'lay-in-the-sun-gate': { type: 'travel', destination: 'lay-in-the-sun' },
       'front-yard-return': { type: 'travel', destination: 'driveway' }

@@ -251,18 +251,68 @@ const RESIDENTS = {
       }
     ]
   },
-  'verandah-door': {
-    name: 'The Verandah Gate',
-    greeting: 'A low iron gate under a porch gable at the far end of the lawn. Past it, the house, and one lit window. ' + nextAlongSpine('the-front-yard').name + ' is not open yet.',
-    returnGreeting: 'Still shut. The gate is not sorry, only honest. The lawn is a fine place to wait, and the birdbath is right there.',
+  // The Verandah (spine scene 4). Nothing here speaks until asked, and nothing here opens a door.
+  'verandah-swing': {
+    name: 'The Porch Swing',
+    greeting: 'A wooden porch swing hung from the roof beams on two chains, left of the deck, with a faded cushion on its seat. It sways almost not at all, the way someone breathes when they are comfortable.',
+    returnGreeting: 'The swing has kept swaying, slowly, and shifts a little to one side, as if making room.',
+    questions: [
+      {
+        id: 'sit', label: 'May I sit?',
+        reply: 'Please, says the swing. Sit, and let it rock you about as far as a leaf falls. There is nowhere to get to from a porch swing, and that is its favourite thing about itself.'
+      },
+      {
+        id: 'knock', label: 'Should I be knocking by now?',
+        reply: 'The swing thinks about this for one whole sway. No, it decides. The knock has not been invented yet, and the door is in no hurry to meet you. Wait here as long as you like. No one is late on a verandah.'
+      },
+      {
+        id: 'chains', label: 'What do the chains say?',
+        reply: 'They creak once, very politely, the sound of an old house settling in for the evening. The swing says that is the chains saying hello, and that they are shy, so once is plenty.'
+      }
+    ]
+  },
+  'verandah-lantern': {
+    name: 'The Porch Lantern',
+    greeting: 'A small brass lantern hung from a hook on one of the porch posts, right of the deck. Its light is low and warm, the kind of light that is kept on for someone who has not arrived yet, or who has, and is waiting.',
+    returnGreeting: 'The lantern brightens by the smallest amount, which for a lantern is a wave.',
+    questions: [
+      {
+        id: 'low', label: 'Why is it lit so low?',
+        reply: 'Because a porch is for waiting, says the lantern, and waiting goes better in a soft light. A bright light would make everyone feel they had to do something. This one only asks that you stay a while.'
+      },
+      {
+        id: 'who', label: 'Who keeps you lit?',
+        reply: 'Somebody small comes by at dusk with a taper and a very serious expression, trims the wick, and goes away again without saying anything. The lantern suspects a goblin. It does not ask.'
+      }
+    ]
+  },
+  'verandah-mat': {
+    name: 'The Mat',
+    greeting: 'A woven mat lying on the boards before the house door, a little worn in the middle where many feet have paused. It has stripes, and the stripes have opinions about mud, but gentle ones.',
+    returnGreeting: 'The mat has been brushed since you left, and looks pleased about it.',
+    questions: [
+      {
+        id: 'wipe', label: 'Should I wipe my feet?',
+        reply: 'If you like, says the mat. Wipe your feet, take your time. It does not mind either way; it only likes to be useful, and being stood on thoughtfully is a kind of usefulness.'
+      },
+      {
+        id: 'wait', label: 'How long do people wait here?',
+        reply: 'As long as it takes, says the mat. Some visitors stand here a moment. Some stand here a whole afternoon, looking at the door and then at the garden and then at the door again. The mat has never once hurried anyone along.'
+      }
+    ]
+  },
+  'front-porch-door': {
+    name: 'The House Door',
+    greeting: 'A wooden door in the front wall of the house, at the far end of the Verandah, with a brass knob and two panels. Past it lies the next part of the house. ' + nextAlongSpine('the-verandah').name + ' is not open yet.',
+    returnGreeting: 'Still shut. The door is not sorry, only honest. The porch swing is right there, if you would like to wait with it.',
     questions: [
       {
         id: 'when', label: 'When will it open?',
-        reply: 'When the Verandah is built, this gate will say so. Until then it stays shut, and the Yard is quite content to be the last stop for now.'
+        reply: 'When the Front Porch is built, this door will say so. Until then it stays shut, and the Verandah is quite content to be a place to pause.'
       },
       {
         id: 'back', label: 'How do I get back?',
-        reply: 'The stone gate behind you, at the foot of the lawn, opens onto the top of the Driveway. From there the road goes down as gently as it went up, all the way to the Gate.'
+        reply: 'The gate behind you, under the porch gable, opens onto the far end of the Front Yard. From there the lawn goes back to the Driveway, and the road goes down to the Gate.'
       }
     ]
   },
@@ -1281,6 +1331,13 @@ const AMBIENT = {
     'A drop of cold slides down the lemonade jug and disappears into the shade.',
     'The warm stone holds the afternoon a little longer.',
     'Beyond the hedge gate, the Front Yard is quiet and green.'
+  ],
+  verandah: [
+    'The porch swing creaks once, softly, and settles.',
+    'The porch lantern flickers, low and steady, as if breathing.',
+    'A floorboard ticks as the evening cools. Nobody minds.',
+    'The mat straightens a corner that was already straight.',
+    'Beyond the gate, the Front Yard is quiet and green.'
   ],
   'steep-hill': [
     'Somewhere above you, someone is humming and setting a pebble on a cairn.',

@@ -140,3 +140,20 @@ test('A Place to Lay in the Sun is a flat hollow with a solid stone, hammock, ca
   assert.deepEqual(constrainWalk('lay-in-the-sun', {x: 2.5, z: -7}, .37, 0), {x: 2.5, z: -7});
   assert.deepEqual(constrainWalk('lay-in-the-sun', {x: -3.2, z: -9.8}, -.37, 0), {x: -3.2, z: -9.8});
 });
+
+test('the Verandah is a flat porch deck with a solid swing, gates and house wall', () => {
+  assert.equal(groundAt('verandah', {x: 0, z: -5}), 0);
+  // Walk the whole deck from the Front Yard gate to the house door.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('verandah', p, 0, -.2);
+  assert.ok(p.z < -16 && p.z >= -16.4, 'the deck leads up to the house door, which stops the visitor');
+  // The mat lies flat, so the visitor can stand on it.
+  assert.ok(p.z < -13.4);
+  // The Front Yard gate behind the start is solid; it is crossed by asking.
+  assert.deepEqual(constrainWalk('verandah', {x: 0, z: 13.1}, 0, .37), {x: 0, z: 13.1});
+  // The railings hold the sides.
+  assert.deepEqual(constrainWalk('verandah', {x: 5.7, z: 0}, .37, 0), {x: 5.7, z: 0});
+  assert.deepEqual(constrainWalk('verandah', {x: -5.7, z: 0}, -.37, 0), {x: -5.7, z: 0});
+  // The porch swing cannot be walked through.
+  assert.deepEqual(constrainWalk('verandah', {x: -3.2, z: -3}, -.37, 0), {x: -3.2, z: -3});
+});

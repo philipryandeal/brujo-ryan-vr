@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createKingdom, NOTICES } from '../src/kingdom.js';
+import { readFileSync } from 'node:fs';
 
 test('Nettle greets first-time and returning visitors differently', () => {
   const world = createKingdom();
@@ -63,16 +64,17 @@ test('Quillon and the long shelf can point to rooms in the paper house', () => {
   assert.equal(tree.href, 'https://brujoryan.com/tree/');
 });
 
-test('the Driveway door is open from the Gate, and the Verandah gate at the end of the Front Yard is honest and closed', () => {
+test('the Driveway door is open from the Gate, and the Verandah gate at the end of the Front Yard is a passage now', () => {
   const world = createKingdom();
   const gate = world.answer('gate', 'driveway');
   assert.equal(gate.destination, 'driveway');
   assert.match(gate.destinationLabel, /Driveway/);
   assert.equal(world.answer('gate', 'open').destination, 'whisper-hedges');
-  const gateway = world.meet('verandah-door');
-  assert.match(gateway.text, /THE VERANDAH/);
-  assert.match(gateway.text, /not open yet/);
-  for (const id of ['hill-cairn', 'hill-goat', 'hill-bell', 'verandah-door', 'yard-birdbath', 'yard-mower', 'yard-hose', 'driveway-mailbox', 'silver-cord', 'resting-stone']) {
+  assert.doesNotMatch(readFileSync(new URL('../src/kingdom.js', import.meta.url), 'utf8'), /'verandah-door': \{/, 'the closed-gate story is gone');
+  const door = world.meet('front-porch-door');
+  assert.match(door.text, /THE FRONT PORCH/);
+  assert.match(door.text, /not open yet/);
+  for (const id of ['hill-cairn', 'hill-goat', 'hill-bell', 'front-porch-door', 'yard-birdbath', 'yard-mower', 'yard-hose', 'driveway-mailbox', 'silver-cord', 'resting-stone']) {
     for (const choice of createKingdom().meet(id).choices) assert.equal(world.answer(id, choice.id).destination, undefined, `${id}/${choice.id}`);
   }
 });

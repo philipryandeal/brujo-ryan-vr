@@ -1,4 +1,4 @@
-// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard, the Sundial, A Place to Lay in the Sun and
+// Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard, the Sundial, A Place to Lay in the Sun, the Verandah and
 // the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 
@@ -74,6 +74,15 @@ function blockedInLayInTheSun(x,z){
   return false;
 }
 
+// The Verandah: a long covered porch on a low deck, closed by the Front Yard gate behind and the
+// house door ahead. The porch swing and the lantern post are solid; the mat lies flat, so a visitor may stand on it.
+function blockedInVerandah(x,z){
+  if(z>13.2||z< -16.4||Math.abs(x)>5.8)return true;
+  if(x< -3.4&&x> -5&&z< -1.6&&z> -4.4)return true;                   // the porch swing
+  if(x>4.1&&x<5.4&&z< -5&&z> -6)return true;                         // the porch lantern's post
+  return false;
+}
+
 // Steep Hill ground height: three pitches (about one in five) between level shelves.
 function steepHillRise(z){
   if(z>=10)return 0;
@@ -98,6 +107,12 @@ export function constrainWalk(scene,position,dx,dz) {
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
     if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
+  if(scene==='verandah'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInVerandah(next.x,position.z))next.x=position.x;
+    if(blockedInVerandah(next.x,next.z))next.z=position.z;
     return next;
   }
   if(scene==='lay-in-the-sun'){

@@ -178,13 +178,14 @@ export const SCENES = Object.freeze({
   'front-yard': Object.freeze({
     number: '020',
     title: 'The Front Yard',
-    exits: Object.freeze(['driveway', 'sundial', 'lay-in-the-sun']),
+    exits: Object.freeze(['driveway', 'sundial', 'lay-in-the-sun', 'verandah']),
     controls: Object.freeze(['yard-birdbath', 'yard-mower', 'yard-hose', 'verandah-door', 'sundial-gate', 'lay-in-the-sun-gate', 'front-yard-return']),
     arrivalText: 'The Orange Thread leaves the gravel and takes to the flagstones. The ground goes flat, the grass goes on, and the house waits at the far end of it, in no hurry whatever.',
     // Coming back through the hedge gate from the Sundial, you are on the lawn again.
     arrivalTextFrom: Object.freeze({
       sundial: 'The little hedge gate clicks shut behind you, softly, and the Front Yard is green and flat again. The Orange Thread is on the flagstones, lying down for a moment.',
-      'lay-in-the-sun': 'The little hedge gate in the left hedge swings shut behind you, unhurried, and the Front Yard is green and flat again. You are warm all the way through.'
+      'lay-in-the-sun': 'The little hedge gate in the left hedge swings shut behind you, unhurried, and the Front Yard is green and flat again. You are warm all the way through.',
+      verandah: 'The iron gate under the porch gable swings shut behind you, softly, and the Front Yard is green and flat again. The lawn has been waiting, and does not mind that it was.'
     }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xb9f3a4, resetLabel: 'Look Up the Lawn' })
@@ -212,6 +213,16 @@ export const SCENES = Object.freeze({
     introText: 'Through the little hedge gate in the left hedge, the Front Yard falls quiet behind you. This is a sun-warmed hollow, open to the sky, where a worn blanket is spread out on the soft grass right where the sun lands warmest. A low warm stone waits to one side, a hammock sways almost not at all, and Marmalade the cat is asleep in the sun. At the edge, a jug of lemonade sits on a low stone table in the shade. Lie down a while; there is no hurry to get up.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x5a86a8, torch: 0xffd98a, resetLabel: 'Look to the Blanket' })
+  }),
+  // Spine scene 4 of the house (see house-spine.js): THE VERANDAH, a pause, a place to wait before the knock.
+  verandah: Object.freeze({
+    number: '023',
+    title: 'The Verandah',
+    exits: Object.freeze(['front-yard']),
+    controls: Object.freeze(['verandah-swing', 'verandah-lantern', 'verandah-mat', 'front-porch-door', 'verandah-return']),
+    arrivalText: 'The Orange Thread slips under the iron gate and steps up onto the porch boards. The roof is low and kind overhead, a swing sways almost not at all, and a lantern is lit low. There is time to wait here.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x476f95, torch: 0xffc46b, resetLabel: 'Look Along the Porch' })
   })
 });
 
