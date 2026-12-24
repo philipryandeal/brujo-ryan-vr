@@ -149,6 +149,12 @@ function makeStages() {
       hotspots: { swing: [{ parent: null }] },
       actions: { swing: { type: 'story', id: 'verandah-swing' } },
       update() {}
+    },
+    'waiting-porch': {
+      group: { visible: false },
+      hotspots: { bench: [{ parent: null }] },
+      actions: { bench: { type: 'story', id: 'waiting-bench' } },
+      update() {}
     }
   };
 }

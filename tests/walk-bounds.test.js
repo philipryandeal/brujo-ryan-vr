@@ -157,3 +157,22 @@ test('the Verandah is a flat porch deck with a solid swing, gates and house wall
   // The porch swing cannot be walked through.
   assert.deepEqual(constrainWalk('verandah', {x: -3.2, z: -3}, -.37, 0), {x: -3.2, z: -3});
 });
+
+test('the Waiting Porch is a small covered side porch with a solid bench, coat stand, fern, lantern post, pigeon and walls', () => {
+  assert.equal(groundAt('waiting-porch', {x: 0, z: -5}), 0);
+  // Walk up toward the bench; the middle of the porch is open.
+  let p = {x: 0, z: 10};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('waiting-porch', p, 0, -.2);
+  assert.ok(p.z < -12, 'the middle of the porch does not stop the visitor');
+  // The doorway back to the Verandah behind the start is solid; it is crossed by asking.
+  assert.deepEqual(constrainWalk('waiting-porch', {x: 0, z: 12.5}, 0, .37), {x: 0, z: 12.5});
+  // The house wall, the railing and the far railing hold the sides and the far end.
+  assert.deepEqual(constrainWalk('waiting-porch', {x: 4.8, z: 3}, .37, 0), {x: 4.8, z: 3});
+  assert.deepEqual(constrainWalk('waiting-porch', {x: -4.9, z: 6}, -.37, 0), {x: -4.9, z: 6});
+  assert.deepEqual(constrainWalk('waiting-porch', {x: 3, z: -12.8}, 0, -.37), {x: 3, z: -12.8});
+  // The bench, the coat stand, the fern, the lantern post and Patience cannot be walked through.
+  assert.deepEqual(constrainWalk('waiting-porch', {x: -3.2, z: -4}, -.37, 0), {x: -3.2, z: -4});
+  assert.deepEqual(constrainWalk('waiting-porch', {x: -3.4, z: -8.4}, -.37, 0), {x: -3.4, z: -8.4});
+  assert.deepEqual(constrainWalk('waiting-porch', {x: -3.3, z: 0.2}, -.37, 0), {x: -3.3, z: 0.2});
+  assert.deepEqual(constrainWalk('waiting-porch', {x: 4.2, z: -1.5}, .37, 0), {x: 4.2, z: -1.5});
+});

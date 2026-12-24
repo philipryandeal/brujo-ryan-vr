@@ -8,8 +8,9 @@
 // YOUR TIME. Nothing here is an ordeal; waiting is the whole of it. The way back is the gate to
 // the Front Yard, behind you. The house door at the far end leads on toward the Front Porch and
 // is honest and closed until that room is built.
-// (#the-waiting-porch, the Verandah's branch, is not built, so no door to it is here. Its bench is
-// left for that room, so the two need not repeat each other.)
+// (#the-waiting-porch, the Verandah's branch, is built: a side doorway in the right railing, near the
+// far end and almost at the house door, opens onto it, scene id waiting-porch. There is still no bench
+// here, so the waiting porch keeps its own bench.)
 // All geometry and text are local.
 // Safe width for sign lettering, in logical pixels: inside the orange border with a margin.
 const SIGN_TEXT_WIDTH = 440;
@@ -99,10 +100,30 @@ export function makeVerandah(THREE, palette) {
       box(s * 6.1, 4.1, z, 0.5, 0.12, 0.5, trim);
     }
   }
+  // The right railing leaves a gap near the far end for the Waiting Porch's side doorway.
   for (const s of [-1, 1]) {
-    box(s * 6.1, 1.05, -3.5, 0.1, 0.1, 33, trim);
-    for (let i = 0; i < 33; i += 1) box(s * 6.1, 0.55, 12.5 - i, 0.06, 1.0, 0.06, trim);
+    if (s === 1) {
+      box(s * 6.1, 1.05, 2.75, 0.1, 0.1, 20.5, trim);
+      box(s * 6.1, 1.05, -14.75, 0.1, 0.1, 10.5, trim);
+    } else {
+      box(s * 6.1, 1.05, -3.5, 0.1, 0.1, 33, trim);
+    }
+    for (let i = 0; i < 33; i += 1) {
+      const z = 12.5 - i;
+      if (s === 1 && z < -7.4 && z > -9.6) continue; // the gap for the side doorway
+      box(s * 6.1, 0.55, z, 0.06, 1.0, 0.06, trim);
+    }
   }
+
+  // The Waiting Porch's side doorway: a small doorway in the right railing, near the far end, almost at the house door.
+  const waitingDoor = new THREE.Group();
+  waitingDoor.position.set(6.1, 0, -8.5);
+  group.add(waitingDoor);
+  for (const z of [-1.25, 1.25]) box(0, 1.7, z, 0.3, 3.4, 0.25, trim, waitingDoor);
+  box(0, 3.5, 0, 0.3, 0.25, 2.75, trim, waitingDoor);
+  box(0.05, 1.6, 0, 0.08, 3.2, 2.25, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), waitingDoor);
+  const waitingSign = sign(['THE WAITING PORCH', 'SIT A WHILE'], 5.3, 4.0, -8.5, 2.6);
+  waitingSign.rotation.y = -Math.PI / 2;
   // Hedges beyond the railing, low and clipped, so the porch feels held by the garden.
   for (let i = 0; i < 15; i += 1) for (const s of [-1, 1]) box(s * 9.2, 0.6, 12 - i * 2.2, 1.2, 2.2, 2.1, hedge);
 
@@ -183,6 +204,7 @@ export function makeVerandah(THREE, palette) {
       'verandah-lantern': [lantern, lanternSign],
       'verandah-mat': [doormat, matSign],
       'front-porch-door': [houseDoor],
+      'waiting-porch-door': [waitingDoor, waitingSign],
       'verandah-return': [back]
     },
     actions: {
@@ -190,6 +212,7 @@ export function makeVerandah(THREE, palette) {
       'verandah-lantern': { type: 'story', id: 'verandah-lantern' },
       'verandah-mat': { type: 'story', id: 'verandah-mat' },
       'front-porch-door': { type: 'story', id: 'front-porch-door' },
+      'waiting-porch-door': { type: 'travel', destination: 'waiting-porch' },
       'verandah-return': { type: 'travel', destination: 'front-yard' }
     },
     update(t) {

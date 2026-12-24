@@ -36,9 +36,9 @@ test('A Place to Lay in the Sun branches off the Front Yard and its only way bac
   assert.equal(branchesOf('the-front-yard')[0].scene, 'sundial');
   assert.equal(branchesOf('the-front-yard')[1].built, true);
   assert.equal(branchesOf('the-front-yard')[1].scene, 'lay-in-the-sun');
-  // The Verandah is built, but only the Front Yard leads to it.
+  // The Verandah is built; the Front Yard leads to it, and its own branch, the Waiting Porch, leads back to it.
   assert.equal(spineRoom('the-verandah').built, true);
-  assert.deepEqual(Object.entries(SCENES).filter(([, room]) => room.exits.includes('verandah')).map(([id]) => id), ['front-yard']);
+  assert.deepEqual(Object.entries(SCENES).filter(([, room]) => room.exits.includes('verandah')).map(([id]) => id).sort(), ['front-yard', 'waiting-porch']);
   assert.equal(validateSceneRegistry(), true);
 });
 

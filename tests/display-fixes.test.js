@@ -15,7 +15,7 @@ test('Gate sign lettering is fitted to the sign width, like the other front scen
 });
 
 test('front-scene sign lettering keeps shrinking past 30px and passes a maximum width', () => {
-  for (const scene of ['driveway', 'front-yard', 'sundial', 'lay-in-the-sun', 'verandah']) {
+  for (const scene of ['driveway', 'front-yard', 'sundial', 'lay-in-the-sun', 'verandah', 'waiting-porch']) {
     const src = read(`src/scenes/${scene}.js`);
     assert.match(src, /const SIGN_TEXT_WIDTH = 440;/, scene);
     assert.match(src, /while \(size > 16 && c\.measureText && c\.measureText\(line\)\.width > SIGN_TEXT_WIDTH\)/, scene);

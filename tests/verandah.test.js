@@ -24,7 +24,8 @@ test('the Verandah is the Front Yard\'s next spine scene and its only way back i
   assert.equal(world.canEnter('verandah'), true);
   world.enter('verandah');
   assert.equal(SCENES.verandah.number, '023');
-  assert.deepEqual([...SCENES.verandah.exits], ['front-yard']);
+  assert.deepEqual([...SCENES.verandah.exits], ['front-yard', 'waiting-porch']);
+  assert.equal(world.canEnter('waiting-porch'), true, 'its branch, the Waiting Porch, opens off the Verandah');
   assert.equal(world.canEnter('driveway'), false);
   assert.equal(world.canEnter('sundial'), false);
   assert.equal(world.canEnter('lay-in-the-sun'), false);
@@ -33,11 +34,10 @@ test('the Verandah is the Front Yard\'s next spine scene and its only way back i
   assert.equal(nextAlongSpine('the-verandah').id, 'the-front-porch');
   assert.equal(spineRoom('the-verandah').built, true);
   assert.equal(spineRoom('the-verandah').scene, 'verandah');
-  // Its branch, the waiting porch, and the next spine room, the Front Porch, are not built, so no door to them is registered.
-  assert.deepEqual(branchesOf('the-verandah').map(branch => [branch.id, branch.built, branch.scene]), [['the-waiting-porch', false, null]]);
+  // Its branch, the Waiting Porch, is built; the next spine room, the Front Porch, is not, so no door to it is registered.
+  assert.deepEqual(branchesOf('the-verandah').map(branch => [branch.id, branch.built, branch.scene]), [['the-waiting-porch', true, 'waiting-porch']]);
   assert.equal(spineRoom('the-front-porch').built, false);
   assert.equal(SCENES['front-porch'], undefined);
-  assert.equal(SCENES['waiting-porch'], undefined);
   assert.equal(validateSceneRegistry(), true);
 });
 
@@ -82,7 +82,8 @@ test('the Verandah stage registers real hotspots, one way home, keyboard buttons
   assert.equal(stage.group.visible,false);runtime.show('verandah');
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
-  assert.deepEqual(travel,['front-yard']);
+  assert.deepEqual(travel,['waiting-porch','front-yard']);
+  assert.equal(stage.actions['waiting-porch-door'].destination, 'waiting-porch');
   assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES.verandah.controls].sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
