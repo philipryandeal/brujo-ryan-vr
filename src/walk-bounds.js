@@ -76,10 +76,24 @@ function blockedInLayInTheSun(x,z){
 
 // The Verandah: a long covered porch on a low deck, closed by the Front Yard gate behind and the
 // house door ahead. The porch swing and the lantern post are solid; the mat lies flat, so a visitor may stand on it.
+// The Waiting Porch's side doorway in the right railing is solid too; it is crossed by asking.
 function blockedInVerandah(x,z){
   if(z>13.2||z< -16.4||Math.abs(x)>5.8)return true;
   if(x< -3.4&&x> -5&&z< -1.6&&z> -4.4)return true;                   // the porch swing
   if(x>4.1&&x<5.4&&z< -5&&z> -6)return true;                         // the porch lantern's post
+  return false;
+}
+
+// The Waiting Porch: a small covered side porch, closed by the Verandah doorway behind, the house wall
+// on the left, the railing on the right and the far railing ahead. The bench, the coat stand, the fern
+// pot, the lantern post and Patience the pigeon on the railing are solid; the side door is in the wall.
+function blockedInWaitingPorch(x,z){
+  if(z>12.6||z< -12.9||x>4.9||x< -5.0)return true;
+  if(x< -3.4&&z< -1.6&&z> -6.4)return true;                          // the waiting bench
+  if(x< -3.6&&z< -7.8&&z> -9.0)return true;                          // the coat stand
+  if(x< -3.5&&z< 0.9&&z> -0.5)return true;                           // the potted fern
+  if(x< -4.2&&z< -12.0)return true;                                  // the small lantern's post
+  if(x>4.4&&z< -1.0&&z> -2.0)return true;                            // Patience the pigeon, on the railing
   return false;
 }
 
@@ -107,6 +121,12 @@ export function constrainWalk(scene,position,dx,dz) {
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
     if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
+  if(scene==='waiting-porch'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInWaitingPorch(next.x,position.z))next.x=position.x;
+    if(blockedInWaitingPorch(next.x,next.z))next.z=position.z;
     return next;
   }
   if(scene==='verandah'){

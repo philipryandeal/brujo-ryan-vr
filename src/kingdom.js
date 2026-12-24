@@ -316,6 +316,105 @@ const RESIDENTS = {
       }
     ]
   },
+  // The Waiting Porch (the Verandah's branch). Nothing here speaks until asked, and nothing here opens a door.
+  'porch-bench': {
+    name: 'The Waiting Bench',
+    greeting: 'A long wooden bench against the house wall, with a faded blue cushion that has the shape of many patient sitters. It is the bench that holds the pause, and it looks glad to be holding it.',
+    returnGreeting: 'The bench has kept your spot warm, more or less, and shifts its cushion a little in welcome.',
+    questions: [
+      {
+        id: 'sit', label: 'May I sit?',
+        reply: 'Please, says the bench. Sit until you are ready to knock. The bench is very good at holding a pause; it has been practising for years, and it never drops one.'
+      },
+      {
+        id: 'late', label: 'Am I late?',
+        reply: 'No one is late, says the bench. Not here. Late is a word for people who are running, and nobody runs on the Waiting Porch. You arrived exactly when you sat down.'
+      },
+      {
+        id: 'knock', label: 'When should I knock?',
+        reply: 'When you are ready, says the bench, and not a moment sooner. The door is not going anywhere, and neither, for now, are you. Take the pause. It is yours.'
+      }
+    ]
+  },
+  'porch-coat-stand': {
+    name: 'The Coat Stand',
+    greeting: 'A tall wooden coat stand beside the bench, with brass hooks and one coat hanging from it, a little rumpled, as if its owner stepped out for a moment and meant to be right back.',
+    returnGreeting: 'The coat is still there, still waiting, and still not worried about it.',
+    questions: [
+      {
+        id: 'whose', label: 'Whose coat is this?',
+        reply: 'Somebody who is coming back for it, says the coat stand. It does not say who, because coats are private. It only keeps the coat company until then, which it does very well.'
+      },
+      {
+        id: 'long', label: 'How long has it been here?',
+        reply: 'Long enough to get comfortable, says the coat stand. Time on a waiting porch is stretchy, and the coat has stretched out nicely. Nobody is counting, least of all the coat.'
+      }
+    ]
+  },
+  'porch-fern': {
+    name: 'The Fern',
+    greeting: 'A potted fern at the end of the bench, in a clay pot, with long green fronds that lean out over the boards as if listening. It is growing, slowly, and seems content with the pace.',
+    returnGreeting: 'The fern has grown by about the width of a sigh since you were last here, and is pleased with itself.',
+    questions: [
+      {
+        id: 'slow', label: 'Why do you grow so slowly?',
+        reply: 'Because there is no reason to hurry, says the fern, rustling. A fern that rushed would only be a fern sooner, and then what would it do with the rest of the afternoon?'
+      },
+      {
+        id: 'water', label: 'Do you need anything?',
+        reply: 'A little water now and then, and someone to sit nearby. Waiting is easier with a fern, the fern says, and being waited beside is easier with someone waiting.'
+      }
+    ]
+  },
+  'porch-lantern': {
+    name: 'The Small Lantern',
+    greeting: 'A small brass lantern hung from a hook on the corner post, lit low. Its light pools gently on the boards, just enough to see the bench, and not enough to make anyone feel watched.',
+    returnGreeting: 'The small lantern flickers once, kindly, the way a friend nods from across a quiet room.',
+    questions: [
+      {
+        id: 'low', label: 'Why so low?',
+        reply: 'So the pause can be soft, says the lantern. Waiting in a bright light feels like waiting in a queue. Waiting in a low light feels like being looked after.'
+      },
+      {
+        id: 'night', label: 'Do you stay lit at night?',
+        reply: 'All night, says the lantern. Someone might come late, and late is not a problem here, but arriving in the dark without a light would be a shame. So it stays lit, just in case.'
+      }
+    ]
+  },
+  'porch-pigeon': {
+    name: 'Patience, the Pigeon',
+    greeting: 'A round grey pigeon perched on the railing, feathers puffed up against the evening, with a neck that shines green and purple when it turns. It looks at you with the calm of someone who has nowhere else to be.',
+    returnGreeting: 'Patience bobs its head twice, which pigeons do instead of waving, and settles back onto the railing.',
+    questions: [
+      {
+        id: 'waiting', label: 'What are you waiting for?',
+        reply: 'Nothing in particular, says Patience, and coos. Waiting is not always for something. Sometimes it is just a nice thing to do, and Patience has made rather a hobby of it.'
+      },
+      {
+        id: 'name', label: 'Why Patience?',
+        reply: 'Because it is good at it, says the pigeon, modestly. It once waited for a crumb that never came, and enjoyed the waiting so much that it stayed anyway.'
+      },
+      {
+        id: 'advice', label: 'Any advice for waiting?',
+        reply: 'Puff up your feathers, says Patience. Find a good railing. Do not check the door every minute; it will still be a door. And remember that no one is late.'
+      }
+    ]
+  },
+  'porch-side-door': {
+    name: 'The Side Door',
+    greeting: 'A narrow wooden door in the house wall at the far end of the porch, with a brass knob. It is shut, and it is honest about being shut. Beside it, a small sign says NO ONE IS LATE.',
+    returnGreeting: 'Still shut, says the side door, kindly. The bench is still there, and so is the pause.',
+    questions: [
+      {
+        id: 'knock', label: 'May I knock?',
+        reply: 'You may, says the side door, but there is no need yet. Knock when you are ready, and not before. Until then, sit. The door likes being waited for properly.'
+      },
+      {
+        id: 'where', label: 'Where does it lead?',
+        reply: 'Inside, eventually, says the side door. It does not say more, because it is a side door and side doors are discreet. For now it is closed, and the porch is a fine place to be.'
+      }
+    ]
+  },
   'sundial-dial': {
     name: 'The Sundial',
     greeting: 'A round stone dial on a squat pedestal, in the middle of a small garden. A brass gnomon stands on it like a folded fin, and its shadow lies across the face, pointing at an hour it seems quite pleased with.',
@@ -1338,6 +1437,14 @@ const AMBIENT = {
     'A floorboard ticks as the evening cools. Nobody minds.',
     'The mat straightens a corner that was already straight.',
     'Beyond the gate, the Front Yard is quiet and green.'
+  ],
+  'waiting-porch': [
+    'The bench creaks softly, settling, as if someone had just stood up and will be back.',
+    'Patience the pigeon puffs its feathers and coos, once, contentedly.',
+    'The coat on the stand stirs in a small draft and goes still again.',
+    'The small lantern flickers, low and warm.',
+    'A fern frond leans a little further over the boards.',
+    'Beyond the side doorway, the Verandah is quiet, and the porch swing is still swaying.'
   ],
   'steep-hill': [
     'Somewhere above you, someone is humming and setting a pebble on a cairn.',

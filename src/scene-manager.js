@@ -218,11 +218,27 @@ export const SCENES = Object.freeze({
   verandah: Object.freeze({
     number: '023',
     title: 'The Verandah',
-    exits: Object.freeze(['front-yard']),
-    controls: Object.freeze(['verandah-swing', 'verandah-lantern', 'verandah-mat', 'front-porch-door', 'verandah-return']),
+    exits: Object.freeze(['front-yard', 'waiting-porch']),
+    controls: Object.freeze(['verandah-swing', 'verandah-lantern', 'verandah-mat', 'front-porch-door', 'waiting-porch-door', 'verandah-return']),
     arrivalText: 'The Orange Thread slips under the iron gate and steps up onto the porch boards. The roof is low and kind overhead, a swing sways almost not at all, and a lantern is lit low. There is time to wait here.',
+    // Coming back through the side doorway from the Waiting Porch, you are on the Verandah again, near its far end.
+    arrivalTextFrom: Object.freeze({
+      'waiting-porch': 'The side doorway closes softly behind you, and the Verandah is long and quiet again. The porch swing is still swaying, almost not at all, and the pause has come along with you.'
+    }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xffc46b, resetLabel: 'Look Along the Porch' })
+  }),
+  // Branch scene off the Verandah (see house-spine.js): THE WAITING PORCH, the bench that holds the pause. No one is late.
+  'waiting-porch': Object.freeze({
+    number: '024',
+    title: 'The Waiting Porch',
+    exits: Object.freeze(['verandah']),
+    controls: Object.freeze(['porch-bench', 'porch-coat-stand', 'porch-fern', 'porch-lantern', 'porch-pigeon', 'porch-side-door', 'waiting-porch-return']),
+    arrivalText: 'The Orange Thread slips through the side doorway and curls up beside a long wooden bench. The house wall is close here, almost at the door, and a pigeon on the railing is in no hurry at all.',
+    // A standing intro paragraph, kept on screen after the transition card, as the other branch scenes hold one.
+    introText: 'Through the side doorway on the right of the Verandah, near the house door, is a small covered porch against the house wall. A long wooden bench with a faded cushion waits along the wall, a coat stand holds one coat that somebody means to come back for, a fern grows slowly in its pot, and a small lantern is lit low. Patience, a pigeon, sits on the railing and waits as a hobby. Sit until you are ready to knock; no one is late.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x3f5f80, torch: 0xffc46b, resetLabel: 'Look to the Bench' })
   })
 });
 

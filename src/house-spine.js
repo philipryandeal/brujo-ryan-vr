@@ -5,7 +5,7 @@
 // The Steep Hill is the Driveway's branch (scene id: steep-hill), also an ordeal.
 // The Front Yard is the third (scene id: front-yard); its first branch, the Sundial (scene id: sundial), is built,
 // and so is its second branch, a place to lay in the sun (scene id: lay-in-the-sun).
-// The Verandah is the fourth (scene id: verandah); its branch, the waiting porch, is not built yet.
+// The Verandah is the fourth (scene id: verandah); its branch, the Waiting Porch (scene id: waiting-porch), is built.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
 
 export const HOUSE_SPINE = Object.freeze([
@@ -72,8 +72,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-waiting-porch',
         name: "the-waiting-porch",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'waiting-porch'
       }),
     ])
   }),
