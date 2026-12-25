@@ -24,7 +24,10 @@ function syncControls() {
   // A standing intro paragraph stays on screen for scenes that have one (the Front Yard's branches).
   const intro = document.getElementById('scene-intro');
   if (intro) {
-    intro.textContent = room.introText || '';
+    // The words live in their own paragraph so the close button beside them is never wiped.
+    const introText = document.getElementById('scene-intro-text') || intro;
+    introText.textContent = room.introText || '';
+    // Every arrival shows the card afresh, even if it was closed on an earlier visit.
     intro.hidden = !room.introText;
   }
   placeIntroBelowHint();
@@ -75,6 +78,40 @@ const countingReturnButton = document.getElementById('counting-return');
 if (countingReturnButton) countingReturnButton.addEventListener('click', () => goToScene('whisper-hedges'));
 const riverReturnButton = document.getElementById('river-return');
 if (riverReturnButton) riverReturnButton.addEventListener('click', () => goToScene('long-way'));
+// The standing intro card can be closed with its × button, by tapping anywhere on the card,
+// or with Escape, so it gets out of the way of the room. It comes back on the next arrival.
+export function dismissIntro() {
+  const intro = document.getElementById('scene-intro');
+  if (!intro || intro.hidden) return false;
+  intro.hidden = true;
+  intro.style.top = '';
+  return true;
+}
+
+const introCard = document.getElementById('scene-intro');
+if (introCard && typeof introCard.addEventListener === 'function') {
+  introCard.addEventListener('click', event => {
+    event.stopPropagation();
+    dismissIntro();
+  });
+  // Keep presses on the card from reaching anything listening further up the page.
+  for (const type of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend']) {
+    introCard.addEventListener(type, event => event.stopPropagation());
+  }
+}
+if (typeof addEventListener === 'function') {
+  addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    const intro = document.getElementById('scene-intro');
+    if (!intro || intro.hidden) return;
+    // An open conversation or a scene transition keeps Escape for itself.
+    const dialogue = document.getElementById('dialogue');
+    if (dialogue && !dialogue.hidden) return;
+    if (veil && !veil.hidden) return;
+    dismissIntro();
+  });
+}
+
 if (typeof addEventListener === 'function') addEventListener('resize', placeIntroBelowHint);
 syncControls();
 const entry=document.getElementById('department-door');
