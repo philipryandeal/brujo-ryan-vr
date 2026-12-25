@@ -21,6 +21,8 @@ function syncControls() {
   }
   document.body.dataset.scene = id;
   document.querySelector('.subtitle').textContent = `${room.title.toUpperCase()} · ${room.number}`;
+  // The browser tab names the room the visitor is in, in the same style as the page's own title.
+  document.title = `Brujo Ryan's Labyrinth | ${room.title}`;
   // A standing intro paragraph stays on screen for scenes that have one (the Front Yard's branches).
   const intro = document.getElementById('scene-intro');
   if (intro) {
