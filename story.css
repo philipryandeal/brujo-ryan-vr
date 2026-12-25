@@ -2,7 +2,9 @@
 #stage{background:radial-gradient(circle at 50% 38%,#476f95,#303636 72%)}
 .choices{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:16px 0;max-height:35vh;overflow:auto}
 .choices button{text-align:left;background:#FF5E1F;color:#ffffff;font-weight:600;padding:10px 12px;border-radius:10px}
-.dialogue{top:50%;transform:translate(-50%,-50%);max-height:calc(100dvh - 110px);overflow:auto;z-index:4}
+.dialogue{top:50%;transform:translate(-50%,-50%);max-height:calc(100dvh - 110px);overflow:auto;z-index:6}
+/* Talk boxes are solid, so the room intro, hints, and signs behind them never show through the words. */
+.dialogue{background:#3f4e4c}
 .dialogue #dismiss{border-color:#FF5E1F;background:#FF5E1F;font-weight:500;border-radius:10px}
 .dialogue #dismiss:hover{background:#303636}
 #hint{z-index:1;max-width:min(80vw,500px);color:#ffffff}
@@ -28,3 +30,5 @@ body.text-mode[data-scene="river-house"] #stage:after{content:'A river runs thro
 .scene-intro-close:hover,.scene-intro-close:focus-visible{background:#FF5E1F;color:#ffffff;border-color:#ffffff;outline:2px solid #ffffff;outline-offset:1px}
 .scene-intro:hover{border-color:#ff8a5c}
 @media(max-width:600px){.scene-intro{top:44px;padding:9px 44px;font-size:14px}}
+/* While a resident's talk box is open, the standing intro card steps aside so it never sits over or around the conversation. It returns when the talk box closes, unless it was closed. */
+body.talking #scene-intro{visibility:hidden}

@@ -28,6 +28,12 @@ const STORY_FOR_BUTTON = Object.freeze({
   basin: 'kamidana-basin'
 });
 let lastTrigger = null;
+// Mark the page while a talk box is open, so the standing intro card can step aside (see story.css).
+if (typeof MutationObserver === 'function') {
+  const markTalking = () => document.body.classList.toggle('talking', !dialogue.hidden);
+  new MutationObserver(markTalking).observe(dialogue, { attributes: true, attributeFilter: ['hidden'] });
+  markTalking();
+}
 let started = false;
 let onWorldStart = () => {};
 
