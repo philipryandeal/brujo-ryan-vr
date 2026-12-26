@@ -24,7 +24,7 @@ test('the Verandah is the Front Yard\'s next spine scene and its only way back i
   assert.equal(world.canEnter('verandah'), true);
   world.enter('verandah');
   assert.equal(SCENES.verandah.number, '023');
-  assert.deepEqual([...SCENES.verandah.exits], ['front-yard', 'waiting-porch']);
+  assert.deepEqual([...SCENES.verandah.exits], ['front-yard', 'waiting-porch', 'front-porch']);
   assert.equal(world.canEnter('waiting-porch'), true, 'its branch, the Waiting Porch, opens off the Verandah');
   assert.equal(world.canEnter('driveway'), false);
   assert.equal(world.canEnter('sundial'), false);
@@ -34,10 +34,11 @@ test('the Verandah is the Front Yard\'s next spine scene and its only way back i
   assert.equal(nextAlongSpine('the-verandah').id, 'the-front-porch');
   assert.equal(spineRoom('the-verandah').built, true);
   assert.equal(spineRoom('the-verandah').scene, 'verandah');
-  // Its branch, the Waiting Porch, is built; the next spine room, the Front Porch, is not, so no door to it is registered.
+  // Its branch, the Waiting Porch, is built, and so is the next spine room, the Front Porch.
   assert.deepEqual(branchesOf('the-verandah').map(branch => [branch.id, branch.built, branch.scene]), [['the-waiting-porch', true, 'waiting-porch']]);
-  assert.equal(spineRoom('the-front-porch').built, false);
-  assert.equal(SCENES['front-porch'], undefined);
+  assert.equal(spineRoom('the-front-porch').built, true);
+  assert.equal(spineRoom('the-front-porch').scene, 'front-porch');
+  assert.equal(SCENES['front-porch'].number, '025');
   assert.equal(validateSceneRegistry(), true);
 });
 
@@ -53,9 +54,9 @@ test('arriving back in the Front Yard from the Verandah has its own readable tra
   assert.match(main, /id==='front-yard'&&from==='verandah'\)return -19/);
 });
 
-test('Verandah residents speak only when asked and open no doors; the house door is honest and closed', () => {
+test('Verandah residents speak only when asked and open no doors', () => {
   const story = createKingdom();
-  for (const id of ['verandah-swing', 'verandah-lantern', 'verandah-mat', 'front-porch-door']) {
+  for (const id of ['verandah-swing', 'verandah-lantern', 'verandah-mat']) {
     const entry = story.meet(id);
     assert.ok(entry.choices.length >= 2);
     for (const choice of entry.choices) {
@@ -65,9 +66,6 @@ test('Verandah residents speak only when asked and open no doors; the house door
     }
     assert.notEqual(story.meet(id).text, entry.text);
   }
-  const door = createKingdom().meet('front-porch-door');
-  assert.match(door.text, /THE FRONT PORCH/);
-  assert.match(door.text, /not open yet/);
   assert.match(story.nextAmbient('verandah'), /./);
 });
 
@@ -82,7 +80,7 @@ test('the Verandah stage registers real hotspots, one way home, keyboard buttons
   assert.equal(stage.group.visible,false);runtime.show('verandah');
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
-  assert.deepEqual(travel,['waiting-porch','front-yard']);
+  assert.deepEqual(travel,['front-porch','waiting-porch','front-yard']);
   assert.equal(stage.actions['waiting-porch-door'].destination, 'waiting-porch');
   assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES.verandah.controls].sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
@@ -97,7 +95,12 @@ test('the Verandah stage registers real hotspots, one way home, keyboard buttons
   const nav=readFileSync(new URL('../src/navigation.js',import.meta.url),'utf8');
   assert.match(nav,/\['verandah-door','verandah'\],\['verandah-return','front-yard'\]/);
   const ui=readFileSync(new URL('../src/story-ui.js',import.meta.url),'utf8');
-  for(const id of ['verandah-swing','verandah-lantern','verandah-mat','front-porch-door'])assert.match(ui,new RegExp(`'${id}'`));
+  for(const id of ['verandah-swing','verandah-lantern','verandah-mat'])assert.match(ui,new RegExp(`'${id}'`));
+  assert.doesNotMatch(ui, /'front-porch-door'/);
+  const verandahSrc=readFileSync(new URL('../src/scenes/verandah.js',import.meta.url),'utf8');
+  assert.match(verandahSrc,/'front-porch-door': \{ type: 'travel', destination: 'front-porch' \}/);
+  assert.match(verandahSrc,/\['THE FRONT PORCH', 'COME IN'\]/);
+  assert.doesNotMatch(verandahSrc,/NOT YET/);
   const yardSrc=readFileSync(new URL('../src/scenes/front-yard.js',import.meta.url),'utf8');
   assert.match(yardSrc,/\['THE VERANDAH', 'WALK ON IN'\]/);
   assert.doesNotMatch(yardSrc,/NOT YET/);

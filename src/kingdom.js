@@ -316,6 +316,82 @@ const RESIDENTS = {
       }
     ]
   },
+  // The Front Porch (spine scene 5). Nothing here speaks until asked, and nothing here opens a door.
+  'front-porch-light': {
+    name: 'The Porch Light',
+    greeting: 'A small lamp on the house wall, lit warm, hung where anyone coming up onto the Front Porch will see it. It does not blaze. It only makes the boards look expected.',
+    returnGreeting: 'The porch light is still lit, and still glad you came up.',
+    questions: [
+      {
+        id: 'why', label: 'Why are you lit?',
+        reply: 'So the porch is ready, says the light. Not ready for a knock. Ready for someone to stand here a moment and notice they have arrived. The knock lives further on, and it can wait.'
+      },
+      {
+        id: 'who', label: 'Who lit you?',
+        reply: 'Somebody who likes a porch to look invited, says the light. It does not name them. Lights are discreet that way.'
+      }
+    ]
+  },
+  'front-porch-scraper': {
+    name: 'The Boot Scraper',
+    greeting: 'A low iron boot scraper beside the boards, worn bright along its edge. It has scraped a great many roads off a great many boots, and it is not tired of the work.',
+    returnGreeting: 'The scraper is still there, bright along the edge, ready if you brought the road with you.',
+    questions: [
+      {
+        id: 'use', label: 'Should I use you?',
+        reply: 'If you like, says the scraper. Leave the road outside, if the road came with you. It does not insist. Some visitors like to keep a little of the road, and the scraper understands.'
+      },
+      {
+        id: 'road', label: 'Where does the road go?',
+        reply: 'Back down the porch, and the Verandah, and the lawn, and the hill, says the scraper. You already walked it. It is allowed to stay outside now.'
+      }
+    ]
+  },
+  'front-porch-boots': {
+    name: 'The Boots',
+    greeting: 'A pair of boots set neatly side by side against the house wall, toes pointing out, as if someone stepped out of them and went on in sock feet. They are patient boots.',
+    returnGreeting: 'The boots are still side by side, still neat, still not in any hurry to be worn.',
+    questions: [
+      {
+        id: 'whose', label: 'Whose boots are these?',
+        reply: 'Someone who lives here, or someone who visits often enough to leave boots, say the boots. They do not say which. Boots keep that sort of thing to themselves.'
+      },
+      {
+        id: 'wait', label: 'Are you waiting?',
+        reply: 'We are resting, say the boots. Waiting is what the other porch does. Here, a pair of boots may simply be a pair of boots, left neatly, and that is enough.'
+      }
+    ]
+  },
+  'front-porch-board': {
+    name: 'The Painted Board',
+    greeting: 'A small painted board on the house wall, its letters steady: COME UP, TAKE YOUR TIME. The paint is a little faded, which only makes it sound more sure of itself.',
+    returnGreeting: 'The board still says the same thing, and still means it.',
+    questions: [
+      {
+        id: 'mean', label: 'What do you mean?',
+        reply: 'Come up, says the board. You already have. Take your time, it adds, which is the part people forget. The porch is not a queue.'
+      },
+      {
+        id: 'next', label: 'What comes next?',
+        reply: 'The Terrace, says the board, when the Terrace is ready. Until then the far door stays shut, and taking your time is the whole instruction.'
+      }
+    ]
+  },
+  'terrace-door': {
+    name: 'The Door to the Terrace',
+    greeting: 'A wooden door in the far wall of the Front Porch, with a brass knob and two panels. Past it lies the next part of the house. THE TERRACE is not open yet.',
+    returnGreeting: 'Still shut. The door is not sorry, only honest. The porch light is right there, if you would like to stand with it.',
+    questions: [
+      {
+        id: 'when', label: 'When will it open?',
+        reply: 'When the Terrace is built, this door will say so. Until then it stays shut, and the Front Porch is quite content to be a place to arrive.'
+      },
+      {
+        id: 'back', label: 'How do I get back?',
+        reply: 'The door behind you opens onto the far end of the Verandah. From there the porch goes back to the Front Yard, and the road goes down to the Gate.'
+      }
+    ]
+  },
   // The Waiting Porch (the Verandah's branch). Nothing here speaks until asked, and nothing here opens a door.
   'porch-bench': {
     name: 'The Waiting Bench',
@@ -1437,6 +1513,13 @@ const AMBIENT = {
     'A floorboard ticks as the evening cools. Nobody minds.',
     'The mat straightens a corner that was already straight.',
     'Beyond the gate, the Front Yard is quiet and green.'
+  ],
+  'front-porch': [
+    'The porch light holds steady, warm on the boards.',
+    'The boot scraper ticks once as the air cools, and is quiet again.',
+    'The boots stay side by side, neat as a promise.',
+    'The painted board does not change its mind: come up, take your time.',
+    'Beyond the door behind you, the Verandah is quiet, and the porch swing is still swaying.'
   ],
   'waiting-porch': [
     'The bench creaks softly, settling, as if someone had just stood up and will be back.',

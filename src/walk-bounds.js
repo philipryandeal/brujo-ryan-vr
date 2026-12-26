@@ -97,6 +97,17 @@ function blockedInWaitingPorch(x,z){
   return false;
 }
 
+// The Front Porch: a shorter covered porch, closed by the Verandah door behind, the house wall
+// on the left, the railing on the right and the far wall ahead. The boot scraper, the boots and
+// the porch light's wall fitting are solid; the painted board and the Terrace door are on the wall.
+function blockedInFrontPorch(x,z){
+  if(z>10.8||z< -11.4||x>4.4||x< -4.6)return true;
+  if(x< -3.2&&z< 2.8&&z> 1.6)return true;                           // the boot scraper
+  if(x< -3.1&&z< -1.1&&z> -2.2)return true;                          // the boots
+  if(x< -4.1&&z< 6.9&&z> 5.9)return true;                            // the porch light
+  return false;
+}
+
 // Steep Hill ground height: three pitches (about one in five) between level shelves.
 function steepHillRise(z){
   if(z>=10)return 0;
@@ -121,6 +132,12 @@ export function constrainWalk(scene,position,dx,dz) {
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
     if(blockedOnSteepHill(next.x,next.z))next.z=position.z;
+    return next;
+  }
+  if(scene==='front-porch'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInFrontPorch(next.x,position.z))next.x=position.x;
+    if(blockedInFrontPorch(next.x,next.z))next.z=position.z;
     return next;
   }
   if(scene==='waiting-porch'){

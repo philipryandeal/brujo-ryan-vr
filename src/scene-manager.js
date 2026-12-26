@@ -218,12 +218,13 @@ export const SCENES = Object.freeze({
   verandah: Object.freeze({
     number: '023',
     title: 'The Verandah',
-    exits: Object.freeze(['front-yard', 'waiting-porch']),
+    exits: Object.freeze(['front-yard', 'waiting-porch', 'front-porch']),
     controls: Object.freeze(['verandah-swing', 'verandah-lantern', 'verandah-mat', 'front-porch-door', 'waiting-porch-door', 'verandah-return']),
     arrivalText: 'The Orange Thread slips under the iron gate and steps up onto the porch boards. The roof is low and kind overhead, a swing sways almost not at all, and a lantern is lit low. There is time to wait here.',
     // Coming back through the side doorway from the Waiting Porch, you are on the Verandah again, near its far end.
     arrivalTextFrom: Object.freeze({
-      'waiting-porch': 'The side doorway closes softly behind you, and the Verandah is long and quiet again. The porch swing is still swaying, almost not at all, and the pause has come along with you.'
+      'waiting-porch': 'The side doorway closes softly behind you, and the Verandah is long and quiet again. The porch swing is still swaying, almost not at all, and the pause has come along with you.',
+      'front-porch': 'The house door swings shut behind you, softly, and the Verandah is long and quiet again. The porch swing is still swaying, almost not at all, and the Front Porch is just the other side of the door.'
     }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x476f95, torch: 0xffc46b, resetLabel: 'Look Along the Porch' })
@@ -239,6 +240,16 @@ export const SCENES = Object.freeze({
     introText: 'Through the side doorway on the right of the Verandah, near the house door, is a small covered porch against the house wall. A long wooden bench with a faded cushion waits along the wall, a coat stand holds one coat that somebody means to come back for, a fern grows slowly in its pot, and a small lantern is lit low. Patience, a pigeon, sits on the railing and waits as a hobby. Sit until you are ready to knock; no one is late.',
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x3f5f80, torch: 0xffc46b, resetLabel: 'Look to the Bench' })
+  }),
+  // Spine scene 5 of the house (see house-spine.js): THE FRONT PORCH, just past the Verandah's house door.
+  'front-porch': Object.freeze({
+    number: '025',
+    title: 'The Front Porch',
+    exits: Object.freeze(['verandah']),
+    controls: Object.freeze(['front-porch-light', 'front-porch-scraper', 'front-porch-boots', 'front-porch-board', 'terrace-door', 'front-porch-return']),
+    arrivalText: 'The Orange Thread slips through the house door and lays itself along the boards. The porch is shorter here, and closer to the house. A porch light is lit, a pair of boots waits neatly, and the far door is closed.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x3d5c78, torch: 0xffc46b, resetLabel: 'Look Along the Front Porch' })
   })
 });
 

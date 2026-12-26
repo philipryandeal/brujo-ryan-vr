@@ -28,6 +28,7 @@ import {makeSundial} from './scenes/sundial.js';
 import {makeLayInTheSun} from './scenes/lay-in-the-sun.js';
 import {makeVerandah} from './scenes/verandah.js';
 import {makeWaitingPorch} from './scenes/waiting-porch.js';
+import {makeFrontPorch} from './scenes/front-porch.js';
 
 const stage=document.getElementById('stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x476f95);scene.fog=new THREE.FogExp2(0x476f95,.017);
@@ -168,6 +169,7 @@ const sundial=makeSundial(THREE,V);scene.add(sundial.group);
 const layInTheSun=makeLayInTheSun(THREE,V);scene.add(layInTheSun.group);
 const verandah=makeVerandah(THREE,V);scene.add(verandah.group);
 const waitingPorch=makeWaitingPorch(THREE,V);scene.add(waitingPorch.group);
+const frontPorch=makeFrontPorch(THREE,V);scene.add(frontPorch.group);
 // Scene 001 is legacy geometry adapted to the same contract as contributed scenes.
 // Once a new scene is reviewed, the steward registers its stage here and its
 // metadata in scene-manager.js; the interaction and navigation engines stay put.
@@ -208,7 +210,8 @@ const stages=createStageRuntime({
   sundial,
   'lay-in-the-sun':layInTheSun,
   verandah,
-  'waiting-porch':waitingPorch
+  'waiting-porch':waitingPorch,
+  'front-porch':frontPorch
 },SCENES);
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.
@@ -218,6 +221,7 @@ function startZ(id,from){
   if(id==='driveway'&&(from==='steep-hill'||from==='front-yard'))return -31.5;
   if(id==='front-yard'&&from==='verandah')return -19;
   if(id==='verandah'&&from==='waiting-porch')return -9;
+  if(id==='verandah'&&from==='front-porch')return -14;
   if(id==='oracle-room')return 6.5;
   if(id==='kamidana')return 4.2;
   return 10;

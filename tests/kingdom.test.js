@@ -71,10 +71,10 @@ test('the Driveway door is open from the Gate, and the Verandah gate at the end 
   assert.match(gate.destinationLabel, /Driveway/);
   assert.equal(world.answer('gate', 'open').destination, 'whisper-hedges');
   assert.doesNotMatch(readFileSync(new URL('../src/kingdom.js', import.meta.url), 'utf8'), /'verandah-door': \{/, 'the closed-gate story is gone');
-  const door = world.meet('front-porch-door');
-  assert.match(door.text, /THE FRONT PORCH/);
+  const door = world.meet('terrace-door');
+  assert.match(door.text, /THE TERRACE/);
   assert.match(door.text, /not open yet/);
-  for (const id of ['hill-cairn', 'hill-goat', 'hill-bell', 'front-porch-door', 'yard-birdbath', 'yard-mower', 'yard-hose', 'driveway-mailbox', 'silver-cord', 'resting-stone']) {
+  for (const id of ['hill-cairn', 'hill-goat', 'hill-bell', 'terrace-door', 'yard-birdbath', 'yard-mower', 'yard-hose', 'driveway-mailbox', 'silver-cord', 'resting-stone']) {
     for (const choice of createKingdom().meet(id).choices) assert.equal(world.answer(id, choice.id).destination, undefined, `${id}/${choice.id}`);
   }
 });

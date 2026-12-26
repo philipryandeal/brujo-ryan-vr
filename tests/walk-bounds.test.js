@@ -176,3 +176,16 @@ test('the Waiting Porch is a small covered side porch with a solid bench, coat s
   assert.deepEqual(constrainWalk('waiting-porch', {x: -3.3, z: 0.2}, -.37, 0), {x: -3.3, z: 0.2});
   assert.deepEqual(constrainWalk('waiting-porch', {x: 4.2, z: -1.5}, .37, 0), {x: 4.2, z: -1.5});
 });
+
+test('the Front Porch is a shorter covered porch with a solid scraper, boots, light and walls', () => {
+  assert.equal(groundAt('front-porch', {x: 0, z: -4}), 0);
+  let p = {x: 0, z: 9};
+  for (let i = 0; i < 300; i += 1) p = constrainWalk('front-porch', p, 0, -.2);
+  assert.ok(p.z < -10.5, 'the middle of the porch does not stop the visitor');
+  assert.deepEqual(constrainWalk('front-porch', {x: 0, z: 10.7}, 0, .37), {x: 0, z: 10.7});
+  assert.deepEqual(constrainWalk('front-porch', {x: 4.3, z: 2}, .37, 0), {x: 4.3, z: 2});
+  assert.deepEqual(constrainWalk('front-porch', {x: -4.5, z: 4}, -.37, 0), {x: -4.5, z: 4});
+  assert.deepEqual(constrainWalk('front-porch', {x: 2, z: -11.3}, 0, -.37), {x: 2, z: -11.3});
+  assert.deepEqual(constrainWalk('front-porch', {x: -3.0, z: 2.2}, -.37, 0), {x: -3.0, z: 2.2});
+  assert.deepEqual(constrainWalk('front-porch', {x: -2.9, z: -1.6}, -.37, 0), {x: -2.9, z: -1.6});
+});

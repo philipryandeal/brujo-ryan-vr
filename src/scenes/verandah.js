@@ -6,8 +6,7 @@
 // a railing looking back over the lawn, a porch swing swaying almost not at all, a lantern on a
 // hook keeping a low light, and a woven mat before the house door that says WIPE YOUR FEET, TAKE
 // YOUR TIME. Nothing here is an ordeal; waiting is the whole of it. The way back is the gate to
-// the Front Yard, behind you. The house door at the far end leads on toward the Front Porch and
-// is honest and closed until that room is built.
+// the Front Yard, behind you. The house door at the far end opens onto the Front Porch.
 // (#the-waiting-porch, the Verandah's branch, is built: a side doorway in the right railing, near the
 // far end and almost at the house door, opens onto it, scene id waiting-porch. There is still no bench
 // here, so the waiting porch keeps its own bench.)
@@ -174,8 +173,7 @@ export function makeVerandah(THREE, palette) {
   // Beside the door on the house wall, not in front of it, so the door stays in view.
   const matSign = sign(['THE MAT', 'WIPE YOUR FEET'], -2.8, 1.9, -17.2, 2.2);
 
-  // The far end: the front wall of the house, with the house door. It leads on toward the Front Porch
-  // and is honest and closed until that room is built.
+  // The far end: the front wall of the house, with the house door. It opens onto the Front Porch.
   box(0, 3.2, -17.6, 16, 6.4, 0.6, material(0x3b4342, { roughness: 0.95 }));
   for (const x of [-5.5, 5.5]) box(x, 3.0, -17.25, 1.3, 1.8, 0.08, material(palette.light, { emissive: palette.light, emissiveIntensity: 0.25 }));
   const houseDoor = new THREE.Group();
@@ -183,11 +181,9 @@ export function makeVerandah(THREE, palette) {
   group.add(houseDoor);
   for (const x of [-1.45, 1.45]) box(x, 1.8, 0, 0.22, 3.6, 0.2, trim, houseDoor);
   box(0, 3.7, 0, 3.1, 0.22, 0.2, trim, houseDoor);
-  box(0, 1.75, -0.02, 2.7, 3.5, 0.12, doorWood, houseDoor);
-  for (const y of [0.9, 2.6]) box(0, y, 0.05, 1.9, 1.2, 0.03, material(0x4c3320, { roughness: 0.85 }), houseDoor);
-  ball(0.95, 1.7, 0.1, 0.08, brass, houseDoor);
+  box(0, 1.75, -0.02, 2.7, 3.5, 0.12, material(0x303636, { emissive: 0xff5e1f, emissiveIntensity: 0.25 }), houseDoor);
   // On the house wall to the right of the door, below the roof edge, so it can be read from the porch.
-  sign(['THE FRONT PORCH', 'NOT YET'], 2.8, 1.9, -17.2, 2.2);
+  sign(['THE FRONT PORCH', 'COME IN'], 2.8, 1.9, -17.2, 2.2);
 
   // Small sprites drift along the porch, slow, like dust in a shaft of low light.
   const sprites = [];
@@ -211,7 +207,7 @@ export function makeVerandah(THREE, palette) {
       'verandah-swing': { type: 'story', id: 'verandah-swing' },
       'verandah-lantern': { type: 'story', id: 'verandah-lantern' },
       'verandah-mat': { type: 'story', id: 'verandah-mat' },
-      'front-porch-door': { type: 'story', id: 'front-porch-door' },
+      'front-porch-door': { type: 'travel', destination: 'front-porch' },
       'waiting-porch-door': { type: 'travel', destination: 'waiting-porch' },
       'verandah-return': { type: 'travel', destination: 'front-yard' }
     },

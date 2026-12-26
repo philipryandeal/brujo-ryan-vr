@@ -155,6 +155,12 @@ function makeStages() {
       hotspots: { bench: [{ parent: null }] },
       actions: { bench: { type: 'story', id: 'waiting-bench' } },
       update() {}
+    },
+    'front-porch': {
+      group: { visible: false },
+      hotspots: { light: [{ parent: null }] },
+      actions: { light: { type: 'story', id: 'front-porch-light' } },
+      update() {}
     }
   };
 }

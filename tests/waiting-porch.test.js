@@ -29,11 +29,11 @@ test('the Waiting Porch branches off the Verandah and its only way back is to th
   assert.equal(SCENES['waiting-porch'].number, '024');
   assert.deepEqual([...SCENES['waiting-porch'].exits], ['verandah']);
   assert.equal(world.canEnter('front-yard'), false, 'the Front Yard is reached from the Verandah, not from here');
-  assert.equal(world.canEnter('front-porch'), false);
+  assert.equal(world.canEnter('front-porch'), false, 'the Front Porch opens off the Verandah, not from this branch');
   assert.deepEqual(Object.entries(SCENES).filter(([, room]) => room.exits.includes('waiting-porch')).map(([id]) => id), ['verandah']);
   world.enter('verandah');
   assert.deepEqual(branchesOf('the-verandah').map(branch => [branch.id, branch.built, branch.scene]), [['the-waiting-porch', true, 'waiting-porch']]);
-  assert.equal(spineRoom('the-front-porch').built, false, 'the next spine room is still unbuilt');
+  assert.equal(spineRoom('the-front-porch').built, true, 'the next spine room is built');
   assert.equal(validateSceneRegistry(), true);
 });
 
