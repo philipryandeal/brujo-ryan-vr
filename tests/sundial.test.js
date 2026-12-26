@@ -38,7 +38,7 @@ test('the Sundial branches off the Front Yard and its only way back is to the Fr
   assert.ok(!SCENES.sundial.exits.includes('lay-in-the-sun'));
   // The Verandah is built; the Front Yard leads to it, and its own branch, the Waiting Porch, leads back to it.
   assert.equal(spineRoom('the-verandah').built, true);
-  assert.deepEqual(Object.entries(SCENES).filter(([, room]) => room.exits.includes('verandah')).map(([id]) => id).sort(), ['front-yard', 'waiting-porch']);
+  assert.deepEqual(Object.entries(SCENES).filter(([, room]) => room.exits.includes('verandah')).map(([id]) => id).sort(), ['front-porch', 'front-yard', 'waiting-porch']);
   assert.equal(validateSceneRegistry(), true);
 });
 
