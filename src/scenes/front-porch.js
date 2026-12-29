@@ -1,11 +1,11 @@
 // Scene 025 — The Front Porch. Spine scene 5 of the house, entered through the house door at the far end of the Verandah.
 // Built by Nettle (Goblin Keeper) from the house-spine brief (THE FRONT PORCH; back along the spine
-// THE VERANDAH, onward THE TERRACE; one branch, #the-rocking-chair, not built yet). A shorter covered
+// THE VERANDAH, onward THE TERRACE; one branch, #the-rocking-chair). A shorter covered
 // porch right at the front of the house, past the long Verandah: floorboards under a pale roof, the
 // house wall close on the left, a low railing on the garden side. A porch light is lit above the way
 // in, a boot scraper waits by the boards, a pair of boots has been left neatly side by side, and a
-// small painted board says COME UP, TAKE YOUR TIME. The rocking chair is its own room, later, so it
-// is not furniture here. Nothing here is an ordeal. The way back is the door to the Verandah, behind
+// small painted board says COME UP, TAKE YOUR TIME. A side doorway in the right railing leads to
+// the Rocking Chair, which is its own room. Nothing here is an ordeal. The way back is the door to the Verandah, behind
 // you. The door at the far end leads on toward the Terrace and is honest and closed until that room
 // is built.
 // All geometry and text are local.
@@ -88,10 +88,32 @@ export function makeFrontPorch(THREE, palette) {
       box(s * 4.7, 3.85, z, 0.42, 0.12, 0.42, trim);
     }
   }
-  box(4.7, 1.02, -0.4, 0.1, 0.1, 22, trim);
-  for (let i = 0; i < 23; i += 1) box(4.7, 0.52, 10.4 - i, 0.06, 0.96, 0.06, trim);
+  // The right railing leaves a gap for the Rocking Chair's side doorway, centered at z = -1.8.
+  box(4.7, 1.02, -7.2, 0.1, 0.1, 8.4, trim);
+  box(4.7, 1.02, 5.0, 0.1, 0.1, 11.2, trim);
+  for (let i = 0; i < 23; i += 1) {
+    const z = 10.4 - i;
+    if (z < -0.6 && z > -3.0) continue;
+    box(4.7, 0.52, z, 0.06, 0.96, 0.06, trim);
+  }
+  const rockingDoor = new THREE.Group();
+  rockingDoor.position.set(4.7, 0, -1.8);
+  group.add(rockingDoor);
+  for (const z of [-1.2, 1.2]) box(0, 1.7, z, 0.3, 3.4, 0.25, trim, rockingDoor);
+  box(0, 3.5, 0, 0.3, 0.25, 2.65, trim, rockingDoor);
+  box(0.05, 1.6, 0, 0.08, 3.2, 2.2, material(0x8fbd72, { emissive: 0x6b9d4c, emissiveIntensity: 0.45 }), rockingDoor);
+  box(0.65, -0.15, 0, 1.4, 0.3, 2.4, boards, rockingDoor);
+  const rockingSign = sign(['THE ROCKING CHAIR', 'SIT A WHILE'], 4.45, 2.55, -1.8, 2.1);
+  rockingSign.rotation.y = -Math.PI / 2;
   box(-5.15, 2.9, -0.4, 0.55, 5.8, 25, houseWall);
-  for (let i = 0; i < 10; i += 1) box(7.4, 0.55, 9.5 - i * 2.1, 1.1, 2.0, 2.0, hedge);
+  for (let i = 0; i < 10; i += 1) {
+    const z = 9.5 - i * 2.1;
+    if (Math.abs(z + 1.8) < 1.8) {
+      box(7.4, -0.05, z, 1.1, 0.5, 2.0, hedge); // lower the hedge beyond the side doorway
+      continue;
+    }
+    box(7.4, 0.55, z, 1.1, 2.0, 2.0, hedge);
+  }
 
   // The way back: the door to the Verandah, standing open behind you.
   const back = new THREE.Group();
@@ -169,6 +191,7 @@ export function makeFrontPorch(THREE, palette) {
       'front-porch-boots': [boots, bootsSign],
       'front-porch-board': [board, boardSign],
       'terrace-door': [terraceDoor],
+      'rocking-chair-door': [rockingDoor, rockingSign],
       'front-porch-return': [back]
     },
     actions: {
@@ -177,6 +200,7 @@ export function makeFrontPorch(THREE, palette) {
       'front-porch-boots': { type: 'story', id: 'front-porch-boots' },
       'front-porch-board': { type: 'story', id: 'front-porch-board' },
       'terrace-door': { type: 'story', id: 'terrace-door' },
+      'rocking-chair-door': { type: 'travel', destination: 'rocking-chair' },
       'front-porch-return': { type: 'travel', destination: 'verandah' }
     },
     update(t) {

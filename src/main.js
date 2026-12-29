@@ -29,6 +29,7 @@ import {makeLayInTheSun} from './scenes/lay-in-the-sun.js';
 import {makeVerandah} from './scenes/verandah.js';
 import {makeWaitingPorch} from './scenes/waiting-porch.js';
 import {makeFrontPorch} from './scenes/front-porch.js';
+import {makeRockingChair} from './scenes/rocking-chair.js';
 
 const stage=document.getElementById('stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x476f95);scene.fog=new THREE.FogExp2(0x476f95,.017);
@@ -170,6 +171,7 @@ const layInTheSun=makeLayInTheSun(THREE,V);scene.add(layInTheSun.group);
 const verandah=makeVerandah(THREE,V);scene.add(verandah.group);
 const waitingPorch=makeWaitingPorch(THREE,V);scene.add(waitingPorch.group);
 const frontPorch=makeFrontPorch(THREE,V);scene.add(frontPorch.group);
+const rockingChair=makeRockingChair(THREE,V);scene.add(rockingChair.group);
 // Scene 001 is legacy geometry adapted to the same contract as contributed scenes.
 // Once a new scene is reviewed, the steward registers its stage here and its
 // metadata in scene-manager.js; the interaction and navigation engines stay put.
@@ -211,7 +213,8 @@ const stages=createStageRuntime({
   'lay-in-the-sun':layInTheSun,
   verandah,
   'waiting-porch':waitingPorch,
-  'front-porch':frontPorch
+  'front-porch':frontPorch,
+  'rocking-chair':rockingChair
 },SCENES);
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.
@@ -222,6 +225,7 @@ function startZ(id,from){
   if(id==='front-yard'&&from==='verandah')return -19;
   if(id==='verandah'&&from==='waiting-porch')return -9;
   if(id==='verandah'&&from==='front-porch')return -14;
+  if(id==='front-porch'&&from==='rocking-chair')return 1.6;
   if(id==='oracle-room')return 6.5;
   if(id==='kamidana')return 4.2;
   return 10;
@@ -231,6 +235,9 @@ onSceneEnter(id=>{
   const from=lastScene;lastScene=id;
   stages.show(id);
   scene.background.setHex(SCENES[id].appearance.background);
+  // The Rocking Chair looks out over a bright valley; other rooms keep their usual haze.
+  scene.fog.color.setHex(id==='rocking-chair'?0xa9d8f2:0x476f95);
+  scene.fog.density=id==='rocking-chair'?.008:.017;
   torch.color.setHex(SCENES[id].appearance.torch);
   const sz=startZ(id,from);camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);
   document.getElementById('reset').textContent=SCENES[id].appearance.resetLabel;

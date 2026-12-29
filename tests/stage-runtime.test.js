@@ -161,6 +161,12 @@ function makeStages() {
       hotspots: { light: [{ parent: null }] },
       actions: { light: { type: 'story', id: 'front-porch-light' } },
       update() {}
+    },
+    'rocking-chair': {
+      group: { visible: false },
+      hotspots: { chair: [{ parent: null }] },
+      actions: { chair: { type: 'story', id: 'rocking-chair-seat' } },
+      update() {}
     }
   };
 }

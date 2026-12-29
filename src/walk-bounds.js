@@ -108,6 +108,18 @@ function blockedInFrontPorch(x,z){
   return false;
 }
 
+// The Rocking Chair: the doorway home behind, the house wall on the left and railings
+// on the right and far end. The chair, tea table and flowerpots are solid.
+function blockedInRockingChair(x,z){
+  if(z>12.6||z< -12.9||x>4.9||x< -5.0)return true;
+  if(x> -3.0&&x< -0.1&&z> 1.6&&z< 4.4)return true;                 // the rocking chair
+  if(Math.hypot(x+3.95,z-4.1)<0.95)return true;                    // the tea table
+  for(let i=0;i<7;i+=1){
+    if(Math.hypot(x-4.25,z-(5.4-i*2.65))<0.72)return true;          // the flowerpots
+  }
+  return false;
+}
+
 // Steep Hill ground height: three pitches (about one in five) between level shelves.
 function steepHillRise(z){
   if(z>=10)return 0;
@@ -128,6 +140,12 @@ export function groundAt(scene,position){
 }
 
 export function constrainWalk(scene,position,dx,dz) {
+  if(scene==='rocking-chair'){
+    const next={x:position.x+dx,z:position.z+dz};
+    if(blockedInRockingChair(next.x,position.z))next.x=position.x;
+    if(blockedInRockingChair(next.x,next.z))next.z=position.z;
+    return next;
+  }
   if(scene==='steep-hill'){
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedOnSteepHill(next.x,position.z))next.x=position.x;
