@@ -392,6 +392,64 @@ const RESIDENTS = {
       }
     ]
   },
+  // The Rocking Chair (the Front Porch's only branch). Nothing here speaks until asked.
+  'rocking-chair-seat': {
+    name: 'The Rocking Chair',
+    greeting: 'A wooden rocking chair with a green, orange and cream patchwork quilt rocks gently in the sun. It faces the garden, and there is just enough room to tuck your feet up or leave them on the warm boards.',
+    returnGreeting: 'The rocking chair tips forward a little, as if saving the same comfortable place for you.',
+    questions: [
+      { id: 'sit', label: 'May I sit for a while?', reply: 'Of course, says the rocking chair. I have been practising this very comfortable afternoon all morning. Sit as long as you like; the view is not going anywhere.' },
+      { id: 'door', label: 'When should I go on?', reply: 'When you are ready, says the chair. The Front Porch is right behind you. I never go anywhere myself, but I am excellent company for someone who is deciding.' },
+      { id: 'quilt', label: 'Who made the quilt?', reply: 'Everyone who ever sat here left me a scrap, says the chair. One visitor left only a very small button. We gave it a place of honor on the arm, and it has been insufferable ever since.' },
+      { id: 'back', label: 'Is there a way back?', reply: 'The doorway behind where you came in leads back to the Front Porch, says the chair. You can follow the Orange Thread along the floorboards.' }
+    ]
+  },
+  'rocking-chair-tea': {
+    name: 'The Tea Table',
+    greeting: 'A small round table stands beside the rocking chair. On it are a warm lantern and a speckled cup of tea, sending up a thin curl of steam.',
+    returnGreeting: 'The little table has kept the tea at exactly the temperature between too hot and too cold.',
+    questions: [
+      { id: 'tea', label: 'What kind of tea is this?', reply: 'Mint, mostly, says the cup. The mint grew beside the railing and volunteered. It volunteers every morning, and sometimes twice.' },
+      { id: 'keep', label: 'Is someone expecting this cup?', reply: 'Only whoever would like it, says the cup. I am not on a schedule. I am a cup.' }
+    ]
+  },
+  'rocking-chair-lantern': {
+    name: 'Honey, the Hanging Lantern',
+    greeting: 'A lantern hangs from the porch beam, glowing a soft golden color even in daylight. Its little glass panes reflect the garden.',
+    returnGreeting: 'Honey brightens by the smallest amount, like a smile.',
+    questions: [
+      { id: 'name', label: 'What is your name?', reply: 'Honey, says the lantern. I keep a little of the morning sunshine for the evening. The rest I leave to the marigolds.' },
+      { id: 'day', label: 'Why are you lit in the daytime?', reply: 'I like to be ready, says Honey. Besides, the ivy told me I look handsome in the afternoon, and I have not yet recovered from the compliment.' },
+      { id: 'hum', label: 'What is that humming?', reply: 'The roots keeping time with the rocking chair, says Honey. They tried to learn a different song once, but this one is much nicer for napping.' }
+    ]
+  },
+  'rocking-chair-flowers': {
+    name: 'The Marigolds and Lavender',
+    greeting: 'Terracotta pots line the railing, full of marigolds, lavender and herbs. A few bees are moving between them with great seriousness.',
+    returnGreeting: 'The marigolds turn a little farther toward the sun. The lavender pretends not to notice you, then smells a little stronger.',
+    questions: [
+      { id: 'water', label: 'Does anyone water you?', reply: 'The rain barrel at the end of the eaves shares what it saved, say the marigolds. Today we have had quite enough, thank you. We are having a drying afternoon.' },
+      { id: 'bees', label: 'Are the bees busy?', reply: 'Very, says the lavender. That one has inspected the same flower four times. It calls itself a quality inspector.' }
+    ]
+  },
+  'rocking-chair-roots': {
+    name: 'The Roots and Wires',
+    greeting: 'Roots and softly glowing wires run side by side along the floor and up the posts, from the solar panels under the roof toward the flowerpots. Each tiny pulse of light travels at the pace of the rocking chair.',
+    returnGreeting: 'A green light and an orange light pass each other along the roots and blink politely.',
+    questions: [
+      { id: 'what', label: 'What do the wires do?', reply: 'They carry sunshine from the panels to the lanterns and carry little bits of news to the garden, murmur the roots. Mostly the news is that it is sunny.' },
+      { id: 'watch', label: 'Do you remember everyone who comes here?', reply: 'We notice the warmth of a visit, murmur the roots, and then we get back to growing. Nothing you say here needs to be written down.' }
+    ]
+  },
+  'rocking-chair-valley': {
+    name: 'The Sunny Valley',
+    greeting: 'Beyond the railing, a stream tumbles past little wooden bridges, glass greenhouses and cottages with solar panels. Wind turbines turn slowly on the green hills under a sky full of big white clouds.',
+    returnGreeting: 'The valley is still there, and one of the clouds has changed from a loaf of bread into a slightly larger loaf of bread.',
+    questions: [
+      { id: 'mills', label: 'What are the wind turbines for?', reply: 'They turn in the breeze above the hills and help light the cottages below. Down by the stream, the little greenhouses keep the winter seedlings warm.' },
+      { id: 'door', label: 'Can I go down into the valley from here?', reply: 'The railing keeps this a safe place to look out over the valley. The way back is behind you, through the doorway to the Front Porch.' }
+    ]
+  },
   // The Waiting Porch (the Verandah's branch). Nothing here speaks until asked, and nothing here opens a door.
   'porch-bench': {
     name: 'The Waiting Bench',
@@ -1513,6 +1571,13 @@ const AMBIENT = {
     'A floorboard ticks as the evening cools. Nobody minds.',
     'The mat straightens a corner that was already straight.',
     'Beyond the gate, the Front Yard is quiet and green.'
+  ],
+  'rocking-chair': [
+    'The rocking chair creaks softly, keeping time with the little lights in the roots.',
+    'A warm breeze carries the scent of lavender and mint across the boards.',
+    'Far below, the stream tumbles over its stones.',
+    'Honey the lantern brightens a little, pleased with the sunshine.',
+    'The wind turbines turn slowly above the green hills.'
   ],
   'front-porch': [
     'The porch light holds steady, warm on the boards.',

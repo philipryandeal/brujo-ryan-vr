@@ -245,11 +245,25 @@ export const SCENES = Object.freeze({
   'front-porch': Object.freeze({
     number: '025',
     title: 'The Front Porch',
-    exits: Object.freeze(['verandah']),
-    controls: Object.freeze(['front-porch-light', 'front-porch-scraper', 'front-porch-boots', 'front-porch-board', 'terrace-door', 'front-porch-return']),
+    exits: Object.freeze(['verandah', 'rocking-chair']),
+    controls: Object.freeze(['front-porch-light', 'front-porch-scraper', 'front-porch-boots', 'front-porch-board', 'terrace-door', 'rocking-chair-door', 'front-porch-return']),
     arrivalText: 'The Orange Thread slips through the house door and lays itself along the boards. The porch is shorter here, and closer to the house. A porch light is lit, a pair of boots waits neatly, and the far door is closed.',
+    arrivalTextFrom: Object.freeze({
+      'rocking-chair': 'The Orange Thread leads you back through the side doorway onto the Front Porch. Behind you, the rocking chair is still rocking gently in the sun. The far door to the Terrace remains closed.'
+    }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x3d5c78, torch: 0xffc46b, resetLabel: 'Look Along the Front Porch' })
+  }),
+  // Branch scene off the Front Porch (see house-spine.js): THE ROCKING CHAIR.
+  'rocking-chair': Object.freeze({
+    number: '026',
+    title: 'The Rocking Chair',
+    exits: Object.freeze(['front-porch']),
+    controls: Object.freeze(["rocking-chair-seat","rocking-chair-tea","rocking-chair-lantern","rocking-chair-flowers","rocking-chair-roots","rocking-chair-valley","rocking-chair-return"]),
+    arrivalText: 'The Orange Thread slips through the side doorway and stops beside a wooden rocking chair. A patchwork quilt lies over its back, and beyond the flowers the whole valley is full of sunshine.',
+    introText: 'Through the side doorway on the right of the Front Porch is a sunny little porch above a green valley. A wooden rocking chair with a patchwork quilt moves gently beside a table with tea and a lantern. Roots and glowing wires wind together among the ivy, and marigolds and lavender grow along the railing. Sit and enjoy the view; go on when you are ready.',
+    setting: 'outdoor',
+    appearance: Object.freeze({ background: 0x8fcdf0, torch: 0xffe2a8, resetLabel: 'Look to the Rocking Chair' })
   })
 });
 

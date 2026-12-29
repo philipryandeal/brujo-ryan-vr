@@ -6,7 +6,7 @@
 // The Front Yard is the third (scene id: front-yard); its first branch, the Sundial (scene id: sundial), is built,
 // and so is its second branch, a place to lay in the sun (scene id: lay-in-the-sun).
 // The Verandah is the fourth (scene id: verandah); its branch, the Waiting Porch (scene id: waiting-porch), is built.
-// The Front Porch is the fifth (scene id: front-porch). Its branch, the rocking chair, is not built yet.
+// The Front Porch is the fifth (scene id: front-porch). Its branch, the Rocking Chair (scene id: rocking-chair), is built.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
 
 export const HOUSE_SPINE = Object.freeze([
@@ -87,8 +87,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-rocking-chair',
         name: "the-rocking-chair",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'rocking-chair'
       }),
     ])
   }),

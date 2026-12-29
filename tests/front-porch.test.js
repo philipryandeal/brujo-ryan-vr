@@ -25,14 +25,14 @@ test('the Front Porch is the Verandah\'s next spine scene and its only way back 
   assert.equal(world.canEnter('front-porch'), true);
   world.enter('front-porch');
   assert.equal(SCENES['front-porch'].number, '025');
-  assert.deepEqual([...SCENES['front-porch'].exits], ['verandah']);
+  assert.deepEqual([...SCENES['front-porch'].exits], ['verandah', 'rocking-chair']);
   assert.equal(world.canEnter('waiting-porch'), false, 'the Waiting Porch is a branch of the Verandah, not of the Front Porch');
   assert.equal(world.canEnter('front-yard'), false);
   assert.equal(nextAlongSpine('the-verandah').id, 'the-front-porch');
   assert.equal(nextAlongSpine('the-front-porch').id, 'the-terrace');
   assert.equal(spineRoom('the-front-porch').built, true);
   assert.equal(spineRoom('the-front-porch').scene, 'front-porch');
-  assert.deepEqual(branchesOf('the-front-porch').map(branch => [branch.id, branch.built, branch.scene]), [['the-rocking-chair', false, null]]);
+  assert.deepEqual(branchesOf('the-front-porch').map(branch => [branch.id, branch.built, branch.scene]), [['the-rocking-chair', true, 'rocking-chair']]);
   assert.equal(spineRoom('the-terrace').built, false, 'the next spine room is still unbuilt');
   assert.equal(SCENES.terrace, undefined);
   assert.equal(validateSceneRegistry(), true);
@@ -78,7 +78,7 @@ test('the Front Porch stage registers real hotspots, one way home, keyboard butt
   assert.equal(stage.group.visible,false);runtime.show('front-porch');
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
-  assert.deepEqual(travel,['verandah']);
+  assert.deepEqual(travel,['rocking-chair','verandah']);
   assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES['front-porch'].controls].sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
@@ -94,6 +94,6 @@ test('the Front Porch stage registers real hotspots, one way home, keyboard butt
   const ui=readFileSync(new URL('../src/story-ui.js',import.meta.url),'utf8');
   for(const id of ['front-porch-light','front-porch-scraper','front-porch-boots','front-porch-board','terrace-door'])assert.match(ui,new RegExp("'" + id + "'"));
   const src=readFileSync(new URL('../src/scenes/front-porch.js',import.meta.url),'utf8');
-  assert.doesNotMatch(src, /rocking-chair-door/);
+  assert.match(src, /'rocking-chair-door': \{ type: 'travel', destination: 'rocking-chair' \}/);
   assert.match(src,/\['THE TERRACE', 'NOT YET'\]/);
 });
