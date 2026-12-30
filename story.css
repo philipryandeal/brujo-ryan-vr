@@ -24,7 +24,7 @@ body.text-mode[data-scene="river-house"] #stage:after{content:'A river runs thro
 @media(prefers-reduced-motion:reduce){.scene-veil{transition:none}}
 /* Standing intro paragraph: stays on screen after the transition card in scenes that have one. */
 .scene-intro[hidden]{display:none}
-.scene-intro{position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:1;width:min(86vw,620px);margin:0;padding:12px 46px;background:#232928f2;border:1px solid #FF5E1F;border-radius:10px;color:#ffffff;text-align:center;font:italic clamp(15px,1.6vw,18px)/1.5 Georgia,serif;text-shadow:0 1px 2px #000;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.scene-intro{position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:1;width:min(86vw,620px);margin:0;padding:12px 46px;background:#232928;border:1px solid #FF5E1F;border-radius:10px;color:#ffffff;text-align:center;font:italic clamp(15px,1.6vw,18px)/1.5 Georgia,serif;text-shadow:0 1px 2px #000;pointer-events:auto;cursor:pointer;touch-action:manipulation}
 .scene-intro-text{margin:0}
 /* Close button in the top-right corner of the standing intro card. The card's side padding keeps the words clear of it. */
 .scene-intro-close{position:absolute;top:3px;right:3px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:#FF5E1F;font:700 26px/1 system-ui,sans-serif;text-shadow:none;cursor:pointer}
@@ -33,3 +33,8 @@ body.text-mode[data-scene="river-house"] #stage:after{content:'A river runs thro
 @media(max-width:600px){.scene-intro{top:44px;padding:9px 44px;font-size:14px}}
 /* While a resident's talk box is open, the standing intro card steps aside so it never sits over or around the conversation. It returns when the talk box closes, unless it was closed. */
 body.talking #scene-intro{visibility:hidden}
+/* In text view, the room description steps aside while the intro card or a talk box is open.
+   It comes back when the visitor has closed both. This applies to every room. */
+body.text-mode:has(#scene-intro:not([hidden])) #stage:after,
+body.text-mode:has(#dialogue:not([hidden])) #stage:after,
+body.text-mode.talking #stage:after{visibility:hidden}

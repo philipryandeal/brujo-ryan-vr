@@ -4,7 +4,7 @@ const world = createSceneManager();
 const veil = document.getElementById('scene-veil');
 const veilText = document.getElementById('scene-veil-text');
 const listeners = new Set();
-let changing = false;
+let activeTransition = null;
 export const TRANSITION_READ_MS = 4000;
 const sceneButtonIds = new Set(Object.values(SCENES).flatMap(room => room.controls));
 
@@ -51,9 +51,33 @@ export function placeIntroBelowHint() {
   }
 }
 
+// Presses this close to the press that started a journey count as one double press.
+export const DOUBLE_PRESS_MS = 800;
+
 export async function goToScene(destination, {readMs = TRANSITION_READ_MS} = {}) {
-  if (changing || !world.canEnter(destination)) return false;
-  changing = true;
+  const startedAt = Date.now();
+  if (activeTransition) {
+    // Finish entering a room before leaving it, and never travel twice for one double press.
+    if (!activeTransition.arrived) return false;
+    if (startedAt - activeTransition.startedAt < DOUBLE_PRESS_MS) return false;
+  }
+  if (!world.canEnter(destination)) return false;
+
+  // Once the visitor has arrived, the remaining arrival words and their fade-out
+  // are only a display. A new door press ends that display and starts the next journey.
+  if (activeTransition) activeTransition.stop();
+  const travel = { arrived: false, startedAt, stop() {} };
+  activeTransition = travel;
+
+  const waitForArrival = ms => new Promise(resolve => {
+    const timer = setTimeout(() => { travel.stop = () => {}; resolve(true); }, ms);
+    travel.stop = () => {
+      clearTimeout(timer);
+      travel.stop = () => {};
+      resolve(false);
+    };
+  });
+
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   veilText.textContent = SCENES[destination].arrivalTextFrom?.[currentScene()] ?? SCENES[destination].arrivalText;
   veil.hidden = false;
@@ -64,12 +88,13 @@ export async function goToScene(destination, {readMs = TRANSITION_READ_MS} = {})
   world.enter(destination);
   syncControls();
   for (const listener of listeners) listener(currentScene());
+  travel.arrived = true;
   // Reading time is independent of animation preferences: the words matter.
-  await pause(readMs);
+  if (!await waitForArrival(readMs)) return true;
   veil.classList.remove('visible');
-  await pause(reducedMotion ? 0 : 500);
+  if (!await waitForArrival(reducedMotion ? 0 : 500)) return true;
   veil.hidden = true;
-  changing = false;
+  activeTransition = null;
   return true;
 }
 

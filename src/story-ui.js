@@ -84,7 +84,7 @@ export function openStory(id, newVisit = true) {
         ...(reply.destination ? [{label:reply.destinationLabel || 'Cross the Orange Gate →',run:()=>goToScene(reply.destination)}] : []),
         ...(reply.href ? [{label: reply.hrefLabel || 'Visit the paper house →', href: reply.href}] : []),
         { label: 'Ask another question', run: () => openStory(id, false) },
-        { label: 'Leave them to it', run: closeStory }
+        { label: 'Step back for now', run: closeStory }
       ]);
     }
   })));
