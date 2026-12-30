@@ -20,7 +20,7 @@ import fs from 'node:fs';
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const tags = new Map([...html.matchAll(/<([a-z]+)[^>]*\sid="([^"]+)"/g)].map(m => [m[2], m[1]]));
-const STOCK = new Set(['Ask another question', 'Leave them to it', 'Read another notice', 'Back to the Labyrinth']);
+const STOCK = new Set(['Ask another question', 'Step back for now', 'Read another notice', 'Back to the Labyrinth']);
 
 function fakeElement(tag = 'div') {
   const handlers = new Map();
