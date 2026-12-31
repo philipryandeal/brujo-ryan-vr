@@ -7,6 +7,9 @@
 // and so is its second branch, a place to lay in the sun (scene id: lay-in-the-sun).
 // The Verandah is the fourth (scene id: verandah); its branch, the Waiting Porch (scene id: waiting-porch), is built.
 // The Front Porch is the fifth (scene id: front-porch). Its branch, the Rocking Chair (scene id: rocking-chair), is built.
+// Synced with The Labyrinth in Destiny on Dec 30, 2026, in Destiny order.
+// Entries with isScene: false are never built. Private entries are never built.
+// An entry marked "ask Ryan first" waits for Ryan's approval.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
 
 export const HOUSE_SPINE = Object.freeze([
@@ -17,16 +20,12 @@ export const HOUSE_SPINE = Object.freeze([
     scene: 'threshold',
     branches: Object.freeze([
       Object.freeze({
-        id: 'rules',
-        name: "rules",
+        id: 'labyrinth-rules',
+        name: "labyrinth-rules",
         built: false,
-        scene: null
-      }),
-      Object.freeze({
-        id: 'si-start-here',
-        name: "si-start-here",
-        built: false,
-        scene: null
+        scene: null,
+        isScene: false,
+        status: 'not a scene'
       }),
     ])
   }),
@@ -36,6 +35,12 @@ export const HOUSE_SPINE = Object.freeze([
     built: true,
     scene: 'driveway',
     branches: Object.freeze([
+      Object.freeze({
+        id: 'the-mailbox',
+        name: "the-mailbox",
+        built: false,
+        scene: null
+      }),
       Object.freeze({
         id: 'the-steep-hill',
         name: "the-steep-hill",
@@ -144,6 +149,12 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-grandfather-clock',
+        name: "the-grandfather-clock",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -216,7 +227,10 @@ export const HOUSE_SPINE = Object.freeze([
         id: 'the-cache-ledger',
         name: "the-cache-ledger",
         built: false,
-        scene: null
+        scene: null,
+        isScene: false,
+        private: true,
+        status: 'private, not a scene'
       }),
       Object.freeze({
         id: 'the-odd-halves-market',
@@ -227,6 +241,13 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-orange-thread',
         name: "the-orange-thread",
+        built: false,
+        scene: null,
+        status: 'ask Ryan first'
+      }),
+      Object.freeze({
+        id: 'the-chessboard',
+        name: "the-chessboard",
         built: false,
         scene: null
       }),
@@ -275,6 +296,12 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-gallery-of-living-runes',
         name: "the-gallery-of-living-runes",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'the-quilt-frame',
+        name: "the-quilt-frame",
         built: false,
         scene: null
       }),
@@ -335,6 +362,18 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'kitchen-sink',
         name: "kitchen-sink",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'the-spice-rack',
+        name: "the-spice-rack",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'the-junk-drawer',
+        name: "the-junk-drawer",
         built: false,
         scene: null
       }),
@@ -423,6 +462,12 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-sway-and-rest-bridge',
         name: "the-sway-and-rest-bridge",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'the-music-box',
+        name: "the-music-box",
         built: false,
         scene: null
       }),
@@ -552,6 +597,12 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-ink-blotter',
+        name: "the-ink-blotter",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -629,6 +680,12 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'beneath-the-heart-tree',
         name: "beneath-the-heart-tree",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'under-the-bed',
+        name: "under-the-bed",
         built: false,
         scene: null
       }),
@@ -720,7 +777,9 @@ export const HOUSE_SPINE = Object.freeze([
         id: 'mod-log',
         name: "mod-log",
         built: false,
-        scene: null
+        scene: null,
+        isScene: false,
+        status: 'not a scene'
       }),
       Object.freeze({
         id: 'the-desktop',
@@ -776,6 +835,12 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-lint-trap',
+        name: "the-lint-trap",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -810,6 +875,12 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-fuse-box',
+        name: "the-fuse-box",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -831,13 +902,6 @@ export const HOUSE_SPINE = Object.freeze([
         scene: null
       }),
     ])
-  }),
-  Object.freeze({
-    id: 'the-home-apothecary',
-    name: "THE HOME APOTHECARY",
-    built: false,
-    scene: null,
-    branches: Object.freeze([])
   }),
   Object.freeze({
     id: 'the-storage-closet',
@@ -993,6 +1057,12 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-steamer-trunk',
+        name: "the-steamer-trunk",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -1098,6 +1168,12 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-moon-station-ring',
         name: "the-moon-station-ring",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'the-weathervane',
+        name: "the-weathervane",
         built: false,
         scene: null
       }),
@@ -1249,6 +1325,18 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-beehive',
+        name: "the-beehive",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'the-scarecrow',
+        name: "the-scarecrow",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -1393,6 +1481,12 @@ export const HOUSE_SPINE = Object.freeze([
         built: false,
         scene: null
       }),
+      Object.freeze({
+        id: 'the-drawbridge',
+        name: "the-drawbridge",
+        built: false,
+        scene: null
+      }),
     ])
   }),
   Object.freeze({
@@ -1424,6 +1518,358 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-dumpster-fire',
         name: "the-dumpster-fire",
+        built: false,
+        scene: null
+      }),
+    ])
+  }),
+  Object.freeze({
+    id: 'the-forest',
+    name: "THE FOREST",
+    built: false,
+    scene: null,
+    branches: Object.freeze([
+      Object.freeze({
+        id: 'magnolia',
+        name: "magnolia",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'sugar-maple',
+        name: "sugar-maple",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'joshua-tree',
+        name: "joshua-tree",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'palo-santo',
+        name: "palo-santo",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'ceiba',
+        name: "ceiba",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'cacao',
+        name: "cacao",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'bald-cypress',
+        name: "bald-cypress",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'loblolly-pine',
+        name: "loblolly-pine",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'coast-redwood',
+        name: "coast-redwood",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'honey-locust',
+        name: "honey-locust",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'sassafras',
+        name: "sassafras",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'live-oak',
+        name: "live-oak",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'dogwood',
+        name: "dogwood",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'black-walnut',
+        name: "black-walnut",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'white-oak',
+        name: "white-oak",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'silver-maple',
+        name: "silver-maple",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'mesquite',
+        name: "mesquite",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'aspen',
+        name: "aspen",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'western-red-cedar',
+        name: "western-red-cedar",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'black-cherry',
+        name: "black-cherry",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'eastern-hemlock',
+        name: "eastern-hemlock",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'ponderosa-pine',
+        name: "ponderosa-pine",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'paper-birch',
+        name: "paper-birch",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'hawthorn',
+        name: "hawthorn",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'pecan',
+        name: "pecan",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'american-elm',
+        name: "american-elm",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'tulip-poplar',
+        name: "tulip-poplar",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'eastern-white-pine',
+        name: "eastern-white-pine",
+        built: false,
+        scene: null
+      }),
+    ])
+  }),
+  Object.freeze({
+    id: 'the-flower-meadow',
+    name: "THE FLOWER MEADOW",
+    built: false,
+    scene: null,
+    branches: Object.freeze([
+      Object.freeze({
+        id: 'sunflower',
+        name: "sunflower",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'moonflower',
+        name: "moonflower",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'scarlet-sage',
+        name: "scarlet-sage",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'morning-glory',
+        name: "morning-glory",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'blue-flag-iris',
+        name: "blue-flag-iris",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'passionflower',
+        name: "passionflower",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'hellebore',
+        name: "hellebore",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'marigold',
+        name: "marigold",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'white-lily',
+        name: "white-lily",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'prickly-pear-bloom',
+        name: "prickly-pear-bloom",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'columbine',
+        name: "columbine",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'peony',
+        name: "peony",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'dahlia',
+        name: "dahlia",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'black-eyed-susan',
+        name: "black-eyed-susan",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'california-poppy',
+        name: "california-poppy",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'evening-primrose',
+        name: "evening-primrose",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'hibiscus',
+        name: "hibiscus",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'snapdragon',
+        name: "snapdragon",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'magnolia-bloom',
+        name: "magnolia-bloom",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'orchid',
+        name: "orchid",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'trillium',
+        name: "trillium",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'coreopsis',
+        name: "coreopsis",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'wild-white-rose',
+        name: "wild-white-rose",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'indian-paintbrush',
+        name: "indian-paintbrush",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'wild-bergamot',
+        name: "wild-bergamot",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'wild-blue-indigo',
+        name: "wild-blue-indigo",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'mountain-laurel',
+        name: "mountain-laurel",
+        built: false,
+        scene: null
+      }),
+      Object.freeze({
+        id: 'boneset',
+        name: "boneset",
         built: false,
         scene: null
       }),
