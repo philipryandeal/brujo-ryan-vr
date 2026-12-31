@@ -26,7 +26,7 @@ test('the Rocking Chair is room 026 and connects both ways only with the Front P
   assert.deepEqual(Object.entries(SCENES).filter(([,r])=>r.exits.includes('rocking-chair')).map(([id])=>id),['front-porch']);
   world.enter('front-porch');
   assert.deepEqual(branchesOf('the-front-porch').map(b=>[b.id,b.built,b.scene]),[['the-rocking-chair',true,'rocking-chair']]);
-  assert.equal(spineRoom('the-terrace').built,false);
+  assert.equal(spineRoom('the-terrace').built,true);
   assert.equal(validateSceneRegistry(),true);
   assert.match(SCENES['front-porch'].arrivalTextFrom['rocking-chair'],/Front Porch/);
   assert.match(read('src/main.js'),/id==='front-porch'&&from==='rocking-chair'\)return 1\.6/);
@@ -46,7 +46,7 @@ test('the Rocking Chair residents answer only when asked and open no doors', () 
     assert.notEqual(story.meet(id).text,entry.text);
   }
   assert.match(story.nextAmbient('rocking-chair'),/./);
-  assert.match(story.meet('terrace-door').text,/not open yet/);
+  assert.match(story.meet('terrace-door').text,/THE TERRACE is open/);
 });
 
 class Object3D {

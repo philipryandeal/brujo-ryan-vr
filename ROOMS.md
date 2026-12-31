@@ -24,15 +24,15 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 024 | the-waiting-porch | branch | THE VERANDAH | built | Nettle |  |
 | 025 | THE FRONT PORCH | spine | | built | Nettle |  |
 | 026 | the-rocking-chair | branch | THE FRONT PORCH | built | Nettle |  |
-| 029 | THE TERRACE | spine | | assigned | Nettle |  |
+| 029 | THE TERRACE | spine | | built | Nettle | PR #89 |
 | 030 | the-emberwick-terrace | branch | THE TERRACE | open |  |  |
 | 031 | THE FRONT DOOR | spine | | open |  |  |
 | 032 | claim-a-vip | branch | THE FRONT DOOR | open |  |  |
 | 033 | the-warriors | branch | THE FRONT DOOR | open |  |  |
 | 034 | THE HALLWAY | spine | | open |  |  |
-| 035 | the-mirror | branch | THE HALLWAY | assigned | Torii |  |
+| 035 | the-mirror | branch | THE HALLWAY | built | Torii | PR #83; waiting for The Hallway, view with `?review=mirror` |
 | 036 | the-hall-of-taking-a-number | branch | THE HALLWAY | open |  | an older side scene, 011, already exists |
-| 037 | the-grandfather-clock | branch | THE HALLWAY | assigned | Burr |  |
+| 037 | the-grandfather-clock | branch | THE HALLWAY | built | Burr | PR #81; waiting for The Hallway, view with `?review=grandfather-clock` |
 | 038 | THE STAIRCASE | spine | | open |  |  |
 | 039 | the-trying-on-stair | branch | THE STAIRCASE | open |  |  |
 | 040 | THE LIVING ROOM | spine | | open |  |  |
@@ -40,7 +40,7 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 042 | the-common-fire | branch | THE LIVING ROOM | open |  |  |
 | 043 | the-soft-edge-table | branch | THE LIVING ROOM | open |  |  |
 | 044 | THE DEN | spine | | open |  |  |
-| 045 | the-ember-nook | branch | THE DEN | assigned | Kindle |  |
+| 045 | the-ember-nook | branch | THE DEN | built | Kindle | PR #84; waiting for The Den, view with `?review=ember-nook` |
 | 046 | the-entertainment-center | branch | THE DEN | open |  |  |
 | 047 | THE GAME ROOM | spine | | open |  |  |
 | 048 | the-cache-ledger | branch | THE GAME ROOM | private, not a scene |  | private; never build |
@@ -52,7 +52,7 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 054 | THE LOUNGE | spine | | open |  |  |
 | 055 | the-outward-stool | branch | THE LOUNGE | reserved | Nettle (later, after the Lounge is built) |  |
 | 056 | THE DRAWING ROOM | spine | | open |  |  |
-| 057 | the-unfinished-gallery | branch | THE DRAWING ROOM | assigned | Wayfare |  |
+| 057 | the-unfinished-gallery | branch | THE DRAWING ROOM | built | Wayfare | PR #82; waiting for The Drawing Room, view with `?review=unfinished-gallery` |
 | 058 | the-gallery-of-living-runes | branch | THE DRAWING ROOM | open |  |  |
 | 059 | the-quilt-frame | branch | THE DRAWING ROOM | open |  |  |
 | 060 | THE PARLOR | spine | | open |  |  |
@@ -96,7 +96,7 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 098 | the-moon-glass-grove | branch | THE CONSERVATORY | open |  |  |
 | 099 | THE STUDY | spine | | open |  |  |
 | 100 | the-scroll-of-names | branch | THE STUDY | open |  |  |
-| 101 | the-two-hand-scriptorium | branch | THE STUDY | assigned | Buttons |  |
+| 101 | the-two-hand-scriptorium | branch | THE STUDY | built | Buttons | PR #87; waiting for The Study, view with `?review=two-hand-scriptorium` |
 | 102 | the-practice-of-the-tree | branch | THE STUDY | open |  |  |
 | 103 | the-counting-house | branch | THE STUDY | open |  | an older side scene, 003, already exists |
 | 104 | the-ink-blotter | branch | THE STUDY | open |  |  |
@@ -136,7 +136,7 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 138 | the-darnlace-lichen | branch | THE LAUNDRY ROOM | open |  |  |
 | 139 | the-lint-trap | branch | THE LAUNDRY ROOM | open |  |  |
 | 140 | THE UTILITY CLOSET | spine | | open |  |  |
-| 141 | the-rootward-keyhouse | branch | THE UTILITY CLOSET | assigned | Charm |  |
+| 141 | the-rootward-keyhouse | branch | THE UTILITY CLOSET | built | Charm | PR #86; waiting for The Utility Closet, view with `?review=rootward-keyhouse` |
 | 142 | THE BASEMENT | spine | | open |  |  |
 | 143 | the-underfoot-map | branch | THE BASEMENT | open |  |  |
 | 144 | the-stairwrights-undercroft | branch | THE BASEMENT | open |  |  |
@@ -151,7 +151,7 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 153 | THE PANIC ROOM | spine | | open |  |  |
 | 154 | the-wintering-hollows | branch | THE PANIC ROOM | open |  |  |
 | 155 | THE MECHANICAL ROOM | spine | | open |  |  |
-| 156 | the-living-mycelium | branch | THE MECHANICAL ROOM | assigned | Knotwick |  |
+| 156 | the-living-mycelium | branch | THE MECHANICAL ROOM | built | Knotwick | PR #85; waiting for The Mechanical Room, view with `?review=living-mycelium` |
 | 157 | THE FURNACE | spine | | open |  |  |
 | 158 | the-sleeper-in-the-flue | branch | THE FURNACE | open |  |  |
 | 159 | the-banked-fire-galleries | branch | THE FURNACE | open |  |  |
@@ -172,7 +172,7 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 | 174 | the-lantern-roost | branch | THE LOFT | open |  |  |
 | 175 | the-frostlace-loom-loft | branch | THE LOFT | open |  |  |
 | 176 | THE BACK PORCH | spine | | open |  |  |
-| 177 | the-night-mending-stoop | branch | THE BACK PORCH | assigned | Thimble |  |
+| 177 | the-night-mending-stoop | branch | THE BACK PORCH | built | Thimble | PR #88; waiting for The Back Porch, view with `?review=night-mending-stoop` |
 | 178 | THE DECK | spine | | open |  |  |
 | 179 | the-seven-roads-outlook | branch | THE DECK | open |  |  |
 | 180 | THE PATIO | spine | | open |  |  |
@@ -298,4 +298,4 @@ Only Nettle edits this file. Builders do not change it in their room PRs.
 
 Removed from the older map because they are no longer in Destiny: THE HOME APOTHECARY (spine, no channels), and the Gate channels `rules` and `si-start-here`.
 
-Next spine room: **The Terrace** (Nettle). A branch whose spine room is not built yet can still be built as a room pack; it waits, reachable only through `?review=<scene-id>`, until its way home exists.
+Next spine room: **The Front Door** (Nettle). A branch whose spine room is not built yet can still be built as a room pack; it waits, reachable only through `?review=<scene-id>`, until its way home exists.

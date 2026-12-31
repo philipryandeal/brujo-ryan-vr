@@ -374,18 +374,18 @@ const RESIDENTS = {
       },
       {
         id: 'next', label: 'What comes next?',
-        reply: 'The Terrace, says the board, when the Terrace is ready. Until then the far door stays shut, and taking your time is the whole instruction.'
+        reply: 'The Terrace, says the board, through the far door. There is lemonade out there in the sun, and taking your time is still the whole instruction.'
       }
     ]
   },
   'terrace-door': {
     name: 'The Door to the Terrace',
-    greeting: 'A wooden door in the far wall of the Front Porch, with a brass knob and two panels. Past it lies the next part of the house. THE TERRACE is not open yet.',
-    returnGreeting: 'Still shut. The door is not sorry, only honest. The porch light is right there, if you would like to stand with it.',
+    greeting: 'A wooden door in the far wall of the Front Porch, with a brass knob and two panels. Past it lies the next part of the house. THE TERRACE is open, out in the sun.',
+    returnGreeting: 'The door to the Terrace is ready whenever you are. The porch light is right there, if you would like to stand with it a little longer.',
     questions: [
       {
-        id: 'when', label: 'When will it open?',
-        reply: 'When the Terrace is built, this door will say so. Until then it stays shut, and the Front Porch is quite content to be a place to arrive.'
+        id: 'when', label: 'What is through here?',
+        reply: 'The Terrace, says the door. Go through whenever you like, or stay a while; the Front Porch is quite content to be a place to arrive.'
       },
       {
         id: 'back', label: 'How do I get back?',

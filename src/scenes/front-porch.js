@@ -6,8 +6,7 @@
 // in, a boot scraper waits by the boards, a pair of boots has been left neatly side by side, and a
 // small painted board says COME UP, TAKE YOUR TIME. A side doorway in the right railing leads to
 // the Rocking Chair, which is its own room. Nothing here is an ordeal. The way back is the door to the Verandah, behind
-// you. The door at the far end leads on toward the Terrace and is honest and closed until that room
-// is built.
+// you. The door at the far end leads on to the Terrace.
 // All geometry and text are local.
 // Safe width for sign lettering, in logical pixels: inside the orange border with a margin.
 const SIGN_TEXT_WIDTH = 440;
@@ -80,7 +79,7 @@ export function makeFrontPorch(THREE, palette) {
   // The Orange Thread comes through the door behind you and runs on toward the far door, then stops short of it.
   for (let i = 0; i < 8; i += 1) box(0, 0.03, 9.2 - i * 2.0, 0.12, 0.03, 0.95, orange);
 
-  // Pale roof on slender posts. House wall closes the left. Low railing on the garden side and the far end, with a gap for the closed Terrace door.
+  // Pale roof on slender posts. House wall closes the left. Low railing on the garden side and the far end, with a gap for the Terrace door.
   box(0, 4.2, -0.4, 11, 0.28, 25, ceiling);
   for (const z of [10.2, 5.4, 0.6, -4.2, -9.0]) {
     for (const s of [-1, 1]) {
@@ -164,7 +163,7 @@ export function makeFrontPorch(THREE, palette) {
   const boardSign = sign(['COME UP', 'TAKE YOUR TIME'], -4.75, 2.3, -5.2, 2.8);
   boardSign.rotation.y = Math.PI / 2;
 
-  // Far end: the house wall ahead, and the door onward to the Terrace, honest and closed.
+  // Far end: the house wall ahead, and the door onward to the Terrace.
   box(0, 2.9, -12.3, 11.2, 5.8, 0.5, houseWall);
   const terraceDoor = new THREE.Group();
   terraceDoor.position.set(0.4, 0, -12.0);
@@ -174,7 +173,7 @@ export function makeFrontPorch(THREE, palette) {
   box(0, 1.65, 0.02, 2.5, 3.3, 0.1, doorWood, terraceDoor);
   for (const y of [0.85, 2.45]) box(0, y, 0.08, 1.7, 1.1, 0.03, material(0x4c3320, { roughness: 0.85 }), terraceDoor);
   ball(0.85, 1.6, 0.12, 0.07, brass, terraceDoor);
-  sign(['THE TERRACE', 'NOT YET'], 2.9, 2.15, -11.95, 2.4);
+  sign(['THE TERRACE', 'COME ON OUT'], 2.9, 2.15, -11.95, 2.4);
 
   const sprites = [];
   for (let i = 0; i < 12; i += 1) {
