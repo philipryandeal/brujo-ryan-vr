@@ -11,6 +11,8 @@
 // Entries with isScene: false are never built. Private entries are never built.
 // An entry marked "ask Ryan first" waits for Ryan's approval.
 // Later rooms stay unbuilt until they exist. Do not show this list to visitors.
+// built: true means the room exists. A built branch whose way home is not built yet still waits;
+// src/room-packs.js decides which rooms visitors can reach.
 
 export const HOUSE_SPINE = Object.freeze([
   Object.freeze({
@@ -100,8 +102,8 @@ export const HOUSE_SPINE = Object.freeze([
   Object.freeze({
     id: 'the-terrace',
     name: "THE TERRACE",
-    built: false,
-    scene: null,
+    built: true,
+    scene: 'terrace',
     branches: Object.freeze([
       Object.freeze({
         id: 'the-emberwick-terrace',
@@ -140,8 +142,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-mirror',
         name: "the-mirror",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'mirror'
       }),
       Object.freeze({
         id: 'the-hall-of-taking-a-number',
@@ -152,8 +154,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-grandfather-clock',
         name: "the-grandfather-clock",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'grandfather-clock'
       }),
     ])
   }),
@@ -206,8 +208,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-ember-nook',
         name: "the-ember-nook",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'ember-nook'
       }),
       Object.freeze({
         id: 'the-entertainment-center',
@@ -290,8 +292,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-unfinished-gallery',
         name: "the-unfinished-gallery",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'unfinished-gallery'
       }),
       Object.freeze({
         id: 'the-gallery-of-living-runes',
@@ -582,8 +584,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-two-hand-scriptorium',
         name: "the-two-hand-scriptorium",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'two-hand-scriptorium'
       }),
       Object.freeze({
         id: 'the-practice-of-the-tree',
@@ -852,8 +854,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-rootward-keyhouse',
         name: "the-rootward-keyhouse",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'rootward-keyhouse'
       }),
     ])
   }),
@@ -952,8 +954,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-living-mycelium',
         name: "the-living-mycelium",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'living-mycelium'
       }),
     ])
   }),
@@ -1094,8 +1096,8 @@ export const HOUSE_SPINE = Object.freeze([
       Object.freeze({
         id: 'the-night-mending-stoop',
         name: "the-night-mending-stoop",
-        built: false,
-        scene: null
+        built: true,
+        scene: 'night-mending-stoop'
       }),
     ])
   }),

@@ -250,9 +250,9 @@ const BUILT_SCENES = {
     title: 'The Front Porch',
     exits: Object.freeze(['verandah', 'rocking-chair']),
     controls: Object.freeze(['front-porch-light', 'front-porch-scraper', 'front-porch-boots', 'front-porch-board', 'terrace-door', 'rocking-chair-door', 'front-porch-return']),
-    arrivalText: 'The Orange Thread slips through the house door and lays itself along the boards. The porch is shorter here, and closer to the house. A porch light is lit, a pair of boots waits neatly, and the far door is closed.',
+    arrivalText: 'The Orange Thread slips through the house door and lays itself along the boards. The porch is shorter here, and closer to the house. A porch light is lit, a pair of boots waits neatly, and the far door leads out to the Terrace.',
     arrivalTextFrom: Object.freeze({
-      'rocking-chair': 'The Orange Thread leads you back through the side doorway onto the Front Porch. Behind you, the rocking chair is still rocking gently in the sun. The far door to the Terrace remains closed.'
+      'rocking-chair': 'The Orange Thread leads you back through the side doorway onto the Front Porch. Behind you, the rocking chair is still rocking gently in the sun. The far door leads out to the Terrace.'
     }),
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x3d5c78, torch: 0xffc46b, resetLabel: 'Look Along the Front Porch' })

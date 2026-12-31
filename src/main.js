@@ -270,7 +270,7 @@ function startZ(id,from){
   return 10;
 }
 let lastScene=currentScene();
-onSceneEnter(id=>{
+const enterScene=id=>{
   const from=lastScene;lastScene=id;
   stages.show(id);
   scene.background.setHex(SCENES[id].appearance.background);
@@ -281,8 +281,12 @@ onSceneEnter(id=>{
   torch.color.setHex(SCENES[id].appearance.torch);
   const sz=startZ(id,from);camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);
   document.getElementById('reset').textContent=SCENES[id].appearance.resetLabel;
-});
+};
+onSceneEnter(enterScene);
 let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,moved=false;const canvas=renderer.domElement;
+// A direct ?review= link starts in its room without a scene transition, so give it the same
+// starting position, look, light and reset label as arriving through a door.
+if(currentScene()!=='threshold')enterScene(currentScene());
 canvas.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!dragging||renderer.xr.isPresenting)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;yaw-=dx*.004;pitch=Math.max(-.95,Math.min(.95,pitch-dy*.004));camera.rotation.set(pitch,yaw,0,'YXZ')});
 canvas.addEventListener('pointerup',e=>{

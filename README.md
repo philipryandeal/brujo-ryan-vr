@@ -36,6 +36,17 @@ Node 20+: `npm start`, then open http://localhost:3000. `npm run check` checks J
 ## The roads ahead
 **Open now (backstage list for builders, never shown to visitors):** 001 The Gate, 002 The Whisper Hedges, 003 The Counting House, 004 The River House, 005 The Department of Unnecessary Doors, 006 The Observatory of Second Tuesdays, 007 The Shoggoth Moat, 008 The Kamidana, 009 The Long Way Between, 010 The Lodge of Questionable Keys, 011 The Hall of Taking a Number, 012 Beneath the Heart Tree, 013 The Weather Closet, 014 The Lost Property Office, 015 The Hushing Stair, 016 The Sluice of Second Thoughts, 017 The Topiary Parlour, 018 The Driveway, 019 The Steep Hill, 020 The Front Yard, 021 The Sundial, 022 A Place to Lay in the Sun, 023 The Verandah, 024 The Waiting Porch, 025 The Front Porch, 026 The Rocking Chair, 029 The Terrace. `src/scene-manager.js` is the authority on which doors connect.
 
+**Built, waiting for the way home (backstage list for builders, never shown to visitors):** These rooms join the walked world on their own once the room they hang off is built. Until then, look at them with the review link.
+
+- 035 The Mirror, by Torii: waiting for The Hallway. View with `?review=mirror`.
+- 037 The Grandfather Clock, by Burr: waiting for The Hallway. View with `?review=grandfather-clock`.
+- 045 The Ember Nook, by Kindle: waiting for The Den. View with `?review=ember-nook`.
+- 057 The Unfinished Gallery, by Wayfare: waiting for The Drawing Room. View with `?review=unfinished-gallery`.
+- 101 The Two-Hand Scriptorium, by Buttons: waiting for The Study. View with `?review=two-hand-scriptorium`.
+- 141 The Rootward Keyhouse, by Charm: waiting for The Utility Closet. View with `?review=rootward-keyhouse`.
+- 156 The Living Mycelium, by Knotwick: waiting for The Mechanical Room. View with `?review=living-mycelium`.
+- 177 The Night-Mending Stoop, by Thimble: waiting for The Back Porch. View with `?review=night-mending-stoop`.
+
 **Possible future passages, not built yet:** Doors That Remember, Wishing Well, and the Living Tree itself (the Heart Tree's upstairs, with its ten stations and twenty-two paths). Future scenes should follow the `src/scenes/whisper-hedges.js` contract and register only real adjacent exits in `src/scene-manager.js`.
 
 The new `src/scenes/stage-runtime.js` handles click targets generically, using each stage's `{group, hotspots, actions, update}` contract. `src/scene-manager.js` provides backstage titles, passages, controls, and five-second transition text. The navigation engine no longer needs per-scene branches for existing controls or curtain text. The steward integrates each reviewed new scene; [the standard](SCENE_STANDARD.md) spells out responsibilities and safety checks.

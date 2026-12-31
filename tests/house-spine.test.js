@@ -12,7 +12,7 @@ test('the house spine is a backstage list of 78 categories, not a visitor map', 
   assert.equal(HOUSE_SPINE[1].id, 'the-driveway');
   assert.equal(HOUSE_SPINE[HOUSE_SPINE.length - 1].id, 'the-flower-meadow');
   assert.equal(HOUSE_SPINE.reduce((sum, room) => sum + room.branches.length, 0), 205);
-  assert.deepEqual(HOUSE_SPINE.filter(room => room.built).map(room => room.id), ['the-gate', 'the-driveway', 'the-front-yard', 'the-verandah', 'the-front-porch']);
+  assert.deepEqual(HOUSE_SPINE.filter(room => room.built).map(room => room.id), ['the-gate', 'the-driveway', 'the-front-yard', 'the-verandah', 'the-front-porch', 'the-terrace']);
   assert.equal(HOUSE_SPINE[0].scene, 'threshold');
 });
 
@@ -38,7 +38,8 @@ test('the Gate knows the Driveway comes next, and the Steep Hill branches off it
   assert.equal(HOUSE_SPINE[3].scene, 'verandah');
   assert.equal(HOUSE_SPINE[4].built, true);
   assert.equal(HOUSE_SPINE[4].scene, 'front-porch');
-  assert.equal(HOUSE_SPINE[5].built, false);
+  assert.equal(HOUSE_SPINE[5].built, true);
+  assert.equal(HOUSE_SPINE[5].scene, 'terrace');
   assert.deepEqual(branchesOf('the-front-yard').map(branch => branch.built), [true, true]);
   assert.equal(branchesOf('the-driveway')[1].built, true);
   assert.equal(branchesOf('the-driveway')[1].scene, 'steep-hill');
