@@ -20,7 +20,7 @@ test('the Steep Hill branches off the Driveway and the way back lands at the Dri
   assert.ok(SCENES.driveway.exits.includes('threshold'));
   // The Driveway's top door leads on to the Front Yard (scene 020).
   assert.ok(SCENES.driveway.exits.includes('front-yard'));
-  assert.equal(branchesOf('the-driveway')[0].scene, 'steep-hill');
+  assert.equal(branchesOf('the-driveway').find(branch => branch.id === 'the-steep-hill').scene, 'steep-hill');
   assert.equal(spineRoom('the-front-yard').built, true);
   assert.equal(validateSceneRegistry(), true);
 });
