@@ -1,3 +1,5 @@
+const packMade = new Map();
+const packElement = tag => { const e = fakeElement(tag); let v = ''; Object.defineProperty(e, 'id', { get: () => v, set: x => { v = x; packMade.set(x, e); } }); return e; };
 // A goblin walks the whole Labyrinth on every check, the way a visitor would:
 // through the buttons. In every room it presses every button, asks every
 // resident every question, and follows every reply that offers a doorway.
@@ -32,9 +34,10 @@ function fakeElement(tag = 'div') {
     dataset: {},
     children: [],
     classList: { add() {}, remove() {} },
-    addEventListener(event, handler) { handlers.set(event, handler); },
+    // A button can carry more than one click listener, as a reused door does.
+    addEventListener(event, handler) { handlers.set(event, [...(handlers.get(event) || []), handler]); },
     hasClick() { return handlers.has('click'); },
-    click() { handlers.get('click')?.(); },
+    click() { for (const handler of handlers.get('click') || []) handler(); },
     replaceChildren() { this.children = []; },
     appendChild(child) { this.children.push(child); },
     querySelector(selector) { return this.children.find(child => child.tag === selector) || null; },
@@ -49,9 +52,9 @@ const subtitle = fakeElement();
 globalThis.document = {
   body: fakeElement('body'),
   activeElement: null,
-  getElementById: id => elements.get(id),
+  getElementById: id => elements.get(id) || packMade.get(id),
   querySelector: selector => selector === '.controls' ? controls : subtitle,
-  createElement: tag => tag === 'canvas' ? { getContext: () => ({}) } : fakeElement(tag),
+  createElement: tag => tag === 'canvas' ? { getContext: () => ({}) } : packElement(tag),
   addEventListener() {}
 };
 globalThis.window = { matchMedia: () => ({ matches: true }) };
@@ -69,8 +72,12 @@ for (const id of Object.keys(SCENES)) {
   const url = id === 'threshold'
     ? new URL('../src/main.js', import.meta.url)
     : new URL(`../src/scenes/${id}.js`, import.meta.url);
+  // A room pack may keep its stage in src/rooms/<room>.js instead.
+  const packUrl = new URL(`../src/rooms/${id}.js`, import.meta.url);
   let source = '';
-  try { source = fs.readFileSync(url, 'utf8'); } catch { /* a room with no stage file offers no world doors here */ }
+  try { source = fs.readFileSync(url, 'utf8'); } catch {
+    try { source = fs.readFileSync(packUrl, 'utf8'); } catch { /* a room with no stage file offers no world doors here */ }
+  }
   const doors = new Set();
   for (const match of source.matchAll(/type:\s*['"]travel['"],\s*destination:\s*['"]([^'"]+)['"]/g)) {
     if (SCENES[id].exits.includes(match[1])) doors.add(match[1]);
@@ -132,7 +139,7 @@ test('a goblin walks every room, presses every button and follows every doorway 
         if (!reached.has(next)) { reached.add(next); pending.push(next); }
       }
       for (const id of SCENES[room].controls) {
-        const element = elements.get(id);
+        const element = elements.get(id) || packMade.get(id);
         assert.ok(element, `${room}: no #${id} in index.html`);
         assert.equal(element.hidden, false, `${room}: #${id} is hidden in its own room`);
         buttons += 1;

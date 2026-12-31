@@ -1,6 +1,7 @@
 import { createKingdom } from './kingdom.js';
 import { currentScene, onSceneEnter, goToScene, placeIntroBelowHint } from './navigation.js';
 import { SCENES } from './scene-manager.js';
+import { packStoryButtonIds, packStoryForButton, PACK_DOORS } from './room-packs.js';
 
 const kingdom = createKingdom();
 const dialogue = document.getElementById('dialogue');
@@ -129,11 +130,21 @@ for (const residentId of ['ledger', 'nib', 'stamp', 'seven', 'bear-door', 'oracl
   'verandah-swing', 'verandah-lantern', 'verandah-mat',
   'front-porch-light', 'front-porch-scraper', 'front-porch-boots', 'front-porch-board', 'terrace-door',
   'rocking-chair-seat', 'rocking-chair-tea', 'rocking-chair-lantern', 'rocking-chair-flowers', 'rocking-chair-roots', 'rocking-chair-valley',
-  'porch-bench', 'porch-coat-stand', 'porch-fern', 'porch-lantern', 'porch-pigeon', 'porch-side-door']) {
+  'porch-bench', 'porch-coat-stand', 'porch-fern', 'porch-lantern', 'porch-pigeon', 'porch-side-door',
+  // Story buttons that room packs bring with them (see BUILDERS.md).
+  ...packStoryButtonIds()]) {
   const button = document.getElementById(residentId);
-  if (button) button.addEventListener('click', () => openStory(STORY_FOR_BUTTON[residentId] || residentId));
+  if (button) button.addEventListener('click', () => {
+    // A closed door that a room pack has opened is a passage now, wired in navigation.js.
+    if (button.dataset?.passage === 'yes') return;
+    openStory(STORY_FOR_BUTTON[residentId] || packStoryForButton(residentId) || residentId);
+  });
 }
 document.getElementById('notices').addEventListener('click', openNotices);
+for (const door of PACK_DOORS.filter(d => d.reuse)) {
+  const button = document.getElementById(door.button.id);
+  if (button) button.dataset.passage = 'yes';
+}
 document.getElementById('begin').addEventListener('click', () => {
   if (started) return;
   started = true;

@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ test('the lodge opens from the Threshold and returns there without rewriting com
   const world = createSceneManager();
   assert.equal(world.canEnter('questionable-keys'), true);
   world.enter('questionable-keys');
-  assert.deepEqual([...SCENES['questionable-keys'].exits], ['threshold']);
+  assert.deepEqual(builtExits(SCENES['questionable-keys'].exits), ['threshold']);
   world.enter('threshold');
   world.enter('whisper-hedges');
   world.enter('counting-house');

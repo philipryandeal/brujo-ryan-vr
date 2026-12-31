@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ test('the hatch behind Mothlight opens on the Lost Property Office, and it leads
   const world = createSceneManager();
   assert.equal(world.canEnter('lost-property'), true);
   world.enter('lost-property');
-  assert.deepEqual([...SCENES['lost-property'].exits], ['threshold']);
+  assert.deepEqual(builtExits(SCENES['lost-property'].exits), ['threshold']);
   assert.equal(world.canEnter('whisper-hedges'), false);
   world.enter('threshold');
   // By Philip's ruling (Nov 13, 2026) the Threshold bar keeps four buttons

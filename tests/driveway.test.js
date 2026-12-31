@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +12,7 @@ test('the Driveway opens off the Gate and returns the same way', () => {
   const world = createSceneManager();
   assert.equal(world.canEnter('driveway'), true);
   world.enter('driveway');
-  assert.deepEqual([...SCENES.driveway.exits], ['threshold', 'steep-hill', 'front-yard']);
+  assert.deepEqual(builtExits(SCENES.driveway.exits), ['threshold', 'steep-hill', 'front-yard']);
   assert.equal(world.canEnter('whisper-hedges'), false);
   world.enter('threshold');
   // The Gate keeps every passage it had.
@@ -56,7 +57,7 @@ test('the Driveway stage registers real hotspots, one way home, keyboard buttons
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
   assert.deepEqual(travel.sort(),['front-yard','steep-hill','threshold']);
-  assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES.driveway.controls].sort());
+  assert.deepEqual(Object.keys(stage.hotspots).sort(),builtControls('driveway', SCENES.driveway.controls).sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
     const child=roots[0].children[0]||roots[0];

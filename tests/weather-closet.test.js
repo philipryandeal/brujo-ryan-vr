@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,7 +15,7 @@ test('Weather Closet is a real side room with one honest way home', () => {
   world.enter('unnecessary-doors');
   assert.equal(world.canEnter('weather-closet'),true);
   world.enter('weather-closet');
-  assert.deepEqual([...SCENES['weather-closet'].exits],['unnecessary-doors']);
+  assert.deepEqual(builtExits(SCENES['weather-closet'].exits),['unnecessary-doors']);
   assert.equal(world.canEnter('kamidana'),false);
   world.enter('unnecessary-doors');
   assert.equal(validateSceneRegistry(),true);

@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -18,7 +19,7 @@ test('the Bridge of Roots in the River House leads somewhere real', () => {
 test('beneath the Heart Tree there is one way in and the same way home', () => {
   const world = createSceneManager();
   for (const room of ['whisper-hedges', 'counting-house', 'long-way', 'river-house', 'heart-tree']) world.enter(room);
-  assert.deepEqual([...SCENES['heart-tree'].exits], ['river-house']);
+  assert.deepEqual(builtExits(SCENES['heart-tree'].exits), ['river-house']);
   assert.equal(world.canEnter('threshold'), false);
   for (const room of ['river-house', 'long-way', 'counting-house', 'whisper-hedges', 'threshold']) world.enter(room);
   assert.equal(validateSceneRegistry(), true);

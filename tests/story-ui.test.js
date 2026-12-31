@@ -1,3 +1,5 @@
+const packMade = new Map();
+const packElement = () => { const e = fakeElement(); let v = ''; Object.defineProperty(e, 'id', { get: () => v, set: x => { v = x; packMade.set(x, e); } }); return e; };
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -31,9 +33,9 @@ const subtitle = fakeElement();
 globalThis.document = {
   body: { dataset: {}, classList: { add() {} } },
   activeElement: null,
-  getElementById: id => elements.get(id),
+  getElementById: id => elements.get(id) || packMade.get(id),
   querySelector: selector => selector === '.controls' ? controls : subtitle,
-  createElement: tag => tag === 'canvas' ? { getContext: () => ({}) } : fakeElement(),
+  createElement: tag => tag === 'canvas' ? { getContext: () => ({}) } : packElement(),
   addEventListener() {}
 };
 globalThis.window = { matchMedia: () => ({ matches: true }) };

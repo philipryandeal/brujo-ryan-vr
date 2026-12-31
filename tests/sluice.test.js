@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,9 +12,9 @@ test('the sluice separates the River House from the Moat, with physical returns 
   for (const id of ['whisper-hedges', 'counting-house', 'long-way', 'river-house']) world.enter(id);
   assert.equal(world.canEnter('shoggoth-moat'), false);
   world.enter('sluice');
-  assert.deepEqual([...SCENES.sluice.exits].sort(), ['river-house', 'shoggoth-moat']);
+  assert.deepEqual(builtExits(SCENES.sluice.exits).sort(), ['river-house', 'shoggoth-moat']);
   world.enter('shoggoth-moat');
-  assert.deepEqual([...SCENES['shoggoth-moat'].exits], ['sluice']);
+  assert.deepEqual(builtExits(SCENES['shoggoth-moat'].exits), ['sluice']);
   assert.equal(world.canEnter('river-house'), false);
   for (const id of ['sluice', 'river-house', 'long-way', 'counting-house', 'whisper-hedges', 'threshold']) world.enter(id);
   assert.equal(validateSceneRegistry(), true);

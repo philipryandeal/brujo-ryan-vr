@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,7 +13,7 @@ test('the hall separates the Counting House from the Department, with physical r
   world.enter('counting-house');
   assert.equal(world.canEnter('unnecessary-doors'), false);
   world.enter('waiting-hall');
-  assert.deepEqual([...SCENES['waiting-hall'].exits].sort(), ['counting-house', 'unnecessary-doors']);
+  assert.deepEqual(builtExits(SCENES['waiting-hall'].exits).sort(), ['counting-house', 'unnecessary-doors']);
   world.enter('unnecessary-doors');
   assert.equal(world.canEnter('counting-house'), false);
   world.enter('hushing-stair');

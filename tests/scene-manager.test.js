@@ -1,3 +1,4 @@
+import { PACK_SCENE_IDS, packButtons } from '../src/room-packs.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,9 +18,9 @@ test('only discovered adjacent thresholds can be crossed', () => {
 });
 
 test('scene registry contains no map or unbuilt destinations', () => {
-  assert.deepEqual(Object.keys(SCENES).sort(),['counting-house','driveway','front-porch','front-yard','heart-tree','hushing-stair','kamidana','lay-in-the-sun','long-way','lost-property','oracle-room','questionable-keys','river-house','rocking-chair','shoggoth-moat','sluice','steep-hill','sundial','threshold','topiary-parlour','unnecessary-doors','verandah','waiting-hall','waiting-porch','weather-closet','whisper-hedges']);
+  assert.deepEqual(Object.keys(SCENES).filter(id => !PACK_SCENE_IDS.has(id)).sort(),['counting-house','driveway','front-porch','front-yard','heart-tree','hushing-stair','kamidana','lay-in-the-sun','long-way','lost-property','oracle-room','questionable-keys','river-house','rocking-chair','shoggoth-moat','sluice','steep-hill','sundial','threshold','topiary-parlour','unnecessary-doors','verandah','waiting-hall','waiting-porch','weather-closet','whisper-hedges']);
   assert.equal(validateSceneRegistry(), true);
-  assert.deepEqual(Object.values(SCENES).map(scene => scene.number), ['001', '002', '003', '005', '006', '007', '008', '009', '010', '011', '004', '013', '012', '014', '015', '016', '017', '018', '019', '020', '021', '022', '023', '024', '025', '026']);
+  assert.deepEqual(Object.entries(SCENES).filter(([id]) => !PACK_SCENE_IDS.has(id)).map(([, scene]) => scene.number), ['001', '002', '003', '005', '006', '007', '008', '009', '010', '011', '004', '013', '012', '014', '015', '016', '017', '018', '019', '020', '021', '022', '023', '024', '025', '026']);
 });
 
 test('new contributions cannot strand visitors or create duplicate scene numbers', () => {
@@ -42,7 +43,7 @@ test('new contributions cannot strand visitors or create duplicate scene numbers
 });
 
 test('every scene declares whether the snore may be heard there', () => {
-  const settings = Object.fromEntries(Object.entries(SCENES).map(([id, room]) => [id, room.setting]));
+  const settings = Object.fromEntries(Object.entries(SCENES).filter(([id]) => !PACK_SCENE_IDS.has(id)).map(([id, room]) => [id, room.setting]));
   assert.deepEqual(settings, {
     threshold: 'outdoor',
     'whisper-hedges': 'outdoor',
@@ -91,8 +92,11 @@ test('the snore sounds only outdoors; the tremor only at the Threshold, and neve
 
 test('every registered scene control has a real accessible HTML control', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  // Room packs add their own buttons to the page when it loads (see BUILDERS.md).
+  const madeByPacks = new Set(packButtons().map(b => b.id));
   for (const room of Object.values(SCENES)) {
     for (const id of room.controls) {
+      if (madeByPacks.has(id)) continue;
       assert.match(
         html,
         new RegExp(`<(?:button\\s+id=\"${id}\"(?:\\s|>)|a\\s+id=\"${id}\"\\s+href=\"[^\"]+\")`),

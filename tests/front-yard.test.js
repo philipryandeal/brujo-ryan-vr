@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -22,7 +23,7 @@ test('the Front Yard is the Driveway\'s next spine scene and the way back lands 
   world.enter('driveway');
   assert.equal(world.canEnter('front-yard'), true);
   world.enter('front-yard');
-  assert.deepEqual([...SCENES['front-yard'].exits], ['driveway', 'sundial', 'lay-in-the-sun', 'verandah']);
+  assert.deepEqual(builtExits(SCENES['front-yard'].exits), ['driveway', 'sundial', 'lay-in-the-sun', 'verandah']);
   assert.equal(world.canEnter('threshold'), false);
   assert.equal(world.canEnter('steep-hill'), false);
   world.enter('driveway');
@@ -76,7 +77,7 @@ test('the Front Yard stage registers real hotspots, one way home, keyboard butto
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
   assert.deepEqual(travel,['verandah','sundial','lay-in-the-sun','driveway']);
-  assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES['front-yard'].controls].sort());
+  assert.deepEqual(Object.keys(stage.hotspots).sort(),builtControls('front-yard', SCENES['front-yard'].controls).sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
     const child=roots[0].children[0]||roots[0];

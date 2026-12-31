@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +14,7 @@ test('the Steep Hill branches off the Driveway and the way back lands at the Dri
   world.enter('driveway');
   assert.equal(world.canEnter('steep-hill'), true);
   world.enter('steep-hill');
-  assert.deepEqual([...SCENES['steep-hill'].exits], ['driveway']);
+  assert.deepEqual(builtExits(SCENES['steep-hill'].exits), ['driveway']);
   assert.equal(world.canEnter('threshold'), false);
   world.enter('driveway');
   assert.ok(SCENES.driveway.exits.includes('threshold'));
@@ -70,7 +71,7 @@ test('the Steep Hill stage registers real hotspots, one way home, keyboard butto
   assert.equal(stage.group.visible,true);
   const travel=Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination);
   assert.deepEqual(travel,['driveway']);
-  assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES['steep-hill'].controls].sort());
+  assert.deepEqual(Object.keys(stage.hotspots).sort(),builtControls('steep-hill', SCENES['steep-hill'].controls).sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
     const child=roots[0].children[0]||roots[0];

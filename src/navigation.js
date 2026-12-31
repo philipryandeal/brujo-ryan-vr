@@ -1,6 +1,7 @@
-import { createSceneManager, SCENES } from './scene-manager.js';
+import { createSceneManager, START_SCENE, SCENES } from './scene-manager.js';
+import { PACK_DOORS, packButtons } from './room-packs.js';
 
-const world = createSceneManager();
+const world = createSceneManager(START_SCENE);
 const veil = document.getElementById('scene-veil');
 const veilText = document.getElementById('scene-veil-text');
 const listeners = new Set();
@@ -158,7 +159,10 @@ if(keepOutDoorButton)keepOutDoorButton.addEventListener('click',()=>goToScene('h
 const shrineReturnButton=document.getElementById('shrine-return');
 if(shrineReturnButton)shrineReturnButton.addEventListener('click',()=>goToScene('hushing-stair'));
 
-for (const [id,destination] of [['long-way-entry','long-way'],['long-way-return','counting-house'],['key-lodge-return','threshold'],['hall-department-door','unnecessary-doors'],['hall-return','counting-house'],['weather-entry','weather-closet'],['weather-return','unnecessary-doors'],['heart-tree-return','river-house'],['lost-property-return','threshold'],['stair-up','kamidana'],['stair-return','unnecessary-doors'],['sluice-onward','shoggoth-moat'],['sluice-return','river-house'],['parlour-gap','topiary-parlour'],['parlour-return','whisper-hedges'],['driveway-door','driveway'],['driveway-return','threshold'],['steep-hill-stile','steep-hill'],['steep-hill-return','driveway'],['front-yard-door','front-yard'],['front-yard-return','driveway'],['sundial-gate','sundial'],['sundial-return','front-yard'],['lay-in-the-sun-gate','lay-in-the-sun'],['lay-in-the-sun-return','front-yard'],['verandah-door','verandah'],['verandah-return','front-yard'],['waiting-porch-door','waiting-porch'],['waiting-porch-return','verandah'],['front-porch-door','front-porch'],['front-porch-return','verandah'],['rocking-chair-door','rocking-chair'],['rocking-chair-return','front-porch']]) {
+for (const [id,destination] of [['long-way-entry','long-way'],['long-way-return','counting-house'],['key-lodge-return','threshold'],['hall-department-door','unnecessary-doors'],['hall-return','counting-house'],['weather-entry','weather-closet'],['weather-return','unnecessary-doors'],['heart-tree-return','river-house'],['lost-property-return','threshold'],['stair-up','kamidana'],['stair-return','unnecessary-doors'],['sluice-onward','shoggoth-moat'],['sluice-return','river-house'],['parlour-gap','topiary-parlour'],['parlour-return','whisper-hedges'],['driveway-door','driveway'],['driveway-return','threshold'],['steep-hill-stile','steep-hill'],['steep-hill-return','driveway'],['front-yard-door','front-yard'],['front-yard-return','driveway'],['sundial-gate','sundial'],['sundial-return','front-yard'],['lay-in-the-sun-gate','lay-in-the-sun'],['lay-in-the-sun-return','front-yard'],['verandah-door','verandah'],['verandah-return','front-yard'],['waiting-porch-door','waiting-porch'],['waiting-porch-return','verandah'],['front-porch-door','front-porch'],['front-porch-return','verandah'],['rocking-chair-door','rocking-chair'],['rocking-chair-return','front-porch'],
+  // Doors and returns that room packs bring with them (see BUILDERS.md).
+  ...packButtons().filter(b => b.kind === 'travel').map(b => [b.id, b.destination]),
+  ...PACK_DOORS.filter(d => d.reuse).map(d => [d.button.id, d.to])]) {
   const button=document.getElementById(id);
   if(button)button.addEventListener('click',()=>goToScene(destination));
 }

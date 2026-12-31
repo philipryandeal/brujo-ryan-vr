@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ test('every Counting House exit leads somewhere real, with a way back', () => {
   const world = createSceneManager();
   world.enter('whisper-hedges');
   world.enter('counting-house');
-  assert.deepEqual([...SCENES['counting-house'].exits].sort(), ['long-way', 'waiting-hall', 'whisper-hedges']);
+  assert.deepEqual(builtExits(SCENES['counting-house'].exits).sort(), ['long-way', 'waiting-hall', 'whisper-hedges']);
   assert.equal(world.canEnter('whisper-hedges'), true);
   assert.equal(world.canEnter('long-way'), true);
   assert.equal(world.canEnter('waiting-hall'), true);
