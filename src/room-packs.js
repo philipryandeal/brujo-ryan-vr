@@ -175,8 +175,10 @@ export function installPackButtons(doc = globalThis.document) {
 // Text-view captions for pack rooms, added as a stylesheet so story.css stays untouched.
 export function installPackStyles(doc = globalThis.document) {
   if (!doc?.createElement || !doc.head?.appendChild) return;
+  // Captions go in as text, never as markup, and are escaped for a CSS string.
+  const cssString = text => String(text).replace(/[\\'\n\r]/g, ch => ch === '\\' ? '\\\\' : ch === "'" ? "\\'" : ' ');
   const rules = ROOM_PACKS.filter(r => r.textMode).map(r =>
-    `body.text-mode[data-scene="${r.id}"] #stage:after{content:'${String(r.textMode).replace(/'/g, "\\'")}';top:18%;font-size:18px}`);
+    `body.text-mode[data-scene="${r.id}"] #stage:after{content:'${cssString(r.textMode)}';top:18%;font-size:18px}`);
   if (!rules.length) return;
   const style = doc.createElement('style');
   style.textContent = rules.join('\n');
