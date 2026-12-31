@@ -35,7 +35,8 @@ test('the Front Porch is the Verandah\'s next spine scene and its only way back 
   assert.equal(spineRoom('the-front-porch').scene, 'front-porch');
   assert.deepEqual(branchesOf('the-front-porch').map(branch => [branch.id, branch.built, branch.scene]), [['the-rocking-chair', true, 'rocking-chair']]);
   assert.equal(spineRoom('the-terrace').built, false, 'the next spine room is still unbuilt');
-  assert.equal(SCENES.terrace, undefined);
+  // The Terrace is a room pack now (src/rooms/terrace.js); its own test checks the opened door.
+  assert.ok(SCENES.terrace === undefined || SCENES.terrace.number === '029');
   assert.equal(validateSceneRegistry(), true);
 });
 
