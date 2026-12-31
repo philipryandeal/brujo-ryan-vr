@@ -65,7 +65,7 @@ test('the Driveway stage registers real hotspots, one way home, keyboard buttons
   }
   assert.doesNotThrow(()=>runtime.update('driveway',42));
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  for(const id of [...SCENES.driveway.controls,'driveway-door'])assert.match(html,new RegExp(`<button id="${id}"`));
+  for(const id of [...builtControls('driveway', SCENES.driveway.controls),'driveway-door'])assert.match(html,new RegExp(`<button id="${id}"`));
   const nav=readFileSync(new URL('../src/navigation.js',import.meta.url),'utf8');
   assert.match(nav,/\['driveway-door','driveway'\],\['driveway-return','threshold'\]/);
   assert.match(nav,/\['steep-hill-stile','steep-hill'\]/);
