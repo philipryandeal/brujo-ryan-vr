@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -21,7 +22,7 @@ test('the Rocking Chair is room 026 and connects both ways only with the Front P
   world.enter('front-porch');
   world.enter('rocking-chair');
   assert.equal(SCENES['rocking-chair'].number,'026');
-  assert.deepEqual([...SCENES['rocking-chair'].exits],['front-porch']);
+  assert.deepEqual(builtExits(SCENES['rocking-chair'].exits),['front-porch']);
   assert.deepEqual(Object.entries(SCENES).filter(([,r])=>r.exits.includes('rocking-chair')).map(([id])=>id),['front-porch']);
   world.enter('front-porch');
   assert.deepEqual(branchesOf('the-front-porch').map(b=>[b.id,b.built,b.scene]),[['the-rocking-chair',true,'rocking-chair']]);
@@ -73,7 +74,7 @@ test('the Rocking Chair has 3D hotspots, keyboard controls, a dismissible intro 
   runtime.show('rocking-chair');
   assert.equal(stage.group.visible,true);
   assert.deepEqual(Object.values(stage.actions).filter(a=>a.type==='travel').map(a=>a.destination),['front-porch']);
-  assert.deepEqual(Object.keys(stage.hotspots).sort(),[...SCENES['rocking-chair'].controls].sort());
+  assert.deepEqual(Object.keys(stage.hotspots).sort(),builtControls('rocking-chair', SCENES['rocking-chair'].controls).sort());
   for(const [name,roots] of Object.entries(stage.hotspots)){
     assert.ok(roots.every(root=>root.parent===stage.group));
     assert.deepEqual(runtime.actionFor('rocking-chair',roots[0].children[0]),stage.actions[name]);

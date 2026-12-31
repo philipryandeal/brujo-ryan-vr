@@ -58,6 +58,17 @@ export const server = http.createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end(); return; }
+  // The list of room packs, built from src/rooms/ on each request, so adding a
+  // room never means editing a shared list. See BUILDERS.md.
+  if (pathname === '/src/rooms/manifest.js') {
+    let files = [];
+    try { files = fs.readdirSync(path.join(root, 'src', 'rooms')).filter(f => f.endsWith('.js') && f !== 'manifest.js').sort(); }
+    catch { files = []; }
+    const body = files.map((f, i) => `import { room as room${i} } from './${f}';`).join('\n')
+      + `\nexport const ROOM_PACKS = [${files.map((_, i) => 'room' + i).join(', ')}];\n`;
+    res.writeHead(200, { 'Content-Type': types['.js'], 'Cache-Control': 'no-store' }).end(body);
+    return;
+  }
   const file = resolvePublic(pathname);
   if (!file) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
   fs.stat(file, (err, stat) => {

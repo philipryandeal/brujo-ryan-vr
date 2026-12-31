@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,9 +12,9 @@ test('the stair separates the Department from the Kamidana, with physical return
   for (const id of ['whisper-hedges', 'counting-house', 'waiting-hall', 'unnecessary-doors']) world.enter(id);
   assert.equal(world.canEnter('kamidana'), false);
   world.enter('hushing-stair');
-  assert.deepEqual([...SCENES['hushing-stair'].exits].sort(), ['kamidana', 'unnecessary-doors']);
+  assert.deepEqual(builtExits(SCENES['hushing-stair'].exits).sort(), ['kamidana', 'unnecessary-doors']);
   world.enter('kamidana');
-  assert.deepEqual([...SCENES.kamidana.exits], ['hushing-stair']);
+  assert.deepEqual(builtExits(SCENES.kamidana.exits), ['hushing-stair']);
   assert.equal(world.canEnter('unnecessary-doors'), false);
   for (const id of ['hushing-stair', 'unnecessary-doors', 'waiting-hall', 'counting-house', 'whisper-hedges', 'threshold']) world.enter(id);
   assert.equal(validateSceneRegistry(), true);

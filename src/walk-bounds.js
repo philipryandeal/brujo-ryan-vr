@@ -1,3 +1,4 @@
+import {packById} from './room-packs.js';
 // Walk bounds. Most legacy rooms share one court. The Gate, the Driveway, the Steep Hill, the Front Yard, the Sundial, A Place to Lay in the Sun, the Verandah and
 // the Long Way Between have their own solids. Bounds include a .3-unit visitor clearance.
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -134,12 +135,22 @@ function steepHillRise(z){
 // Ground height under a visitor. Most rooms are flat. The Driveway is flat by
 // the Gate's door, climbs gently (a two-unit rise over forty), then levels out.
 export function groundAt(scene,position){
+  const packGround=packById(scene)?.walk?.groundAt;
+  if(packGround)return packGround(position);
   if(scene==='steep-hill')return steepHillRise(position.z);
   if(scene!=='driveway')return 0;
   return clamp((10-position.z)/40*2,0,2);
 }
 
 export function constrainWalk(scene,position,dx,dz) {
+  const packWalk=packById(scene)?.walk;
+  if(packWalk){
+    const next={x:position.x+dx,z:position.z+dz};
+    const blocked=packWalk.blocked||((x,z)=>Math.abs(x)>(packWalk.halfWidth??5.9)||z>(packWalk.maxZ??11.5)||z<(packWalk.minZ??-11.3));
+    if(blocked(next.x,position.z))next.x=position.x;
+    if(blocked(next.x,next.z))next.z=position.z;
+    return next;
+  }
   if(scene==='rocking-chair'){
     const next={x:position.x+dx,z:position.z+dz};
     if(blockedInRockingChair(next.x,position.z))next.x=position.x;

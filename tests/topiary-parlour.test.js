@@ -1,3 +1,4 @@
+import { builtExits, builtControls } from './pack-helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +12,7 @@ test('the parlour opens off the Whisper Hedges and returns the same way', () => 
   const world = createSceneManager();
   world.enter('whisper-hedges');
   world.enter('topiary-parlour');
-  assert.deepEqual([...SCENES['topiary-parlour'].exits], ['whisper-hedges']);
+  assert.deepEqual(builtExits(SCENES['topiary-parlour'].exits), ['whisper-hedges']);
   assert.equal(world.canEnter('threshold'), false);
   world.enter('whisper-hedges');
   world.enter('threshold');

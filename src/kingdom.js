@@ -1,4 +1,5 @@
 import {nextAlongSpine,branchesOf} from './house-spine.js';
+import {packStory,packAmbient} from './room-packs.js';
 // The Labyrinth is a place, not a quest dispenser. All dialogue is authored
 // fiction, runs locally, and never calls a service or identifies a visitor.
 const RESIDENTS = {
@@ -1713,7 +1714,7 @@ export function createKingdom() {
   let ambientIndex = 0;
 
   function meet(id, countVisit = true) {
-    const resident = RESIDENTS[id];
+    const resident = RESIDENTS[id] || packStory(id);
     if (!resident) throw new Error(`Unknown resident: ${id}`);
     const previous = visits.get(id) || 0;
     if (countVisit) visits.set(id, previous + 1);
@@ -1725,7 +1726,7 @@ export function createKingdom() {
   }
 
   function answer(id, questionId) {
-    const resident = RESIDENTS[id];
+    const resident = RESIDENTS[id] || packStory(id);
     const question = resident?.questions.find(item => item.id === questionId);
     if (!question) throw new Error(`Unknown question: ${id}/${questionId}`);
     return { speaker: resident.name, text: question.reply, destination: question.destination, destinationLabel: question.destinationLabel, href: question.href, hrefLabel: question.hrefLabel };
@@ -1738,7 +1739,7 @@ export function createKingdom() {
   }
 
   function nextAmbient(scene = 'threshold') {
-    const lines = AMBIENT[scene] || AMBIENT.threshold;
+    const lines = AMBIENT[scene] || packAmbient(scene) || AMBIENT.threshold;
     const message = lines[ambientIndex % lines.length];
     ambientIndex += 1;
     return message;

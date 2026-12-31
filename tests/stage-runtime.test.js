@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SCENES } from '../src/scene-manager.js';
+import { PACK_SCENE_IDS } from '../src/room-packs.js';
 import { createStageRuntime } from '../src/scenes/stage-runtime.js';
 
 function makeStages() {
@@ -171,13 +172,19 @@ function makeStages() {
   };
 }
 
+// Room packs bring their own stages at runtime; give each one a stand-in here.
+function withPackStages(stages) {
+  for (const id of PACK_SCENE_IDS) if (SCENES[id] && !stages[id]) stages[id] = { group: { visible: false }, hotspots: { resident: [{ parent: null }] }, actions: { resident: { type: 'notices' } }, update() {} };
+  return stages;
+}
+
 test('the test stages cover every registered scene', () => {
-  assert.deepEqual(Object.keys(makeStages()).sort(), Object.keys(SCENES).sort());
+  assert.deepEqual(Object.keys(makeStages()).sort(), Object.keys(SCENES).filter(id => !PACK_SCENE_IDS.has(id)).sort());
 });
 
 test('a stage brings only its own geometry forward and resolves nested clicks', () => {
   const stages = makeStages();
-  const runtime = createStageRuntime(stages, SCENES);
+  const runtime = createStageRuntime(withPackStages(stages), SCENES);
   const goblinChild = { parent: stages.threshold.hotspots.goblin[0] };
   assert.deepEqual(runtime.actionFor('threshold', goblinChild), { type: 'story', id: 'goblin' });
   assert.equal(runtime.actionFor('threshold', { parent: null }), null);
@@ -190,13 +197,13 @@ test('a stage brings only its own geometry forward and resolves nested clicks', 
 test('an unregistered scene or imaginary doorway is rejected before the world starts', () => {
   const missingScene = makeStages();
   delete missingScene['whisper-hedges'];
-  assert.throws(() => createStageRuntime(missingScene, SCENES), /exactly one stage/);
+  assert.throws(() => createStageRuntime(withPackStages(missingScene), SCENES), /exactly one stage/);
 
   const fantasyExit = makeStages();
   fantasyExit['whisper-hedges'].actions.portal.destination = 'not-a-real-place';
-  assert.throws(() => createStageRuntime(fantasyExit, SCENES), /Unregistered passage/);
+  assert.throws(() => createStageRuntime(withPackStages(fantasyExit), SCENES), /Unregistered passage/);
 
   const missingAction = makeStages();
   missingAction.threshold.actions = {};
-  assert.throws(() => createStageRuntime(missingAction, SCENES), /unmatched stage hotspots/);
+  assert.throws(() => createStageRuntime(withPackStages(missingAction), SCENES), /unmatched stage hotspots/);
 });

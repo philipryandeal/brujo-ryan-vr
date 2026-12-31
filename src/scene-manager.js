@@ -1,6 +1,9 @@
 // Backstage scene manifest. This is NOT a visitor-facing map.
 // A steward registers reviewed scenes here after their stage modules are ready.
-export const SCENES = Object.freeze({
+// Newer rooms arrive as room packs in src/rooms/ (see BUILDERS.md) and are added below.
+import { loadRoomPacks, CONNECTED_PACKS, WAITING_PACKS, PACK_DOORS, REVIEW, prepareReview, rememberLegacy, installPackButtons, installPackStyles } from './room-packs.js';
+
+const BUILT_SCENES = {
   threshold: Object.freeze({
     number: '001',
     title: 'The Gate',
@@ -265,7 +268,71 @@ export const SCENES = Object.freeze({
     setting: 'outdoor',
     appearance: Object.freeze({ background: 0x8fcdf0, torch: 0xffe2a8, resetLabel: 'Look to the Rocking Chair' })
   })
-});
+};
+
+await loadRoomPacks(BUILT_SCENES);
+rememberLegacy(Object.keys(BUILT_SCENES));
+prepareReview();
+
+// Add each connected room pack, then open the doors that lead to it.
+const registry = { ...BUILT_SCENES };
+for (const room of CONNECTED_PACKS) {
+  registry[room.id] = {
+    number: room.number,
+    title: room.title,
+    exits: [...new Set([room.home.scene, ...(room.exits || [])])],
+    controls: room.buttons.map(b => b.id),
+    arrivalText: room.arrivalText,
+    ...(room.arrivalTextFrom ? { arrivalTextFrom: room.arrivalTextFrom } : {}),
+    ...(room.introText ? { introText: room.introText } : {}),
+    setting: room.setting,
+    appearance: room.appearance
+  };
+}
+for (const door of PACK_DOORS) {
+  const host = registry[door.in];
+  if (!host) continue;
+  registry[door.in] = {
+    ...host,
+    exits: host.exits.includes(door.to) ? host.exits : [...host.exits, door.to],
+    controls: door.reuse || host.controls.includes(door.button.id) ? host.controls : [...host.controls, door.button.id],
+    ...(door.returnText ? { arrivalTextFrom: { ...(host.arrivalTextFrom || {}), [door.to]: door.returnText } } : {})
+  };
+  // The new room's way home may land in a room other than the one it hangs from.
+}
+// The reviewed room, if it is still waiting for its way home, stands on its own for this look.
+if (REVIEW.standalone) {
+  const room = WAITING_PACKS.find(r => r.id === REVIEW.id);
+  registry[room.id] = {
+    number: room.number,
+    title: room.title,
+    exits: [...new Set(room.buttons.filter(b => b.kind === 'travel').map(b => b.destination))],
+    controls: room.buttons.map(b => b.id),
+    arrivalText: room.arrivalText,
+    ...(room.introText ? { introText: room.introText } : {}),
+    setting: room.setting,
+    appearance: room.appearance
+  };
+  if (!registry[room.id].exits.includes('threshold')) registry[room.id].exits.push('threshold');
+}
+for (const room of CONNECTED_PACKS) {
+  if (room.home.arrivalText && registry[room.home.scene] && !registry[room.home.scene].arrivalTextFrom?.[room.id]) {
+    const home = registry[room.home.scene];
+    registry[room.home.scene] = { ...home, arrivalTextFrom: { ...(home.arrivalTextFrom || {}), [room.id]: room.home.arrivalText } };
+  }
+}
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const inner of Object.values(value)) deepFreeze(inner);
+  }
+  return value;
+}
+export const SCENES = deepFreeze(registry);
+export const START_SCENE = REVIEW.id && SCENES[REVIEW.id] ? REVIEW.id : 'threshold';
+installPackButtons();
+installPackStyles();
+
 
 // Every registered scene must lead back to the threshold by real passages.
 export function validateSceneRegistry(registry = SCENES, start = 'threshold') {
@@ -297,7 +364,9 @@ export function validateSceneRegistry(registry = SCENES, start = 'threshold') {
 }
 
 export function createSceneManager(start = 'threshold', registry = SCENES) {
-  validateSceneRegistry(registry, start);
+  // Every room must still lead back to the Gate, even when a backstage review look starts elsewhere.
+  validateSceneRegistry(registry, 'threshold');
+  if (!registry[start]) throw new Error(`Unknown opening scene: ${start}`);
   let current = start;
   return {
     current: () => current,

@@ -30,6 +30,7 @@ import {makeVerandah} from './scenes/verandah.js';
 import {makeWaitingPorch} from './scenes/waiting-porch.js';
 import {makeFrontPorch} from './scenes/front-porch.js';
 import {makeRockingChair} from './scenes/rocking-chair.js';
+import {ROOM_PACKS, CONNECTED_PACKS, PACK_DOORS} from './room-packs.js';
 
 const stage=document.getElementById('stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x476f95);scene.fog=new THREE.FogExp2(0x476f95,.017);
@@ -175,7 +176,7 @@ const rockingChair=makeRockingChair(THREE,V);scene.add(rockingChair.group);
 // Scene 001 is legacy geometry adapted to the same contract as contributed scenes.
 // Once a new scene is reviewed, the steward registers its stage here and its
 // metadata in scene-manager.js; the interaction and navigation engines stay put.
-const stages=createStageRuntime({
+const stageSet={
   threshold: {
     group:thresholdGroup,
     hotspots:{goblin:[goblin],faerie:[faerie],gate:[gate],notices:[noticeBoard],'key-lodge-entry':[lodgeDoor],'lost-property-entry':[lostHatch],'driveway-door':[drivewayDoor]},
@@ -215,7 +216,41 @@ const stages=createStageRuntime({
   'waiting-porch':waitingPorch,
   'front-porch':frontPorch,
   'rocking-chair':rockingChair
-},SCENES);
+};
+// Room packs bring their own stages (see BUILDERS.md). Only connected rooms join the walked world.
+for(const room of ROOM_PACKS.filter(r=>SCENES[r.id])){
+  const stage=room.makeStage(THREE,V);
+  scene.add(stage.group);
+  stageSet[room.id]=stage;
+  // In a backstage review look at a waiting room, a way home that leads to an unbuilt room leads to the Gate instead.
+  for(const [name,action] of Object.entries(stage.actions)){
+    if(action?.type==='travel'&&!SCENES[action.destination]&&SCENES[room.id].exits.includes('threshold'))stage.actions[name]={...action,destination:'threshold'};
+  }
+}
+// A door a pack opens in an older room: reuse that room's closed door, or stand a plain doorway where the pack says.
+for(const door of PACK_DOORS){
+  const host=stageSet[door.in];
+  if(!host)continue;
+  if(door.reuse){
+    if(host.hotspots[door.reuse])host.actions[door.reuse]={type:'travel',destination:door.to};
+    continue;
+  }
+  const [x,y,z]=door.at||[3,0,-8];
+  const frame=new THREE.Group();frame.position.set(x,y,z);frame.rotation.y=door.turn||0;
+  const trim=new THREE.MeshStandardMaterial({color:0x7d6b57,roughness:.9});
+  const leaf=new THREE.MeshStandardMaterial({color:0x303636,roughness:.9});
+  const glow=new THREE.MeshStandardMaterial({color:0xff5e1f,emissive:0xff5e1f,emissiveIntensity:.8});
+  for(const side of [-1,1]){const post=new THREE.Mesh(new THREE.BoxGeometry(.22,3.4,.24),trim);post.position.set(side*1.05,1.7,0);frame.add(post)}
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(2.32,.24,.26),glow);lintel.position.set(0,3.45,0);frame.add(lintel);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(1.9,3.2,.12),leaf);panel.position.set(0,1.6,0);frame.add(panel);
+  host.group.add(frame);
+  host.hotspots[door.button.id]=[frame];
+  host.actions[door.button.id]={type:'travel',destination:door.to};
+}
+// Check the joined world, older rooms and room packs together.
+const stages=createStageRuntime(stageSet,SCENES);
+// A backstage review look can start in a room other than the Gate.
+if(currentScene()!=='threshold')stages.show(currentScene());
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.
 // Coming back out of the Verandah, you land at the far end of the Front Yard, by its gate.
@@ -226,6 +261,10 @@ function startZ(id,from){
   if(id==='verandah'&&from==='waiting-porch')return -9;
   if(id==='verandah'&&from==='front-porch')return -14;
   if(id==='front-porch'&&from==='rocking-chair')return 1.6;
+  for(const room of ROOM_PACKS){
+    if(id===room.home?.scene&&from===room.id&&typeof room.home.returnZ==='number')return room.home.returnZ;
+    if(id===room.id&&typeof room.startZ==='number')return room.startZ;
+  }
   if(id==='oracle-room')return 6.5;
   if(id==='kamidana')return 4.2;
   return 10;
@@ -236,8 +275,9 @@ onSceneEnter(id=>{
   stages.show(id);
   scene.background.setHex(SCENES[id].appearance.background);
   // The Rocking Chair looks out over a bright valley; other rooms keep their usual haze.
-  scene.fog.color.setHex(id==='rocking-chair'?0xa9d8f2:0x476f95);
-  scene.fog.density=id==='rocking-chair'?.008:.017;
+  const packRoom=ROOM_PACKS.find(room=>room.id===id);
+  scene.fog.color.setHex(packRoom?.fog?.color??(id==='rocking-chair'?0xa9d8f2:0x476f95));
+  scene.fog.density=packRoom?.fog?.density??(id==='rocking-chair'?.008:.017);
   torch.color.setHex(SCENES[id].appearance.torch);
   const sz=startZ(id,from);camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);
   document.getElementById('reset').textContent=SCENES[id].appearance.resetLabel;
