@@ -3,6 +3,8 @@ import {makeLongWay} from './scenes/long-way.js';
 import {constrainWalk,groundAt} from './walk-bounds.js';
 import {VRButton} from 'three/addons/webxr/VRButton.js';
 import {createXRInput} from './xr-input.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {mergeStaticStage} from './merge-static.js';
 import {openStory, openNotices, registerWorldStart} from './story-ui.js';
 import {currentScene, onSceneEnter, goToScene} from './navigation.js';
 import {SCENES} from './scene-manager.js';
@@ -97,7 +99,7 @@ for(let i=0;i<7;i++){const t=i/7*Math.PI*2;orb(5+Math.sin(t)*1.2,1.2+(i%3)*.7,-6
 tube(0,1,-23,.36,3.5,stone);cone(0,5.5,-23,2,5,light);orb(0,6,-23,.48,orange);
 // Tiny floating sprites
 const sprites=[];for(let i=0;i<48;i++){let x=Math.sin(i*31.13)*7,z=-2-(i*13%22),y=1.2+i%5;
-const s=orb(x,y,z,.038+(i%3)*.02,i%3===0?orange:light);sprites.push({mesh:s,y,phase:i*.8})}
+const s=orb(x,y,z,.038+(i%3)*.02,i%3===0?orange:light);s.userData.keep=true;sprites.push({mesh:s,y,phase:i*.8})}
 // Nettle's lodge sits behind his booth. He remains on duty at the Gate.
 const lodgeDoor=new THREE.Group();lodgeDoor.position.set(-5.4,0,-8.35);scene.add(lodgeDoor);
 function lodgePart(geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);lodgeDoor.add(o);return o}
@@ -248,6 +250,9 @@ for(const door of PACK_DOORS){
   host.hotspots[door.button.id]=[frame];
   host.actions[door.button.id]={type:'travel',destination:door.to};
 }
+// Lighter rooms for headsets: pieces that never move and share a material become one piece (see merge-static.js).
+// The Gate's floating sprites move from the render loop below, so they are marked to stay apart.
+for(const stage of Object.values(stageSet)){try{mergeStaticStage(THREE,mergeGeometries,stage)}catch(error){console.warn('Left a room unjoined:',error)}}
 // Check the joined world, older rooms and room packs together.
 const stages=createStageRuntime(stageSet,SCENES);
 // A backstage review look can start in a room other than the Gate.
