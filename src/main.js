@@ -262,7 +262,9 @@ const useAction=action=>{
   else if(action?.type==='travel')goToScene(action.destination);
 };
 const xr=createXRInput({THREE,renderer,scene,camera,rig,stages,currentScene,onAction:useAction,constrainWalk,groundAt,
-  dialogue:document.getElementById('dialogue'),dismiss:document.getElementById('dismiss')});
+  dialogue:document.getElementById('dialogue'),dismiss:document.getElementById('dismiss'),
+  veil:document.getElementById('scene-veil'),veilText:document.getElementById('scene-veil-text'),
+  reducedMotion:()=>Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)});
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.
 // Coming back out of the Verandah, you land at the far end of the Front Yard, by its gate.
 // Coming back out of the Waiting Porch, you land on the Verandah by its side doorway, near the far end.
@@ -361,7 +363,7 @@ if(started&&SCENES[here].setting==='outdoor'&&elapsed-lastSnore>17){lastSnore=el
 const eye=1.65+groundAt(here,camera.position);
 // In the headset the real head sets the eye height, and the rig follows the ground instead (see xr-input.js).
 if(shaking>0){shaking-=dt;if(!renderer.xr.isPresenting){camera.position.y=eye+Math.sin(elapsed*28)*.035*Math.max(0,shaking)/2.7}}else if(!renderer.xr.isPresenting)camera.position.y=eye;
-xr.update(here);
+xr.update(here,dt);
 torch.intensity=60+Math.sin(elapsed*2)*9;
 stages.update(currentScene(),elapsed);
 renderer.render(scene,camera)});

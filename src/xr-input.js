@@ -109,6 +109,23 @@ function wrap(text, font, width, measure) {
   return lines;
 }
 
+// How dark the headset fade should be, moving toward the flat page's veil (shown or not)
+// at the veil's own pace: half a second each way, or at once for reduced motion.
+export const FADE_SECONDS = 0.5;
+export function nextFade(current, shown, dt, reducedMotion = false) {
+  const target = shown ? 1 : 0;
+  if (reducedMotion) return target;
+  const step = dt / FADE_SECONDS;
+  return current < target ? Math.min(target, current + step) : Math.max(target, current - step);
+}
+
+// Lay out the arrival words shown in the headset while the veil is down.
+export function layoutArrival(text, measure, width = PANEL_PX) {
+  const font = '36px system-ui, sans-serif', line = 50, pad = 56;
+  const lines = wrap(text || '', font, width - pad * 2, measure).slice(0, 8);
+  return { font, line, pad, lines, width, height: pad * 2 + lines.length * line };
+}
+
 // Which panel button a ray touched. `u` and `v` are the hit's texture coordinates
 // (0 to 1, v counting up from the bottom), as Three.js reports them.
 export function hitPanel(layout, u, v) {
@@ -128,7 +145,7 @@ export function readDialogue(dialogue) {
 
 // ---- The headset itself (needs Three.js and a WebXR renderer) ----
 
-export function createXRInput({ THREE, renderer, scene, camera, rig, stages, currentScene, onAction, constrainWalk, groundAt, dialogue, dismiss }) {
+export function createXRInput({ THREE, renderer, scene, camera, rig, stages, currentScene, onAction, constrainWalk, groundAt, dialogue, dismiss, veil, veilText, reducedMotion = () => false }) {
   const raycaster = new THREE.Raycaster();
   const temp = new THREE.Matrix4();
   const headWorld = new THREE.Vector3();
@@ -187,6 +204,51 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
     panel.scale.set(1, height / width, 1);
   }
 
+  // The headset fade between rooms: the flat page's orange-thread veil, drawn around the head.
+  // It darkens as the veil comes down, holds the arrival words for their full reading time,
+  // and lifts when the veil lifts. Nothing can be pointed at while it is down, as on the page.
+  const fadeMaterial = new THREE.MeshBasicMaterial({ color: 0x303636, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false });
+  const fade = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), fadeMaterial);
+  fade.renderOrder = 20; fade.visible = false; fade.frustumCulled = false;
+  camera.add(fade);
+  const arrivalCanvas = document.createElement('canvas');
+  arrivalCanvas.width = PANEL_PX; arrivalCanvas.height = 512;
+  const arrivalCtx = arrivalCanvas.getContext('2d');
+  const arrivalTexture = new THREE.CanvasTexture(arrivalCanvas);
+  arrivalTexture.colorSpace = THREE.SRGBColorSpace;
+  const arrivalMaterial = new THREE.MeshBasicMaterial({ map: arrivalTexture, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false });
+  const arrival = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), arrivalMaterial);
+  arrival.renderOrder = 21; arrival.visible = false; arrival.frustumCulled = false;
+  arrival.position.set(0, -0.05, -0.9);
+  camera.add(arrival);
+  let fadeLevel = 0, arrivalWords = null;
+  const veilShown = () => Boolean(veil && !veil.hidden && veil.classList?.contains('visible'));
+  function drawArrival(text) {
+    const measureArrival = (t, font) => { arrivalCtx.font = font; return arrivalCtx.measureText(t).width; };
+    const a = layoutArrival(text, measureArrival);
+    const h = Math.min(512, a.height);
+    arrivalCtx.clearRect(0, 0, PANEL_PX, 512);
+    arrivalCtx.fillStyle = '#232928'; arrivalCtx.fillRect(0, 0, PANEL_PX, h);
+    arrivalCtx.strokeStyle = '#FF5E1F'; arrivalCtx.lineWidth = 6; arrivalCtx.strokeRect(3, 3, PANEL_PX - 6, h - 6);
+    arrivalCtx.font = a.font; arrivalCtx.fillStyle = '#FFFFFF'; arrivalCtx.textAlign = 'center';
+    a.lines.forEach((line, i) => arrivalCtx.fillText(line, PANEL_PX / 2, a.pad + 36 + i * a.line));
+    arrivalTexture.repeat.set(1, h / 512);
+    arrivalTexture.offset.set(0, 1 - h / 512);
+    arrivalTexture.needsUpdate = true;
+    // 0.9 m away and 0.9 m wide: the words sit well inside the view while everything else is dark.
+    arrival.scale.set(0.9, 0.9 * h / PANEL_PX * 2, 1);
+  }
+  function updateFade(dt) {
+    fadeLevel = nextFade(fadeLevel, veilShown(), dt, reducedMotion());
+    fade.visible = fadeLevel > 0;
+    fadeMaterial.opacity = fadeLevel;
+    const words = veilShown() ? (veilText?.textContent || '') : arrivalWords;
+    if (veilShown() && words !== arrivalWords) { arrivalWords = words; drawArrival(words); }
+    arrival.visible = fadeLevel > 0 && Boolean(arrivalWords);
+    arrivalMaterial.opacity = fadeLevel;
+    if (!fade.visible) arrivalWords = null;
+  }
+
   function localHead() {
     return { x: camera.position.x, z: camera.position.z };
   }
@@ -240,7 +302,7 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
 
   function use(hand) {
     const t = hand.target;
-    if (!t) return;
+    if (!t || fadeLevel > 0) return;
     if (t.kind === 'panel') {
       if (t.button.kind === 'close') dismiss.click();
       else state?.buttons[t.button.index]?.click();
@@ -310,8 +372,9 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
   return {
     // A new room: stand the visitor at the room's usual starting spot once the headset pose is known.
     arrive(id, target) { pendingArrival = { id, target }; },
-    update(here) {
-      if (!renderer.xr.isPresenting) { panel.visible = false; for (const h of hands) h.ring.visible = false; return; }
+    update(here, dt = 1 / 72) {
+      if (!renderer.xr.isPresenting) { panel.visible = false; fade.visible = false; arrival.visible = false; fadeLevel = 0; arrivalWords = null; for (const h of hands) h.ring.visible = false; return; }
+      updateFade(dt);
       if (pendingArrival && pendingArrival.id === here && xrFrames > 0) {
         applyRig(rigForArrival(pendingArrival.target, localHead(), localYaw()));
         pendingArrival = null;
@@ -323,7 +386,10 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
       if (open && !wasOpen) { dirty = true; placePanel(); }
       wasOpen = open;
       panel.visible = open;
-      for (const hand of hands) { aim(hand, here); snapTurn(hand); }
+      for (const hand of hands) {
+        if (fadeLevel > 0) { hand.target = null; hand.ring.visible = false; continue; }
+        aim(hand, here); snapTurn(hand);
+      }
       const hovered = hands.find(h => h.target?.kind === 'panel')?.target.button || null;
       const hoverKey = hovered ? hovered.kind + hovered.index : '';
       if (open && (dirty || hoverKey !== lastHover)) { drawPanel(hovered); dirty = false; lastHover = hoverKey; }
