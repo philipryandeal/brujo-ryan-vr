@@ -109,6 +109,15 @@ function wrap(text, font, width, measure) {
   return lines;
 }
 
+// The frame rate to ask the headset for. Quest Browser runs web VR at 72 frames a second
+// on Quest 3 and 3S unless the page asks for more. 90 is smoother and the rooms are light
+// enough for it now; ask for the highest supported rate up to 90, and nothing when the
+// browser gives no list.
+export function pickFrameRate(supported, preferred = 90) {
+  const rates = [...(supported || [])].filter(r => Number.isFinite(r) && r <= preferred).sort((a, b) => b - a);
+  return rates[0] ?? null;
+}
+
 // How dark the headset fade should be, moving toward the flat page's veil (shown or not)
 // at the veil's own pace: half a second each way, or at once for reduced motion.
 export const FADE_SECONDS = 0.5;
