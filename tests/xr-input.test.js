@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   rotateY, headInWorld, rigForArrival, rigForTurn, teleportTarget, layoutPanel, hitPanel,
-  SNAP_TURN, TELEPORT_RANGE, PANEL_PX, PANEL_MAX_PX, nextFade, layoutArrival, FADE_SECONDS
+  SNAP_TURN, TELEPORT_RANGE, PANEL_PX, PANEL_MAX_PX, nextFade, layoutArrival, FADE_SECONDS, pickFrameRate
 } from '../src/xr-input.js';
 import { constrainWalk } from '../src/walk-bounds.js';
 
@@ -95,4 +95,13 @@ test('the headset fade follows the veil at its own half-second pace, or at once 
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.match(main, /veil:document\.getElementById\('scene-veil'\)/);
   assert.match(main, /xr\.update\(here,dt\)/);
+});
+
+test('the headset asks for 90 frames a second where it can, and never more', () => {
+  assert.equal(pickFrameRate(new Float32Array([72, 80, 90, 120])), 90);
+  assert.equal(pickFrameRate([60, 72]), 72);
+  assert.equal(pickFrameRate([120]), null);
+  assert.equal(pickFrameRate(undefined), null);
+  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.match(main, /session\.updateTargetFrameRate\(rate\)\.catch\(\(\)=>\{\}\)/);
 });

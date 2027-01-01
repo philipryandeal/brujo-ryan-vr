@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {makeLongWay} from './scenes/long-way.js';
 import {constrainWalk,groundAt} from './walk-bounds.js';
 import {VRButton} from 'three/addons/webxr/VRButton.js';
-import {createXRInput} from './xr-input.js';
+import {createXRInput,pickFrameRate} from './xr-input.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {mergeStaticStage} from './merge-static.js';
 import {openStory, openNotices, registerWorldStart} from './story-ui.js';
@@ -354,7 +354,9 @@ if(navigator.xr?.isSessionSupported){
   const btn=VRButton.createButton(renderer,{optionalFeatures:['hand-tracking']});btn.style.bottom='85px';btn.style.background='#495A58';btn.style.border='1px solid #FF5E1F';document.body.appendChild(btn);
  }).catch(()=>{});
 }
-renderer.xr.addEventListener('sessionstart',()=>{const t=document.getElementById('threshold');t.hidden=true;t.style.display='none';document.querySelector('.controls').hidden=true;document.getElementById('hint').hidden=true;started=true;makeAudio();const id=currentScene();xr.arrive(id,{x:0,z:startZ(id)})});
+renderer.xr.addEventListener('sessionstart',()=>{const t=document.getElementById('threshold');t.hidden=true;t.style.display='none';document.querySelector('.controls').hidden=true;document.getElementById('hint').hidden=true;started=true;makeAudio();const id=currentScene();xr.arrive(id,{x:0,z:startZ(id)});
+ // Ask for a smoother frame rate than the browser's default, where the headset offers one (Quest Browser 16.4 and later).
+ const session=renderer.xr.getSession(),rate=pickFrameRate(session?.supportedFrameRates);if(rate&&rate!==session.frameRate&&session.updateTargetFrameRate)session.updateTargetFrameRate(rate).catch(()=>{})});
 renderer.xr.addEventListener('sessionend',()=>{document.querySelector('.controls').hidden=false;xr.reset();const id=currentScene(),sz=startZ(id);yaw=0;pitch=0;camera.quaternion.identity();camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45)});
 const clock=new THREE.Clock();let elapsed=0,lastSnore=0,shaking=0;
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);elapsed+=dt;walk(dt);
