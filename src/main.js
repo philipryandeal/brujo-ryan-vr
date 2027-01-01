@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {makeLongWay} from './scenes/long-way.js';
 import {constrainWalk,groundAt} from './walk-bounds.js';
 import {VRButton} from 'three/addons/webxr/VRButton.js';
+import {createXRInput} from './xr-input.js';
 import {openStory, openNotices, registerWorldStart} from './story-ui.js';
 import {currentScene, onSceneEnter, goToScene} from './navigation.js';
 import {SCENES} from './scene-manager.js';
@@ -252,6 +253,16 @@ const stages=createStageRuntime(stageSet,SCENES);
 // A backstage review look can start in a room other than the Gate.
 if(currentScene()!=='threshold')stages.show(currentScene());
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
+// In the headset the visitor stands on a rig that the Labyrinth moves: into each room, by teleport and by snap turns.
+// On the flat page the rig stays at the origin, so the desktop camera works exactly as before.
+const rig=new THREE.Group();rig.add(camera);scene.add(rig);
+const useAction=action=>{
+  if(action?.type==='story')openStory(action.id);
+  else if(action?.type==='notices')openNotices();
+  else if(action?.type==='travel')goToScene(action.destination);
+};
+const xr=createXRInput({THREE,renderer,scene,camera,rig,stages,currentScene,onAction:useAction,constrainWalk,groundAt,
+  dialogue:document.getElementById('dialogue'),dismiss:document.getElementById('dismiss')});
 // Coming over the stile from the Steep Hill, or back through the Front Yard gate, you land at the top of the Driveway.
 // Coming back out of the Verandah, you land at the far end of the Front Yard, by its gate.
 // Coming back out of the Waiting Porch, you land on the Verandah by its side doorway, near the far end.
@@ -279,7 +290,9 @@ const enterScene=id=>{
   scene.fog.color.setHex(packRoom?.fog?.color??(id==='rocking-chair'?0xa9d8f2:0x476f95));
   scene.fog.density=packRoom?.fog?.density??(id==='rocking-chair'?.008:.017);
   torch.color.setHex(SCENES[id].appearance.torch);
-  const sz=startZ(id,from);camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);
+  const sz=startZ(id,from);xr.arrive(id,{x:0,z:sz});
+  // In the headset the camera holds the real head pose, which the arrival is worked out from: leave it alone.
+  if(!renderer.xr.isPresenting){camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);}
   document.getElementById('reset').textContent=SCENES[id].appearance.resetLabel;
 };
 onSceneEnter(enterScene);
@@ -298,10 +311,7 @@ canvas.addEventListener('pointerup',e=>{
   const id=currentScene();
   const hits=raycaster.intersectObjects(stages.roots(id),true);
   if(!hits.length)return;
-  const action=stages.actionFor(id,hits[0].object);
-  if(action?.type==='story')openStory(action.id);
-  else if(action?.type==='notices')openNotices();
-  else if(action?.type==='travel')goToScene(action.destination);
+  useAction(stages.actionFor(id,hits[0].object));
 });
 document.getElementById('reset').onclick=()=>{yaw=0;pitch=0;camera.position.set(0,1.65,startZ(currentScene()));camera.rotation.set(0,0,0);camera.lookAt(0,2,-10)};
 const keys=new Set();
@@ -334,11 +344,11 @@ registerWorldStart(()=>{started=true;makeAudio();audio?.ctx.resume()});
 if(navigator.xr?.isSessionSupported){
  navigator.xr.isSessionSupported('immersive-vr').then(supported=>{
   if(!supported)return;
-  const btn=VRButton.createButton(renderer);btn.style.bottom='85px';btn.style.background='#495A58';btn.style.border='1px solid #FF5E1F';document.body.appendChild(btn);
+  const btn=VRButton.createButton(renderer,{optionalFeatures:['hand-tracking']});btn.style.bottom='85px';btn.style.background='#495A58';btn.style.border='1px solid #FF5E1F';document.body.appendChild(btn);
  }).catch(()=>{});
 }
-renderer.xr.addEventListener('sessionstart',()=>{const t=document.getElementById('threshold');t.hidden=true;t.style.display='none';document.querySelector('.controls').hidden=true;document.getElementById('hint').hidden=true;started=true;makeAudio()});
-renderer.xr.addEventListener('sessionend',()=>{document.querySelector('.controls').hidden=false});
+renderer.xr.addEventListener('sessionstart',()=>{const t=document.getElementById('threshold');t.hidden=true;t.style.display='none';document.querySelector('.controls').hidden=true;document.getElementById('hint').hidden=true;started=true;makeAudio();const id=currentScene();xr.arrive(id,{x:0,z:startZ(id)})});
+renderer.xr.addEventListener('sessionend',()=>{document.querySelector('.controls').hidden=false;xr.reset();const id=currentScene(),sz=startZ(id);yaw=0;pitch=0;camera.quaternion.identity();camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45)});
 const clock=new THREE.Clock();let elapsed=0,lastSnore=0,shaking=0;
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);elapsed+=dt;walk(dt);
 faerie.position.y=2.5+Math.sin(elapsed*1.7)*.22;goblin.rotation.y=Math.sin(elapsed*.65)*.12;
@@ -349,7 +359,9 @@ const here=currentScene();
 if(started&&SCENES[here].setting==='outdoor'&&elapsed-lastSnore>17){lastSnore=elapsed;if(snore()&&here==='threshold'&&!prefersReducedMotion())shaking=2.7}
 // Eye height follows the ground, so the Driveway's slow climb is felt underfoot.
 const eye=1.65+groundAt(here,camera.position);
-if(shaking>0){shaking-=dt;if(!renderer.xr.isPresenting){camera.position.y=eye+Math.sin(elapsed*28)*.035*Math.max(0,shaking)/2.7}}else camera.position.y=eye;
+// In the headset the real head sets the eye height, and the rig follows the ground instead (see xr-input.js).
+if(shaking>0){shaking-=dt;if(!renderer.xr.isPresenting){camera.position.y=eye+Math.sin(elapsed*28)*.035*Math.max(0,shaking)/2.7}}else if(!renderer.xr.isPresenting)camera.position.y=eye;
+xr.update(here);
 torch.intensity=60+Math.sin(elapsed*2)*9;
 stages.update(currentScene(),elapsed);
 renderer.render(scene,camera)});
