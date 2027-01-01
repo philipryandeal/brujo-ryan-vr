@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   rotateY, headInWorld, rigForArrival, rigForTurn, teleportTarget, layoutPanel, hitPanel,
-  SNAP_TURN, TELEPORT_RANGE, PANEL_PX, PANEL_MAX_PX
+  SNAP_TURN, TELEPORT_RANGE, PANEL_PX, PANEL_MAX_PX, nextFade, layoutArrival, FADE_SECONDS
 } from '../src/xr-input.js';
 import { constrainWalk } from '../src/walk-bounds.js';
 
@@ -77,8 +77,22 @@ test('the headset asks for hand tracking, moves a rig, and keeps the desktop cam
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.match(main, /VRButton\.createButton\(renderer,\{optionalFeatures:\['hand-tracking'\]\}\)/);
   assert.match(main, /const rig=new THREE\.Group\(\);rig\.add\(camera\);scene\.add\(rig\)/);
-  assert.match(main, /xr\.update\(here\)/);
+  assert.match(main, /xr\.update\(here,dt\)/);
   assert.match(main, /xr\.reset\(\)/);
   // A room change in the headset must not overwrite the tracked head pose the arrival is worked out from.
   assert.match(main, /xr\.arrive\(id,\{x:0,z:sz\}\);\s*\/\/[^\n]*\n\s*if\(!renderer\.xr\.isPresenting\)\{camera\.position\.set/);
+});
+
+test('the headset fade follows the veil at its own half-second pace, or at once for reduced motion', () => {
+  let level = 0;
+  for (let t = 0; t < FADE_SECONDS; t += 0.1) level = nextFade(level, true, 0.1);
+  near(level, 1, 1e-9);
+  near(nextFade(0.5, false, 0.1), 0.3, 1e-9);
+  assert.equal(nextFade(0, true, 0.016, true), 1);
+  assert.equal(nextFade(1, false, 0.016, true), 0);
+  const words = layoutArrival('The road rises gently under you. Somewhere ahead, a mailbox is pretending not to wait.', t => t.length * 18);
+  assert.ok(words.lines.length >= 2 && words.height <= 512);
+  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.match(main, /veil:document\.getElementById\('scene-veil'\)/);
+  assert.match(main, /xr\.update\(here,dt\)/);
 });
