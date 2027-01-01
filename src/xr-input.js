@@ -135,6 +135,9 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
   const forward = new THREE.Vector3();
   const rigState = { x: 0, z: 0, yaw: 0 };
   let pendingArrival = null;
+  // Frames drawn since the headset session began. Until one has been drawn, the camera still
+  // holds the flat page's pose, not the real head, so no arrival is worked out from it.
+  let xrFrames = 0;
 
   // The floating conversation panel: drawn from the flat page's talk box, so every
   // resident, reply and notice works in the headset without a second copy of the story.
@@ -309,7 +312,7 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
     arrive(id, target) { pendingArrival = { id, target }; },
     update(here) {
       if (!renderer.xr.isPresenting) { panel.visible = false; for (const h of hands) h.ring.visible = false; return; }
-      if (pendingArrival && pendingArrival.id === here) {
+      if (pendingArrival && pendingArrival.id === here && xrFrames > 0) {
         applyRig(rigForArrival(pendingArrival.target, localHead(), localYaw()));
         pendingArrival = null;
       }
@@ -324,8 +327,9 @@ export function createXRInput({ THREE, renderer, scene, camera, rig, stages, cur
       const hovered = hands.find(h => h.target?.kind === 'panel')?.target.button || null;
       const hoverKey = hovered ? hovered.kind + hovered.index : '';
       if (open && (dirty || hoverKey !== lastHover)) { drawPanel(hovered); dirty = false; lastHover = hoverKey; }
+      xrFrames++;
     },
     // Leaving the headset: hand the camera back to the flat page as it was.
-    reset() { applyRig({ x: 0, z: 0, yaw: 0 }); rig.position.y = 0; panel.visible = false; pendingArrival = null; wasOpen = false; }
+    reset() { applyRig({ x: 0, z: 0, yaw: 0 }); rig.position.y = 0; panel.visible = false; pendingArrival = null; wasOpen = false; xrFrames = 0; }
   };
 }

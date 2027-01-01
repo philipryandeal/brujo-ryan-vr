@@ -79,4 +79,6 @@ test('the headset asks for hand tracking, moves a rig, and keeps the desktop cam
   assert.match(main, /const rig=new THREE\.Group\(\);rig\.add\(camera\);scene\.add\(rig\)/);
   assert.match(main, /xr\.update\(here\)/);
   assert.match(main, /xr\.reset\(\)/);
+  // A room change in the headset must not overwrite the tracked head pose the arrival is worked out from.
+  assert.match(main, /xr\.arrive\(id,\{x:0,z:sz\}\);\s*\/\/[^\n]*\n\s*if\(!renderer\.xr\.isPresenting\)\{camera\.position\.set/);
 });

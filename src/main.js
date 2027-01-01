@@ -290,7 +290,9 @@ const enterScene=id=>{
   scene.fog.color.setHex(packRoom?.fog?.color??(id==='rocking-chair'?0xa9d8f2:0x476f95));
   scene.fog.density=packRoom?.fog?.density??(id==='rocking-chair'?.008:.017);
   torch.color.setHex(SCENES[id].appearance.torch);
-  const sz=startZ(id,from);xr.arrive(id,{x:0,z:sz});camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);
+  const sz=startZ(id,from);xr.arrive(id,{x:0,z:sz});
+  // In the headset the camera holds the real head pose, which the arrival is worked out from: leave it alone.
+  if(!renderer.xr.isPresenting){camera.position.set(0,1.65+groundAt(id,{x:0,z:sz}),sz);yaw=0;pitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,2+groundAt(id,{x:0,z:sz}),sz>-20?-10:-45);}
   document.getElementById('reset').textContent=SCENES[id].appearance.resetLabel;
 };
 onSceneEnter(enterScene);
