@@ -36,7 +36,7 @@ test('the Terrace is spine room 029, reached through the Front Porch door, and l
   assert.equal(door.in, 'front-porch');
   assert.equal(door.reuse, 'terrace-door', 'opens the Front Porch\'s existing Terrace door');
   assert.ok(SCENES['front-porch'].exits.includes('terrace'));
-  assert.deepEqual([...SCENES.terrace.exits], ['front-porch']);
+  assert.deepEqual([...SCENES.terrace.exits], ['front-porch', 'front-door']);
   assert.match(SCENES['front-porch'].arrivalTextFrom.terrace, /Front Porch/);
   const world = createSceneManager();
   for (const s of ['driveway', 'front-yard', 'verandah', 'front-porch']) world.enter(s);
