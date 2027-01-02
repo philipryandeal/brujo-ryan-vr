@@ -329,7 +329,7 @@ export function makeStage(THREE, palette) {
   box(0, 1.65, 0.02, 2.5, 3.3, 0.1, doorWood, frontDoor);
   for (const y of [0.85, 2.45]) box(0, y, 0.08, 1.7, 1.1, 0.03, material(0x4c3320, { roughness: 0.85 }), frontDoor);
   ball(0.85, 1.6, 0.12, 0.07, brass, frontDoor);
-  sign(['THE FRONT DOOR', 'NOT YET'], 2.9, 2.15, -12.8, 2.6);
+  sign(['THE FRONT DOOR', 'COME ON IN'], 2.9, 2.15, -12.8, 2.6);
 
   // A low gate in the garden-side railing, with steps going down: the Emberwick Terrace, later.
   const emberwick = cluster('The gate to the Emberwick Terrace');

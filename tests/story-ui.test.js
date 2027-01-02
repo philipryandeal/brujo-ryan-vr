@@ -9,6 +9,7 @@ function fakeElement() {
     hidden: true,
     textContent: '',
     style: {},
+    dataset: {},
     children: [],
     classList: { add() {}, remove() {} },
     addEventListener(event, handler) { handlers.set(event, handler); },
